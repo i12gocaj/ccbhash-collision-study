@@ -1,6 +1,14 @@
 {
   "checks": [
     {
+      "evidence": "returns_review.json",
+      "status": "passed"
+    },
+    {
+      "evidence": "reanalysis.json",
+      "status": "passed"
+    },
+    {
       "evidence": "verification.json",
       "status": "passed"
     },
@@ -85,7 +93,6 @@
   },
   "original_source_unchanged": true,
   "pending_protocol_tests": [],
-  "scope": "Every campaign in PROTOCOL.md, including the compiled family and the complete primary archive",
-  "status": "passed",
-  "unexpected_valid_input_execution_failures": []
+  "scope": "Consistency of archived protocol evidence and 1.4 checks. This step does not rerun original extraction or compilation.",
+  "status": "passed"
 }

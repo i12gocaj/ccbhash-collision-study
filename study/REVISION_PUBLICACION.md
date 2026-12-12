@@ -36,7 +36,7 @@ La identidad de los vectores brutos, textos previos y código recuperado se regi
 
 ## Modelo de primera colisión y contrastes
 
-Para M=65.536 salidas, la supervivencia tras n extracciones es el producto de (1-j/M), para j=1..n-1. La primera colisión puede aparecer entre las extracciones 2 y M+1. La simulación utiliza todo ese soporte; la distribución acumulada se calcula mediante sumas de logaritmos y se verifica por una recurrencia de productos distinta. La representación numérica utiliza coma flotante doble.
+Para M=65.536 salidas, la supervivencia tras n extracciones es el producto de (1-j/M), para j=1..n-1. La primera colisión puede aparecer entre las extracciones 2 y M+1. La tabla de simulación contiene ese soporte. Se comparan sumas de logaritmos y una recurrencia de productos. En doble precisión la acumulada puede redondearse a uno antes del extremo teórico. La representación numérica utiliza coma flotante doble.
 
 Se corrigió la tabla del muestreo inverso que antes terminaba en 2.000 extracciones: la probabilidad restante era pequeña, pero no nula. Las semillas conservadas producen las mismas 2.000 réplicas y el mismo resultado publicado tras ampliar la tabla. No cambian D=0,06458360491592272 ni p=0,3308345827086457. Este ajuste pertenece al método de simulación del estudio, sin modificar CCBHash.
 
@@ -45,3 +45,25 @@ El estadístico discreto respeta los empates y examina los extremos de cada salt
 ## Cierre
 
 La revisión se considera superada cuando el ejecutable de auditoría, los verificadores de datos y el cierre del protocolo terminan sin discrepancias. El manifiesto y el comprobador del manuscrito vinculan esas evidencias con los archivos distribuidos. La conclusión publicable es la que se demuestra: existen colisiones completas con retornos diferentes, se identifican sus mecanismos y se documentan los recuentos de las campañas realizadas.
+
+## Adenda de la revisión 1.4
+
+La condición de igualdad se mantiene para la comparación de diccionarios completos. La etiqueta de retorno identifica el resultado de una llamada con el mismo argumento de 32 bits. No define equivalencia observacional completa ni utilidad en una búsqueda. Las ampliaciones siguientes son posteriores al protocolo.
+
+### Verificación aritmética sobre los objetos
+
+`verify_returns.py` coteja cada objeto con el SHA-256 del manifiesto, la arquitectura del ELF, los bytes asociados a cada símbolo, la captura y el registro de la fórmula. Usa el lector de símbolos y el emulador del estudio. Esas partes son compartidas. El modelo afín es un cálculo adicional sobre los bytes del símbolo decodificados por Capstone, separado del generador de código C. El resultado se contrasta con la constante solo después de calcular la expresión.
+
+Se asume una llamada válida, memoria local disponible y sin interferencias, con argumentos y retornos en los registros de la arquitectura. Para la entrada se asigna (1,0) y para una constante k se usa (0,k). Las sumas y restas actúan por componentes y la multiplicación por k escala ambos coeficientes. Un desplazamiento a la izquierda de un bit multiplica por dos. Las operaciones lógicas del subconjunto se aceptan solo cuando el operando es neutro. Todo se reduce módulo 2³². Las cargas y escrituras locales conservan el par en el hueco correspondiente. En RISC-V la extensión de signo mantiene los 32 bits bajos y las secuencias revisadas no desplazan bits altos hacia ellos.
+
+El verificador comprueba los prólogos y epílogos previstos, la cobertura de los bytes y las transformaciones que acepta. Por inducción sobre las operaciones modeladas, cada par representa el valor bajo de la expresión después de cada paso. Los 1.280 símbolos terminan en (3,3c−1) reducido al módulo. Es una comprobación condicionada al modelo de las instrucciones y a la correcta identificación de los símbolos. No es una verificación formal de las ISA, del decodificador ni de toda la semántica del programa. La emulación adicional comprueba 16 entradas por símbolo y 32 por rutina PE. No se han ejecutado binarios públicos.
+
+### Medidas posteriores al protocolo
+
+`reanalysis.py` recalcula los pares compilados desde las firmas y conserva la división 0 a 31 y 32 a 63. Al retirar la contribución nominal del nombre, el corte es el techo de 0,58 × 99. La comparación de sus doce componentes no emula una extracción sin símbolos. Las proporciones se calculan sobre los positivos y los negativos del grupo evaluado por separado. La exactitud equilibrada es la media de sensibilidad y especificidad.
+
+En las columnas del depósito se ordenan las firmas de dos bytes por componente textual y se recorren los pares dentro de cada clase, por distancia creciente en esa ordenación. Se excluyen pares de código recuperado igual. Se registran perfiles, proyectos y nombres literales. Por separado se agrupan los tamaños y se restan los pares que comparten identificador de código, tanto globalmente como dentro de cada proyecto. Se comprueba también el número de registros que tienen al menos una pareja de código diferente. Una clase de tamaño k contribuye con k registros a esa medida cuando contiene al menos dos códigos. Un registro con varias coincidencias adicionales cuenta una sola vez. Las 177 entradas que solo coinciden por compresión carecen de otra pareja de código distinto en la etapa previa.
+
+### Qué validan los controles
+
+El comprobador de manuscrito contrasta valores de 13 tablas numéricas, determinados datos de los testigos y del texto y los cinco CSV de figuras. La tabla narrativa de cobertura y la interpretación científica requieren lectura. La revisión de artefactos no certifica que las capturas iniciales sean perfectas. La validación de metadatos de 15.528 casos reutiliza parte de la adaptación del esquema y no es una muestra probabilística. En particular, el campo histórico `source_files_crc32` de la verificación extensa coteja inventarios y resúmenes ya guardados. La regeneración desde el archivo bruto es una operación distinta.

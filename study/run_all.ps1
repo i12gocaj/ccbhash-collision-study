@@ -27,12 +27,16 @@ try {
     }
     & $Python study/publication_audit.py
     if ($LASTEXITCODE -ne 0) { throw 'Logic and mathematics publication review failed.' }
+    & $Python study/verify_returns.py
+    if ($LASTEXITCODE -ne 0) { throw 'Return checks failed.' }
+    & $Python study/reanalysis.py --deposito --guardar
+    if ($LASTEXITCODE -ne 0) { throw 'Post-protocol analysis failed.' }
     & $Python study/close_review.py
     if ($LASTEXITCODE -ne 0) { throw 'Protocol completion check failed.' }
-    & $Python study/check_manuscript.py
-    if ($LASTEXITCODE -ne 0) { throw 'Manuscript result tables differ from evidence.' }
     & $Python study/plot_results.py
     if ($LASTEXITCODE -ne 0) { throw 'Figure generation failed.' }
+    & $Python study/check_manuscript.py
+    if ($LASTEXITCODE -ne 0) { throw 'Manuscript result tables differ from evidence.' }
     if (-not $SkipPdf) {
         & $Python study/build_pdf.py
         if ($LASTEXITCODE -ne 0) { throw 'PDF generation failed.' }

@@ -2,7 +2,7 @@
 
 Este documento resume, para quienes mantienen CCBHash, qué observa el estudio en la implementación pública y qué cambios podrían abordar cada efecto. Las referencias de línea corresponden a `ccbhash-src/ccbhash.py` en el commit `fd40d49973f5129c171dc5849ec6a8bb5fdd88a0`, que el estudio conserva sin modificar.
 
-La intención es constructiva. Un fuzzy hash debe agrupar código parecido, y las coincidencias medidas pueden corresponder al comportamiento buscado. Lo que el estudio documenta es dónde la representación deja de distinguir funciones cuyo comportamiento difiere de forma demostrable, para que esa frontera pueda elegirse de forma explícita.
+Se distinguen la igualdad exacta de firma, la divergencia del retorno y el coste de una decisión. Un resultado distinto puede ser compatible con una recuperación útil de código similar. Las propuestas se presentan como hipótesis por evaluar. Esta revisión 1.4 conserva la numeración de la nota original.
 
 Cada hallazgo indica su evidencia en `study/results` y la sección del manuscrito (`output/ESTUDIO_CCBHASH.md`) donde se explica.
 
@@ -10,9 +10,9 @@ Cada hallazgo indica su evidencia en `study/results` y la sección del manuscrit
 
 | # | Hallazgo | Tipo | Evidencia |
 | --- | --- | --- | --- |
-| 1 | Los operandos inmediatos no participan en la firma | Diseño de la representación | `controlled/`, sección 3 |
+| 1 | La componente de operaciones omite el valor de los inmediatos | Diseño de la representación | `controlled/`, sección 3 |
 | 2 | Las operaciones se reducen a un conjunto: sin orden ni frecuencia | Diseño de la representación | `adversarial/`, sección 3 |
-| 3 | Los saltos condicionales pierden su condición | Diseño de la representación | `adversarial/`, sección 3 |
+| 3 | El par de condiciones estudiado recibe el mismo tipo | Diseño de la representación | `adversarial/`, sección 3 |
 | 4 | Digests textuales de 16 bits | Parámetro | `core/`, sección 4 |
 | 5 | La serialización del CFG pierde `fail`/`jump` y ordena direcciones como texto | Serialización | `audit/`, sección 8 |
 | 6 | El callgraph no es una forma canónica | Serialización | `audit/`, sección 8 |
@@ -22,13 +22,13 @@ Cada hallazgo indica su evidencia en `study/results` y la sección del manuscrit
 | 10 | La comparación de ficheros es direccional | Semántica del comparador | `contracts.json`, sección 8 |
 | 11 | Suma de pesos en coma flotante | Detalle numérico | `contracts.json`, sección 8 |
 
-## 1. Los operandos inmediatos no participan en la firma
+## 1. La componente de operaciones omite el valor de los inmediatos
 
-`_get_opcodes` (líneas 142-174) solo usa el campo `type` de cada instrucción. El valor de los inmediatos no entra en ninguna componente.
+`_get_opcodes` (líneas 142-174) solo usa el campo `type` de cada instrucción. La componente de operaciones no incluye su valor explícito. En la familia controlada el cambio deja intactos los trece atributos. En otras funciones podría modificar indirectamente el análisis.
 
 **Efecto medido.** 256 rutinas x86-64 que calculan `3(x + c) - 1 mod 2^32`, con `c` de 0 a 255, reciben la misma firma. Ningún par devuelve el mismo valor para ninguna entrada de 32 bits: la diferencia es `3(c - d)`, que nunca es cero módulo `2^32`. La colisión se mantiene con digests de 4 y 8 bytes, porque los textos ya eran iguales antes de comprimir.
 
-**Propuesta.** Añadir una componente de bajo peso con un resumen de constantes, por ejemplo un digest del multiconjunto de inmediatos normalizados (por magnitud o por clase: cero, potencia de dos, pequeño, grande). Así se distinguen las constantes sin romper la tolerancia a recompilaciones, que suelen conservarlas.
+**Hipótesis.** Evaluar qué información adicional aportan las constantes, midiendo conjuntamente la recuperación entre compilaciones y los casos con retorno distinto. Agrupar por magnitud tampoco diferencia todos los valores de la misma clase. No se ha comprobado que se conserve la tolerancia a recompilaciones.
 
 ## 2. Las operaciones se reducen a un conjunto, sin orden ni frecuencia
 
@@ -36,30 +36,32 @@ En las líneas 168-172 solo se serializan las claves del diccionario de recuento
 
 **Efecto medido.** Intercambiar multiplicación y resta (`3x-1` frente a `3x-5`), o cambiar una suma por una resta sin alterar el conjunto de tipos (`3x-1` frente a `3x-3`), produce firmas completas iguales.
 
-**Propuesta.** Serializar también los recuentos (`tipo:n;`), cuantizados si se quiere tolerancia. Otra opción es un digest de bigramas de tipos de operación dentro de cada bloque, que recoge el orden local con poco coste.
+**Hipótesis.** Comparar la representación actual con resúmenes de frecuencia y orden local, incluyendo el efecto sobre la recuperación de variantes conocidas y el coste de almacenamiento. Este estudio no mide el rendimiento de esas alternativas.
 
-## 3. Los saltos condicionales pierden su condición
+## 3. El par de condiciones estudiado recibe el mismo tipo
 
 radare2 clasifica `je` y `jne` con el mismo `type`, `cjmp`. Además, la línea 160 (`"jmp" in ins_type`) agrupa `cjmp` con `jmp` y con el resto de variantes de salto.
 
 **Efecto medido.** Invertir `je` por `jne` intercambia los retornos 1 y 2 para toda entrada, y la firma completa no cambia.
 
-**Propuesta.** Conservar la familia de condición (igualdad, signo, acarreo...) usando la mnemónica o el campo `cond` de radare2. Como mínimo, distinguir salto condicional de incondicional.
+**Alcance.** En el par ensayado, ambas instrucciones son condicionales y pertenecen a la misma familia de igualdad. Distinguir solo los saltos condicionales de los incondicionales, o solo la familia de condición, no separaría este par. La utilidad de conservar la polaridad debe evaluarse con ejemplos de ramas equivalentes y diferentes.
 
 ## 4. Digests textuales de 16 bits
 
 La línea 191 usa `blake2b(..., digest_size=2)`.
 
-**Efecto medido.** Sobre dominios enumerados de 65.536 textos distintos aparecen unos 32.600 a 33.200 pares iguales por componente, en línea con la referencia de cumpleaños. La primera colisión de nombres llega, de mediana, hacia el texto 314. Con 4 bytes solo queda un par (en el dominio de nombres) y con 8 bytes ninguno. En el corpus público completo, la compresión añade 522 pares con código diferente a los 25,45 millones que ya coinciden antes de comprimir. Su impacto real es pequeño frente a los hallazgos 1 a 3.
+**Efecto medido.** En los dominios de 65.536 textos hay entre 32.582 y 33.204 pares coincidentes a dos bytes. La primera repetición de nombres tiene mediana 314,5. Con cuatro bytes aparece un solo par de nombres, diferente a dos bytes. El aumento de longitud reduce el total en estos ensayos, pero puede introducir otras parejas.
 
-**Propuesta.** Pasar a 4 bytes por componente textual: la firma crece de 16 a 28 bytes y desaparecen las colisiones de compresión observadas. Si el tamaño es crítico, priorizar `opcodes` y `cfg`, que son las de mayor peso.
+En el depósito, la compresión añade 522 de los 25.452.152 pares con código recuperado distinto y firma completa igual. De ellos, 112 corresponden al mismo perfil y 410 a perfiles distintos. Las 112 igualdades internas dependen de la compresión del nombre. El peso relativo en el agregado no cuantifica un coste práctico. Tampoco se sabe qué fracción de las igualdades previas se debe a cada una de las observaciones 1 a 3.
+
+**Hipótesis.** Con cuatro y ocho bytes no se observaron igualdades adicionales de firma completa en este depósito. El tamaño nominal pasaría de 16 a 28 o 52 bytes al ampliar los seis digests, suponiendo empaquetado binario sin relleno. No equivale al tamaño real de un diccionario Python. Priorizar componentes requeriría comparar su incidencia y coste en la tarea de interés.
 
 ## 5. La serialización del CFG pierde `fail`/`jump` y ordena direcciones como texto
 
 En la línea 126, los destinos de cada bloque se ordenan como cadenas hexadecimales.
 
 **Efecto medido.**
-- Intercambiar los destinos `fail` y `jump` conserva el texto, aunque cambie la semántica de la rama.
+- Intercambiar los destinos `fail` y `jump` conserva el texto en el ejemplo de grafo. El ensayo comprueba una propiedad del serializador. No ejecuta programas obtenidos por ese intercambio.
 - El orden lexicográfico no coincide con el numérico cuando cambia la longitud de la cadena: con `0x10`, `0xf0` y `0x100`, una traslación uniforme de `0x1000` cambia la representación. La invariancia ante traslación, por tanto, no es general.
 - La auditoría encuentra 54 destinos fuera de la función en 41 funciones (radare2 5.8.8). En ese caso se imprime un aviso y la arista se pierde (líneas 131-137). El aviso dice "callgraph" aunque se trate del CFG.
 
@@ -71,7 +73,7 @@ En la línea 126, los destinos de cada bloque se ordenan como cadenas hexadecima
 
 **Efecto medido.** Los casos de autorrecursión y recursión mutua terminan, y los nodos no alcanzables y las aristas duplicadas tienen un resultado caracterizado. Pero grafos isomorfos pueden serializarse de forma distinta, y de los 65.536 grafos dirigidos de cuatro vértices solo salen 32.114 textos distintos.
 
-**Propuesta.** Asignar cada identificador una sola vez, en el primer descubrimiento, y ordenar los sucesores de forma estable. Si se busca invariancia frente a isomorfismo, usar una forma canónica (por ejemplo, un hash Weisfeiler-Lehman de pocas iteraciones).
+**Hipótesis.** Evaluar por separado la estabilidad ante cambios de orden y la distinción de estructuras no isomorfas. Una huella de grafos de iteraciones limitadas no constituye por sí misma una forma canónica.
 
 ## 7. Las variables de clase `reg` se descartan
 
@@ -79,7 +81,7 @@ En la línea 126, los destinos de cada bloque se ordenan como cadenas hexadecima
 
 **Efecto medido.** Ocurre en 353 de 468 funciones (5.8.8) y en 356 de 472 (6.0.4) de los binarios de control, y en toda la familia controlada.
 
-**Propuesta.** Tratar `reg` como argumento, o fijar y documentar la versión de radare2 para la que el reductor es correcto.
+**Hipótesis.** Documentar qué versión y esquema se soportan, y contrastar el papel de cada variable con una referencia independiente. La ubicación en registro por sí sola no acredita que toda entrada sea un argumento.
 
 ## 8. El esquema JSON de radare2 ha cambiado
 
@@ -99,7 +101,7 @@ En las líneas 259-262 (y en 318-321 y 497-500) se repite `aaa` y `aflj` mientra
 
 `compare_files` (líneas 359-395) toma, para cada función del primer fichero, su mejor candidata en el segundo, y promedia. Varias funciones pueden elegir la misma candidata.
 
-**Efecto medido.** Un fichero con una función compartida y otra sin coincidencias da 1,00 en un sentido y 0,50 en el contrario. La media vale 1 si y solo si cada función de origen tiene alguna firma idéntica en el destino, aunque el destino tenga muchas más funciones.
+**Efecto medido.** La comparación dirigida de los controles da 1,00 en un sentido y 0,50 en el contrario. Para firmas completas y ficheros no vacíos, en aritmética exacta, el promedio es uno si y solo si cada firma de origen aparece en el destino. Un destino puede servir para varios orígenes.
 
 **Propuesta.** Documentar que la medida es de cobertura desde el origen, y ofrecer una variante simétrica (media de ambos sentidos) o con asignación uno a uno.
 

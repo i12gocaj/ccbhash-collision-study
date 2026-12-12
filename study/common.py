@@ -6,6 +6,8 @@ import os
 from pathlib import Path
 import sys
 
+if not __debug__:
+    raise RuntimeError('No se puede verificar el estudio con -O o PYTHONOPTIMIZE')
 ROOT = Path(__file__).resolve().parents[1]
 sys.dont_write_bytecode = True
 # Pinned Windows wheels from setup.ps1; other systems use their own environment.

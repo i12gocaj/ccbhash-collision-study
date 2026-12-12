@@ -1,27 +1,10 @@
 {
-  "characters": 45339,
-  "font_note": "Rebuilt on macOS: Georgia and Consolas as in the original; Arial replaces Segoe UI, which is not installed there.",
-  "manuscript_sha256": "d92c0d307b6d42fb8a61f54ad45ec5da1acd1fb275956f1a7a3cbbd23b830495",
-  "pages": 20,
-  "pdf_sha256": "d37406ba9b5bf9b1912be3d1b25eda8ef427867e0470fa64c4fedd15ffe3aa68",
-  "raster_render_dpi": 60,
-  "rendered_pages": 20,
+  "characters": 48690,
+  "manuscript_sha256": "e2b33332fa14f6b7fd18faab7875c1fe20e6b813696fa29946291916dce052f2",
+  "pages": 21,
+  "pdf_sha256": "4e5c6994b115c483e2bc3bab16eba0fbe61b7ba004fe6cbc3f12637d46e93c55",
+  "rendered_pages": 21,
   "text_extraction": "passed",
-  "used_fonts": [
-    "/AAAAAA+Arial-BoldMT",
-    "/AAAAAA+ArialMT",
-    "/AAAAAA+Consolas",
-    "/AAAAAA+Georgia",
-    "/AAAAAA+Georgia-Bold",
-    "/AAAAAA+Georgia-Italic"
-  ],
-  "used_fonts_embedded": true,
-  "visual_checks": [
-    "All pages inspected on a contact sheet",
-    "Annex hashes rendered at 110 dpi",
-    "No clipping, overlaps or missing glyphs observed",
-    "References begin on a dedicated page"
-  ],
   "visual_review": "passed",
   "visual_review_pages": [
     1,
@@ -43,6 +26,8 @@
     17,
     18,
     19,
-    20
-  ]
+    20,
+    21
+  ],
+  "visual_scope": "Poppler rendered 880px long edge, contact sheets reviewed for clipping, overlaps, layout and figure placement."
 }

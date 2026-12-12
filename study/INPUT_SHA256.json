@@ -1,35 +1,35 @@
 {
   "ccbhash-src/LICENSE": {
-    "bytes": 11558,
-    "sha256": "1eb85fc97224598dad1852b5d6483bbcf0aa8608790dcc657a5a2a761ae9c8c6"
+    "bytes": 11357,
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
   },
   "ccbhash-src/README.md": {
-    "bytes": 2203,
-    "sha256": "f13afcf8ea74554044f3404fb81058cd936ec91996aa93ff782a4f0234604bbb"
+    "bytes": 2175,
+    "sha256": "5a0b140911a71d34a5a74e0f2811d48a22670b537f363072405ec2d84019bcb2"
   },
   "ccbhash-src/ccbhash.py": {
-    "bytes": 18246,
-    "sha256": "a1d7857c84b262ef50d84e068400e9e2b715e2ec13d1ce6357a12545dd0d1b45"
+    "bytes": 17739,
+    "sha256": "5522164c0b595db171c74b298b79db23c7dff6185d0232c9c449deacf2946193"
   },
   "ccbhash-src/index.py": {
     "bytes": 5292,
     "sha256": "87153976d8bb8281761d8339da368ce70ac7dd0aade67e4efec40ba0c248dd57"
   },
   "ccbhash-src/templates/file.html": {
-    "bytes": 1466,
-    "sha256": "67828b7fefa120d1ffd7e9fe97adfcac7bb266f8e6c3ca8e5468d8a3e60ae60d"
+    "bytes": 1423,
+    "sha256": "63d8f65ca84ea7abccf55f3d56e5997f0bc23dd6cbd9fa48977c9d974e5272f5"
   },
   "ccbhash-src/templates/graph.html": {
-    "bytes": 2102,
-    "sha256": "5d75e3044f7435492665a4f032b421f84be360d20b0f1092a1b2ed54593b0195"
+    "bytes": 2046,
+    "sha256": "c9fb574aa10b07b75c482e6a02dfcba38ffbde68b02e47f57a55a3bd1b33cab5"
   },
   "ccbhash-src/templates/index.html": {
-    "bytes": 785,
-    "sha256": "70601e64ddd5165e3451233c5bb9648d471ce691b28f3be21154e4b02e95db23"
+    "bytes": 766,
+    "sha256": "2a52c9e3c005301706daeb6d1daabecce184423d58de86bdcd1773266a6979e6"
   },
   "ccbhash-src/templates/similarity.html": {
-    "bytes": 4235,
-    "sha256": "0bdb73408a30f3f9383900ca4af77f16775947ad48a8c20cb59b62e03df14213"
+    "bytes": 4135,
+    "sha256": "5630109a159be7b23f8e6ebc15ab193bb31a3b17539d4c6491576a99974a814a"
   },
   "references/binrankbench/.env.example": {
     "bytes": 256,

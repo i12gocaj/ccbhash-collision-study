@@ -1,56 +1,64 @@
-# Reproducción completa del estudio
+# Cómo verificar la revisión 1.4
 
-Esta guía describe la reproducción íntegra en Windows y la verificación de los resultados guardados. Las rutas son relativas a la raíz del repositorio. Los datos pesados (columnas del corpus completo, muestras de validación y binarios de BinRankBench) se distribuyen en el paquete reproducible de Zenodo ([DOI 10.5281/zenodo.24406637](https://doi.org/10.5281/zenodo.24406637)), no en Git.
+## 1. Comprobar el paquete distribuido
 
-Manuscrito: `output/ESTUDIO_CCBHASH.md`. Documento compuesto: `output/pdf/ESTUDIO_CCBHASH.pdf`. Protocolo: `study/PROTOCOL.md`. Fuentes bibliográficas: `study/LITERATURA.md`.
+El ZIP íntegro contiene el código, el manuscrito y los datos portables. Extraerlo en una carpeta nueva con espacio para unos 13 GB más los temporales. Ejecutar desde esa carpeta. Usar Python 3.12 de 64 bits, sin `-O`, sin `PYTHONOPTIMIZE` y sin una instalación antigua en `.tools/python`. Los cotejos completos en NumPy necesitan varios GB de memoria. Evitar ejecutar dos verificaciones simultáneas. La primera verificación no modifica los resultados. Las siguientes escriben en la copia de trabajo.
 
-Se evalúa el commit `fd40d49973f5129c171dc5849ec6a8bb5fdd88a0` de pblprz/ccbhash, conservado sin modificar. La evaluación comprende enumeraciones de componentes, testigos con comportamiento demostrado, emulación, compilación en cuatro arquitecturas, calibración separada de prueba, contratos de API y el depósito bruto de Zenodo 20439493. Las cifras verificadas constan en los JSON de `study/results` y en las tablas del documento.
+```bash
+python -m venv .venv
+.venv/bin/python -m pip install -r study/requirements-review.txt
+.venv/bin/python study/provenance.py --verify-manifest
+.venv/bin/python study/review_saved.py
+```
 
-## Reproducción en Windows
+En Windows usar `.venv/Scripts/python.exe`. No ejecutar la regeneración de campañas antes de la comprobación de integridad. El manifiesto de distribución identifica bytes concretos, incluidos los saltos de línea, y excluye su propio fichero y el ZIP. No es una firma digital.
 
-Con Python 3.12 y PowerShell, desde la raíz:
+El programa `review_saved.py` ejecuta en serie las siguientes órdenes y detiene la revisión si falla alguna. Al terminar escribe `study/results/review_saved.json` con las versiones y los hashes de los verificadores. El recorrido de la campaña original y la comprobación de los resultados guardados son procesos diferentes.
+
+```bash
+python study/verify_results.py
+python study/run_audit.py
+python study/run_contracts.py
+python study/verify_extensions.py
+python study/verify_compiled.py
+python study/verify_returns.py
+python study/verify_large_reference.py
+python study/reanalysis.py --deposito --guardar
+python study/publication_audit.py
+python study/verify_large.py
+python study/close_review.py
+python study/check_manuscript.py
+```
+
+El recálculo incluye las 28.896 emulaciones de las rutinas aritméticas, las expresiones simbólicas de 263 entradas PE (una repetida) y 1.280 símbolos ELF, todos los pares compilados y las columnas portables del depósito. Las 15.528 reconstrucciones desde metadatos son los primeros casos disponibles por perfil, hasta tres. Se verifican los recuentos de todas las filas desde las columnas. La revisión no vuelve a desensamblar el depósito de origen.
+
+## 2. Si se dispone solo de la copia Git
+
+La copia debe incluir el submódulo `ccbhash-src` fijado en fd40d49973f5129c171dc5849ec6a8bb5fdd88a0. La copia Git excluye las columnas pesadas. Con las cinco dependencias anteriores se pueden ejecutar `verify_results.py`, `run_contracts.py`, `verify_extensions.py`, `verify_compiled.py`, `verify_returns.py`, `verify_large_reference.py` y `reanalysis.py` sin opciones desde la raíz, anteponiendo `python study/` a cada nombre de fichero.
+
+Para completar una copia 1.4 con las entradas originales, extraer **solo** estas rutas del [paquete 1.3](https://doi.org/10.5281/zenodo.24406637), respetando su posición. El MD5 registrado del ZIP de origen es `7af713e85df78a0136d6e4f65aace817`. Conservar los scripts, el PDF y los documentos de 1.4.
+
+- `references/binrankbench/`
+- `study/results/large/signature_columns.npz`
+- `study/results/large/record_ids.csv.gz`
+- `study/results/large/binary_summaries/`
+- `study/results/large/validation_samples/`
+
+Los SHA-256 de las columnas e identificadores se contrastan con `study/results/large/portable_data.json`. La revisión 1.4 fija los ficheros del submódulo tal como están en el commit, con LF. Un checkout que convierta finales de línea puede no coincidir con el manifiesto. La presentación original de Windows usó CRLF. Para una comprobación byte a byte utilizar la distribución íntegra.
+
+## 3. Alcance y regeneración original
+
+No se atribuyen a la revisión 1.4 nuevas ejecuciones de la compilación, del acelerador nativo de Windows, de Python 3.9, de los extractores radare2 ni de la expansión del archivo bruto. Los registros históricos se conservan en `study/results/provenance.json`, `large_model_verification.json`, `runtime_resolution.json` y `interpreter_check.json`. Los recuentos y controles de las capturas se repiten con el código de la revisión.
+
+La campaña de origen empleó Windows 11 y Python 3.12, con las dependencias de `study/requirements.txt`. Los scripts para regenerarla en una copia separada del paquete completo son:
 
 ```powershell
 ./study/setup.ps1 -Python 'python'
 ./study/run_all.ps1 -Python 'python' -ReextractControlled
 ```
 
-El setup instala las 21 dependencias fijadas en `.tools/python` y descarga las herramientas con comprobación SHA-256: radare2 5.8.8 nativo, el módulo oficial 6.0.4 WASI con Wasmtime 49.0.0, Python 3.9.0 para paridad, Zig 0.14.1 / Clang 19.1.7 y 7zr 26.03. Las fuentes y entradas controladas se incluyen en el paquete.
+Esa vía requiere herramientas externas y descarga [el bruto de 29.071.158.824 bytes](https://doi.org/10.5281/zenodo.20439493). No se ha validado de extremo a extremo en esta revisión de macOS. El entorno radare2 6.0.4 WASI y el adaptador se explican en el anexo. Las advertencias de extracción y las funciones sin datos se conservan. Los controles públicos se analizan de forma estática. La emulación se limita a las rutinas aritméticas propias.
 
-`run_all.ps1` ejecuta las campañas y sus verificadores. Descarga y comprueba el archivo bruto público de 29.071.158.824 bytes y procesa sus 5.489 perfiles binarios. El contenido expandido supera 574 GB, pero se lee por bloques y no se almacena íntegro. La descarga y el cálculo requieren tiempo, espacio temporal y conexión. Los perfiles completados se reutilizan únicamente si coinciden los CRC de sus entradas.
+## 4. Documento y distribución
 
-`-SkipPdf` permite repetir el cálculo sin componer el documento. Sin `-ReextractControlled`, las capturas controladas se reutilizan solo si coinciden fichero, versión, SHA-256 y código de extracción. Corpus e integración se vuelven a ejecutar. Los vacíos de extracción nunca se interpretan como firmas iguales.
-
-El alojamiento WASI conserva las secciones de código y datos oficiales; `prepare_wasi.py` comprueba su igualdad. El host asigna una pila de 64 MiB en memoria ampliada. `compat.py` documenta las conversiones y obtiene las listas reales de variables. Los reductores, intervalos, digests y pesos permanecen intactos.
-
-Radare2 analiza estáticamente los binarios públicos. Unicorn emula las rutinas benignas propias. Las etiquetas compiladas se demuestran mediante una fórmula unsigned de 32 bits; calibración y prueba se separan por fórmula.
-
-## Verificación de los resultados guardados
-
-Antes de regenerarlos, comprobar el manifiesto:
-
-```powershell
-python study/provenance.py --verify-manifest
-python study/verify_results.py
-python study/run_audit.py
-python study/verify_extensions.py
-python study/verify_compiled.py
-python study/verify_large.py
-python study/publication_audit.py
-python study/close_review.py
-python study/check_manuscript.py
-```
-
-Estas órdenes necesitan las dependencias del setup. `verify_large.py` usa `signature_columns.npz` y `record_ids.csv.gz`: recontar los registros no exige descargar otra vez los 29 GB. Contrasta agrupación NumPy y SQL, comprueba las siete cantidades de todos los registros y vincula las reconstrucciones brutas por perfil a sus filas exportadas. También verifica los recuentos de advertencias de serialización. `publication_audit.py` comprueba la lógica matemática con pesos racionales, ejecución simbólica de los PE y refinamiento de las particiones del depósito. Su explicación está en `study/REVISION_PUBLICACION.md`. La extracción completa puede repetirse desde el depósito público. Los verificadores escriben evidencia nueva; regenerar el manifiesto si se prepara otro paquete.
-
-El PDF utiliza Georgia, Segoe UI y Consolas; en macOS, donde Segoe UI no está instalada, el generador usa Arial y lo registra en `pdf_checks.json`. Tras regenerarlo, revisar todas sus páginas; el generador marca esa comprobación como pendiente. Las figuras incluyen PNG, SVG y PDF con sus datos. `study/results/pdf_checks.json` registra la revisión del ejemplar distribuido.
-
-## Procedencia y licencias
-
-CCBHash conserva Apache-2.0 en `ccbhash-src/LICENSE`. BinRankBench conserva licencias y atribuciones en `references/binrankbench`. Los scripts propios usan MIT en `study/LICENSE`. El depósito conserva su atribución y licencia en `study/results/literature/zenodo_record.json`.
-
-El manifiesto `study/SHA256SUMS.json` identifica los archivos mediante SHA-256. Excluye su propio archivo y el ZIP para evitar referencias circulares. `study/package.py` genera rutas relativas seguras, comprueba CRC y coteja el manifiesto del paquete.
-
-Se excluyen herramientas y cachés `.tools`, carpetas Git y resultados externos precalculados. Se incluyen los resultados propios, datos portátiles completos, muestras de validación, scripts, figuras, documento y licencias. El objeto de estudio se conserva íntegro.
-
-El documento se entrega para revisión editorial. Las comprobaciones son internas; no se atribuye publicación externa, revisión por pares ni un DOI nuevo.
+`study/build_pdf.py` genera el PDF con Markdown, ReportLab, Pillow y pypdf. Requiere las tipografías de Windows o las alternativas de macOS indicadas en el script. Se debe revisar visualmente cada nueva composición. La evidencia de la revisión visual solo corresponde al SHA-256 del ejemplar distribuido. `study/package.py` empaqueta y valida los ficheros contra un manifiesto actualizado. Conservar licencias y referencias de terceros. La versión 1.4 no tiene DOI propio.

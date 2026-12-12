@@ -30,6 +30,11 @@ core=json.loads((ROOT/'study/results/core/summary.json').read_text(encoding='utf
 fields=['name','opcodes','args','cfg','callgraph'];labels=['Nombres','Operaciones','Tipos de argumentos','CFG','Callgraph']
 actual=[core['text'][k]['2']['collision_pairs'] for k in fields]
 expected=[core['text'][k]['2']['uniform_expected_pairs'] for k in fields]
+with (OUT/'partial_collisions.csv').open('w',newline='',encoding='utf-8') as f:
+    w=csv.writer(f)
+    w.writerow(['field','observed_pairs','uniform_expected_pairs'])
+    w.writerows(zip(fields,actual,expected))
+
 fig,ax=plt.subplots(figsize=(6.5,3.6));x=np.arange(5)
 ax.bar(x-.18,actual,width=.36,label='Pares observados',color='#246b73');ax.bar(x+.18,expected,width=.36,label='Esperanza uniforme',color='#e7d7b4',edgecolor='#bc8a46',hatch='///',linewidth=.6)
 ax.set_xticks(x,labels,rotation=12,ha='right');ax.set(ylabel='Pares de colisión de 2 bytes');ax.legend(frameon=False,fontsize=9)

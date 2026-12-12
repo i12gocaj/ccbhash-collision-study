@@ -1,0 +1,88 @@
+{
+  "excluded": [
+    "original extraction",
+    "recompilation",
+    "Windows setup",
+    "full raw archive regeneration",
+    "external replication"
+  ],
+  "machine": "arm64",
+  "manuscript_sha256": "e2b33332fa14f6b7fd18faab7875c1fe20e6b813696fa29946291916dce052f2",
+  "packages": {
+    "capstone": "5.0.6",
+    "numpy": "2.2.6",
+    "r2pipe": "1.9.6",
+    "scipy": "1.15.3",
+    "unicorn": "2.1.4"
+  },
+  "platform": "Darwin",
+  "python": "3.12.13",
+  "scope": "Saved evidence, arithmetic objects and portable columns",
+  "scripts": [
+    {
+      "args": [],
+      "script": "verify_results.py",
+      "sha256": "1241813a9aff326ca0627be422332e5df5cbad741a0c7cb3ac08c814c281e73f"
+    },
+    {
+      "args": [],
+      "script": "run_audit.py",
+      "sha256": "bc89bcf99f6136b310648464f6c05bcbea989a31cc4dff8bd89d16570c259dee"
+    },
+    {
+      "args": [],
+      "script": "run_contracts.py",
+      "sha256": "24cf0db882074d97a199c36722baecf26d52d000ab27f1a9dc6dce35fdbc8f33"
+    },
+    {
+      "args": [],
+      "script": "verify_extensions.py",
+      "sha256": "d3614a1df5139b2de2cb155a6ea7e7b2cc875184295a74bba9695bbc91a8adc7"
+    },
+    {
+      "args": [],
+      "script": "verify_compiled.py",
+      "sha256": "3dc63eb7e7104722d108978f0fc4a0b6350bbb4a1e946bd3976ab3ae13d0fd2e"
+    },
+    {
+      "args": [],
+      "script": "verify_returns.py",
+      "sha256": "56ccb81ffe2155e839d3f2a2642f5c24898df0a726f16c3e79cf7e65a6af56d3"
+    },
+    {
+      "args": [],
+      "script": "verify_large_reference.py",
+      "sha256": "7753cb9d9a8cfc95e97a998c796944de78fa80adc8c3ad5328c1878be2aaa261"
+    },
+    {
+      "args": [
+        "--deposito",
+        "--guardar"
+      ],
+      "script": "reanalysis.py",
+      "sha256": "b7b3b3d90b89f370e3ec3607175e89134bcedb469d7a98dab6277188b85ef0e2"
+    },
+    {
+      "args": [],
+      "script": "publication_audit.py",
+      "sha256": "239ac4ab0294e5ab7f0de803be6572815744201879bcdebcce0137ffa3920a5c"
+    },
+    {
+      "args": [],
+      "script": "verify_large.py",
+      "sha256": "1d9ebf7891fe454ffcee1c5af796b6e3a11823e5b84f85567d27facf412d7299"
+    },
+    {
+      "args": [],
+      "script": "close_review.py",
+      "sha256": "b5afa2671d8de211413875b1002e76313b26b20795af002ec65cfa09789201c3"
+    },
+    {
+      "args": [],
+      "script": "check_manuscript.py",
+      "sha256": "5f80895e57e7527829e6cbceab81fecba656ee032bf981b1992262bde9a687c1"
+    }
+  ],
+  "status": "passed",
+  "version": "1.4"
+}

@@ -38,6 +38,7 @@ if __name__=='__main__':
         write(PINNED,{f.relative_to(ROOT).as_posix():dict(sha256=sha(f),bytes=f.stat().st_size) for f in inputs})
         print('Input snapshot created; this option is only for authoring a new study version.')
         sys.exit()
+    if not __debug__:raise RuntimeError('Use Python sin -O')
     check(json.loads(PINNED.read_text(encoding='utf-8')))
     # CRLF working copy (Windows campaigns) or LF commit blob: same text.
     assert sha(ROOT/'ccbhash-src/ccbhash.py') in ('a1d7857c84b262ef50d84e068400e9e2b715e2ec13d1ce6357a12545dd0d1b45','5522164c0b595db171c74b298b79db23c7dff6185d0232c9c449deacf2946193')
@@ -52,7 +53,7 @@ if __name__=='__main__':
     controlled=json.loads((ROOT/'study/results/controlled/summary.json').read_text(encoding='utf-8'))
     radarezip=ROOT/'.tools/radare/radare2-5.8.8-w64.zip'
     write(ROOT/'study/results/provenance.json',dict(
-        study_version='1.3',cutoff_date='2026-10-06',object=dict(
+        study_version='1.4',cutoff_date='2026-12-12',object=dict(
             repository='https://github.com/pblprz/ccbhash',commit='fd40d49973f5129c171dc5849ec6a8bb5fdd88a0',
             file='ccbhash-src/ccbhash.py',sha256=sha(ROOT/'ccbhash-src/ccbhash.py')),
         fixture_repository=dict(url='https://github.com/valbucci/binrankbench',commit='6cfda141e0d8ce76d58f1c5e8fc9969b4ba8d8a3'),

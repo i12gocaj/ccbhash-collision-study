@@ -83,6 +83,7 @@ for node in tree:
             story.extend([heading,spacing])
         else:story.append(Paragraph(value,styles['StudyTitle' if node.tag=='h1' else 'StudySubheading' if node.tag=='h3' else 'StudyHeading']))
     elif node.tag=='p':
+        if ''.join(node.itertext()).startswith('Javier González Casares · Revisión'):continue
         img=node.find('img')
         if img is not None:
             path=SOURCE.parent/img.attrib['src']
@@ -97,7 +98,7 @@ for node in tree:
             if next_index<len(tree) and tree[next_index].tag=='pre':paragraph.keepWithNext=True
             if pending_figure is not None:
                 story.append(KeepTogether([*pending_figure,paragraph]));pending_figure=None
-            elif ''.join(node.itertext()).startswith('La conclusión es directa:'):
+            elif ''.join(node.itertext()).startswith('Una firma idéntica no garantiza'):
                 highlight=Table([[paragraph]],colWidths=[width])
                 highlight.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,-1),colors.HexColor('#e6eeeb')),('LINEBEFORE',(0,0),(0,-1),3,colors.HexColor('#246b73')),('LEFTPADDING',(0,0),(-1,-1),12),('RIGHTPADDING',(0,0),(-1,-1),12),('TOPPADDING',(0,0),(-1,-1),10),('BOTTOMPADDING',(0,0),(-1,-1),10)]))
                 story.extend([KeepTogether([highlight]),Spacer(1,10)])
@@ -115,7 +116,7 @@ for node in tree:
         data=[[Paragraph(inline(cell),styles['StudyHeaderCell' if i==0 else 'StudyNumber' if j in numeric_columns else 'StudyCell']) for j,cell in enumerate(row)] for i,row in enumerate(rows)]
         n=len(data[0])
         if n==2: col_widths=[width*.56,width*.44]
-        elif n==3:col_widths=[width*.42,width*.36,width*.22]
+        elif n==3:col_widths=[width*.40,width*.32,width*.28]
         elif n==4:col_widths=[width*.34,width*.18,width*.20,width*.28]
         else:col_widths=[width*.29]+[width*.71/(n-1)]*(n-1)
         table=Table(data,colWidths=col_widths,repeatRows=1,hAlign='LEFT')
@@ -157,8 +158,8 @@ def footer(c,doc):
             c.setFont('Study',31);c.setFillColor(colors.HexColor(['#c8e1d6','#ead6a7','#efc8cf'][i]));c.drawString(x,y+15,value)
             c.setFont('Study-Sans',8.1);c.setFillColor(colors.white);c.drawString(x,y-8,label)
         c.setFont('Study-Sans',10);c.setFillColor(NAVY)
-        c.drawString(54,104,'Código y resultados reproducibles')
-        c.setFont('Study-Sans',8.5);c.drawString(54,83,'6 de octubre de 2026')
+        c.drawString(54,104,'Javier González Casares')
+        c.setFont('Study-Sans',8.5);c.drawString(54,83,'Revisión 1.4   /   12 de diciembre de 2026')
     else:
         c.setStrokeColor(colors.HexColor('#d5dfe3'));c.line(54,42,A4[0]-54,42)
         c.setFont('Study-Sans',8);c.setFillColor(colors.HexColor('#60717b'))
@@ -168,11 +169,11 @@ def footer(c,doc):
 
 path=OUT/'ESTUDIO_CCBHASH.pdf'
 doc=SimpleDocTemplate(str(path),pagesize=A4,rightMargin=54,leftMargin=54,topMargin=50,bottomMargin=52,
-                      title='Estudio de colisiones de CCBHash',
+                      title='Estudio de colisiones de CCBHash · Revisión 1.4',author="Javier González Casares",
                       subject='Análisis experimental y matemático de colisiones con evidencia reproducible',invariant=1)
 doc.build(story,onFirstPage=footer,onLaterPages=footer)
 from pypdf import PdfReader
 reader=PdfReader(str(path));text='\n'.join(page.extract_text() for page in reader.pages)
 assert '32.640' in text and '109.277' in text and len(reader.pages)>5
-dump(ROOT/'study/results/pdf_checks.json',dict(pages=len(reader.pages),characters=len(text),text_extraction='passed',visual_review='pending'))
+dump(ROOT/'study/results/pdf_checks.json',dict(pages=len(reader.pages),characters=len(text),text_extraction='passed',visual_review='pending',manuscript_sha256=hashlib.sha256(SOURCE.read_bytes()).hexdigest(),pdf_sha256=hashlib.sha256(path.read_bytes()).hexdigest()))
 print(canonical(dict(pdf=str(path),pages=len(reader.pages),characters=len(text))))

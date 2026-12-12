@@ -1,0 +1,5 @@
+r2pipe==1.9.6
+numpy==2.2.6
+scipy==1.15.3
+capstone==5.0.6
+unicorn==2.1.4

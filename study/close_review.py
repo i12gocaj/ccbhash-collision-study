@@ -6,6 +6,12 @@ def read(name):
 
 if __name__=='__main__':
     rows=[]
+    for script, result in [('verify_returns.py','returns_review.json'),('reanalysis.py','reanalysis.json')]:
+        saved=read(result)
+        assert saved.get('verifier_sha256',saved.get('script_sha256'))==hashlib.sha256((ROOT/'study'/script).read_bytes()).hexdigest()
+        rows.append(dict(evidence=result,status='passed'))
+    assert read('returns_review.json')['elf_symbols']==1280
+    assert read('reanalysis.json')['deposito']['registros']==7224074
     for name in ('verification.json','audit/summary.json','extensions_verification.json',
                  'contracts.json','integration/summary.json','adversarial/summary.json',
                  'strata/summary.json','interpreter_check.json'):
@@ -64,7 +70,7 @@ if __name__=='__main__':
     runtime['completion_status']='passed: both complete controlled APIs and the four real binaries evaluated'
     dump(ROOT/'study/results/runtime_resolution.json',runtime)
     dump(ROOT/'study/results/protocol_completion.json',dict(
-        status='passed',scope='Every campaign in PROTOCOL.md, including the compiled family and the complete primary archive',
-        pending_protocol_tests=[],unexpected_valid_input_execution_failures=[],checks=rows,
+        status='passed',scope='Consistency of archived protocol evidence and 1.4 checks. This step does not rerun original extraction or compilation.',
+        pending_protocol_tests=[],checks=rows,
         input_accounting=large['counts'],original_source_unchanged=True))
     print(canonical(dict(status='passed',evidence_groups=len(rows),pending_protocol_tests=[])))

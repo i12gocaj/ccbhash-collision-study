@@ -1,22 +1,22 @@
 # Estudio de colisiones de CCBHash
 
-Mecanismos, ejemplos verificables y resultados sobre la implementación pública
+Javier González Casares · Revisión 1.4 · 12 de diciembre de 2026
 
 ## Resumen
 
-CCBHash describe una función mediante trece componentes y compara sus coincidencias con una suma ponderada. Esa descripción facilita la búsqueda de código parecido, pero también permite que funciones distintas reciban exactamente la misma firma. Este estudio examina dónde se pierde la información, separa esa pérdida de las colisiones del hash y aporta ejemplos que pueden reproducirse.
+¿Qué significa que dos funciones compartan exactamente los trece componentes de CCBHash? Este trabajo distingue tres preguntas. ¿En qué etapa dejan de distinguirse sus representaciones? ¿Difieren sus valores de retorno para una misma entrada? ¿Resulta útil recuperar una como candidata de la otra? Las dos primeras pueden resolverse en los ejemplos controlados. La tercera requiere definir la tarea y su referencia de evaluación.
 
-El resultado principal es una familia de 256 funciones x86-64 con la misma firma y valores de retorno diferentes para cualquier entrada de 32 bits. Sus 32.640 pares coinciden también al ampliar los digests textuales de dos a cuatro y ocho bytes. Otros ejemplos muestran el efecto del orden de las instrucciones, de sus multiplicidades y de la normalización de una condición de salto. La evaluación reúne enumeraciones de componentes, búsquedas de primera colisión, dos extracciones de cuatro binarios de control y una familia compilada en cuatro arquitecturas. Se procesan además los 5.489 perfiles del depósito público completo y se cuentan todas las parejas de sus 7.224.074 vectores reconstruidos. Todas las campañas del protocolo y su ampliación han terminado y han superado la verificación interna, realizada con cálculos separados de los generadores.
+Una familia de 256 rutinas x86-64 forma una sola clase de firma y devuelve 256 valores distintos para cada entrada de 32 bits. Las 32.640 parejas ya comparten el vector previo a la compresión. En otra familia, de 1.280 funciones compiladas, la coincidencia del nombre resulta decisiva para 1.248 pares equivalentes en la evaluación al umbral 0,58. En 7.224.074 registros reconstruibles de un depósito público se observan 25.452.152 pares con código recuperado distinto y firma igual. De ellos, 522 se añaden al comprimir los textos a 16 bits.
 
-La conclusión es directa: la igualdad de esta firma no certifica igualdad de comportamiento. El código, las entradas, los testigos y los resultados se acompañan de instrucciones de reproducción.
+Una firma idéntica no garantiza el mismo retorno. Que una coincidencia sea útil o perjudicial depende de la decisión que se tome con ella.
 
 ## 1. La pregunta y los antecedentes
 
-Una firma de similitud necesita conservar unas diferencias y pasar por alto otras. Dos compilaciones de la misma función pueden tener bytes distintos; tratarlas como completamente ajenas sería poco útil. Sin embargo, una representación que elimina demasiada información puede reunir funciones que devuelven resultados diferentes. La cuestión de este trabajo es identificar esas coincidencias en el CCBHash publicado y comprobar qué las causa.
+CCBHash se diseñó para buscar código parecido. Los autores [2] admiten que dos programas con resultados de ejecución distintos pueden conservar similitudes útiles. Eligen atributos tolerantes a ciertas transformaciones y dan prioridad a evitar que se pierdan candidatos. Este estudio examina qué distinciones se conservan cuando exigimos igualdad de firma y qué inferencias permite esa igualdad. La equivalencia de retorno se usa como propiedad de contraste, sin atribuir esa garantía al diseño original.
 
 Se evalúa el repositorio público `pblprz/ccbhash`, en el commit fijado en el anexo. CCBHash se presentó en RECSI 2022 [1] y se desarrolló en Computers & Security en 2024 [2]. Esos trabajos sitúan la propuesta en la comparación de malware mediante características de código. La revisión bibliográfica sirve para entender esa finalidad; las mediciones siguientes se han obtenido sobre la implementación, que se conserva sin modificar.
 
-La búsqueda también localizó la evaluación de Ross, Olukoya y Martínez del Rincón sobre detección de código vulnerable en malware [3, 4], y la evaluación de similitud entre funciones de Bucci, Olukoya y Martínez del Rincón [5-7]. De esta última se reutilizan cuatro binarios de control de BinRankBench y el depósito bruto completo asociado al artículo. Su variante de caracterización difiere del código aquí estudiado: por eso se extraen de nuevo las características y se recalculan las firmas con el núcleo original.
+Se emplean cuatro binarios de control de BinRankBench [5, 6] y los datos brutos exportados del depósito de Bucci y colaboradores [7]. Se vuelven a extraer las características de los cuatro controles. En el depósito amplio se reconstruyen vectores desde metadatos ya extraídos. En ninguno de los dos casos se reutilizan las firmas precalculadas de la variante del benchmark.
 
 Se consultaron los textos completos de [1-3, 5], sus métodos y resultados, junto con los repositorios asociados. Ross y sus colaboradores estudian clasificación y recuperación de funciones vulnerables; las etiquetas del malware se asignan al archivo y su evaluación agrupa coincidencias para relacionarlas con esas etiquetas [3]. Bucci y sus colaboradores estudian recuperación de funciones entre compilaciones, con filtros de procedencia, duplicados y disponibilidad de características [5]. Esas tareas responden a preguntas diferentes de la igualdad exacta de las trece componentes. Aquí se conserva esa distinción: las tasas publicadas no se convierten en tasas propias de colisión.
 
@@ -42,33 +42,33 @@ La firma se obtiene en tres etapas. Primero se extrae y reduce la información d
 | Tamaño del marco de pila | Uno de 16 códigos | 0,02 |
 | Nombre | Digest textual de 16 bits | 0,01 |
 
-La suma es uno. La capacidad nominal de las componentes equivale a 128 bits, pero eso no convierte la firma en una salida aleatoria uniforme de 128 bits. Los atributos están relacionados y algunos pueden permanecer constantes en un conjunto entero de funciones. La implementación entrega un diccionario; su JSON tampoco es una codificación binaria de dieciséis bytes.
+Los pesos suman uno. La capacidad nominal de las componentes equivale a 128 bits, pero eso no convierte la firma en una salida aleatoria uniforme de 128 bits. Los atributos están relacionados y algunos pueden permanecer constantes en un conjunto entero de funciones. La implementación entrega un diccionario; su JSON tampoco es una codificación binaria de dieciséis bytes.
 
-Se considera colisión completa la igualdad exacta de las trece componentes. Una puntuación de 0,90 se registra como una coincidencia alta, sin llamarla colisión completa. Dentro de cada clase de tamaño k se cuentan k(k−1)/2 pares no ordenados. Se informan también las clases, las firmas distintas y el excedente: el número de entradas menos el de firmas distintas. Los duplicados de entrada se identifican antes de interpretar una igualdad como colisión.
+Una colisión completa es una igualdad exacta de los trece componentes entre dos entradas distintas según la unidad de cada ensayo. Una coincidencia de puntuación 0,90 no satisface esta definición. En una clase de tamaño k hay k(k−1)/2 pares no ordenados y k−1 registros excedentes. Los recuentos se refieren a pares de registros, incluso si un mismo patrón se repite en varios perfiles. Cada sección indica si se excluyen códigos iguales.
 
-Para explicar el mecanismo se conserva el vector anterior a la compresión. Si dos funciones ya tienen el mismo vector, el hash no introduce su coincidencia: la pérdida se produjo al extraer o reducir la información. Si dos textos diferentes tienen el mismo digest, existe una colisión de compresión. Si dos cantidades distintas entran en el mismo intervalo, existe una coincidencia por cuantización. Estas causas pueden coexistir.
+Se conserva el vector de seis textos y siete cantidades anterior a la compresión. Dos vectores idénticos producen la misma firma. Cuando los artefactos difieren, esa igualdad describe el resultado de la extracción y la representación. Por sí sola no identifica qué propiedad se descartó, si los artefactos comparten origen ni si la invariancia resulta deseable. Una colisión textual requiere textos distintos con el mismo digest. La cuantización reúne cantidades distintas en un mismo intervalo.
 
-Esta separación es exhaustiva para la construcción estudiada. Sean t₁…t₆ los seis textos y n₁…n₇ las siete cantidades. Dos firmas son iguales si, y solo si, coinciden los seis digests H(tᵢ) y los siete códigos de intervalo Qⱼ(nⱼ). En cada texto, la coincidencia procede de textos iguales o de una colisión del digest; en cada cantidad, de valores iguales o de su agrupación en un intervalo. No existe una cuarta etapa que pueda introducir una colisión completa. La demostración consiste en comparar las trece componentes del diccionario; el comparador se comprueba además en sus 8.192 patrones posibles de igualdad. La clasificación cubre los mecanismos, mientras que los experimentos aportan sus testigos y sus recuentos.
+Sean t₁…t₆ los textos y n₁…n₇ las cantidades. Dos firmas completas son iguales si, y solo si, coinciden los seis digests H(tᵢ) y los siete códigos Qⱼ(nⱼ). Esto se deduce de la comparación componente a componente del diccionario. Clasificamos cada par por la primera igualdad en el orden vector bruto, vector cuantizado con textos íntegros y firma comprimida. Si difieren textos y cantidades, pueden intervenir ambos mecanismos. El incremento asignado al digest incluye esos casos mixtos. La clasificación es exhaustiva en esas etapas y no constituye una atribución causal única del comportamiento.
 
-La diferencia de bytes no basta para demostrar diferencia de comportamiento. Los ejemplos controlados incluyen una fórmula de retorno y una comprobación mediante emulación. En el corpus público, donde no se ha establecido la equivalencia semántica de cada pareja, los recuentos se presentan como descripciones de la muestra.
+Los bytes distintos son compatibles con un mismo comportamiento. Los ejemplos controlados incluyen una fórmula de retorno y comprobaciones simbólicas y por emulación. En el corpus público, donde no se ha establecido la equivalencia semántica de cada pareja, los recuentos se presentan como descripciones de la muestra.
 
 ### Extracción y controles de fidelidad
 
 La extracción utiliza un adaptador explícito de esquema. Renombra claves de direcciones y variables; cuando `afij` no incluye variables, obtiene las listas reales de `afvj`. Conserva las entradas, sus tipos y su campo `kind`. No añade características, ni cambia los intervalos, los digests, los pesos o los reductores de CCBHash. Se ejecutan ambas entradas públicas de la API con ese adaptador sobre toda la familia controlada.
 
-Se utiliza radare2 5.8.8 nativo y radare2 6.0.4 en su distribución oficial WASI. El alojamiento WASI se describe en el anexo, con sus hashes y opciones. Las dos extracciones se mantienen separadas para mostrar el efecto de la versión. Una segunda implementación reconstruye las características desde los JSON brutos y coteja los bytes de las instrucciones con los PE y ELF originales.
+Se utiliza radare2 5.8.8 nativo y radare2 6.0.4 en su distribución oficial WASI. El alojamiento WASI se describe en el anexo, con sus hashes y opciones. Las extracciones se informan por separado. Varían tanto la versión como el entorno de ejecución, por lo que su efecto no puede aislarse. Una segunda implementación reconstruye las características desde los JSON brutos y coteja los bytes de las instrucciones con los PE y ELF originales.
 
 ## 3. Funciones distintas con una firma idéntica
 
 ### Una familia de 256 funciones
 
-Los binarios controlados contienen la misma secuencia de diez instrucciones, con un inmediato c que toma los valores de 0 a 255. La entrada x se recibe en ECX y el resultado se devuelve en EAX. Para cada función:
+Los binarios controlados contienen la misma secuencia de diez instrucciones, con un inmediato c que toma los valores de 0 a 255. La entrada x se recibe en ECX y el resultado se devuelve en EAX. El retorno se calcula con esta expresión.
 
 f_c(x) = 3(x + c) − 1, módulo 2³².
 
-Para dos constantes distintas c y d, la diferencia de resultados es 3(c−d), módulo 2³². Como 3 es invertible en ese módulo y c y d están entre 0 y 255, esa diferencia nunca vale cero. Por tanto, cada par devuelve valores distintos para toda entrada de 32 bits. La prueba se refiere al valor de retorno de estas rutinas, sin atribuirles equivalencia o divergencia de otras propiedades del programa.
+Supóngase que la rutina recibe su argumento en ECX, dispone de una pila válida y puede retornar sin interferencias. Para c y d distintos, la diferencia de los retornos bajos es 3(c−d) módulo 2³². Antes de reducir, su valor absoluto está entre 3 y 765, así que nunca se anula módulo 2³². Cada par discrepa para toda entrada común. Además, como 3 es impar, cada función es una permutación del dominio de 32 bits. Con entradas uniformes todas inducen la misma distribución de salida. Son propiedades compatibles.
 
-Los 256 PE tienen SHA-256 diferentes. Radare2 recupera una función admisible de cada uno y CCBHash les asigna el mismo vector: nombre `entry0`, diez instrucciones, un bloque, el mismo conjunto de operaciones y las mismas características restantes. El inmediato, que cambia el resultado, no participa en la descripción de operaciones.
+Los 256 PE tienen SHA-256 diferentes. Radare2 recupera una función admisible de cada uno y CCBHash les asigna el mismo vector: nombre `entry0`, diez instrucciones, un bloque, el mismo conjunto de tipos de operación y las mismas características restantes. El inmediato, que cambia el resultado, no participa en la descripción de operaciones.
 
 | Resultado de la familia | Valor |
 | --- | --- |
@@ -79,7 +79,7 @@ Los 256 PE tienen SHA-256 diferentes. Radare2 recupera una función admisible de
 | Excedentes de firma | 255 |
 | Comprobaciones de retorno mediante emulación | 8.192 |
 
-La emulación utiliza 32 entradas por función, incluidas fronteras del dominio y entradas pseudoaleatorias fijadas por semilla. Lee los bytes del propio PE y comprueba la fórmula. Esa comprobación detecta errores de generación o ejecución; el argumento algebraico es el que cubre todas las entradas. Las dos entradas de la API, en las dos versiones de radare2, completan 1.024 llamadas sin errores de extracción y reproducen la clase de 256 firmas iguales.
+Las 32 entradas por rutina incluyen fronteras y valores pseudoaleatorios de semilla fija. Las 8.192 emulaciones contrastan casos concretos. La cobertura del dominio procede del argumento algebraico y de la reconstrucción simbólica. Las dos entradas de la API con el adaptador y las dos versiones de radare2 suman 1.024 llamadas. Los 32.640 pares pertenecen a una única clase construida con el mismo nombre recuperado y una plantilla común. No son réplicas independientes.
 
 Una comprobación simbólica separada decodifica los bytes de los PE y recupera sus expresiones de retorno módulo 2³². Verifica la fórmula sin enumerar entradas y cubre también las siete rutinas adicionales, con sus dos caminos en los ejemplos condicionales.
 
@@ -87,7 +87,7 @@ La igualdad persiste con digests de cuatro y ocho bytes porque los textos ya era
 
 ### Orden, multiplicidades y condiciones de salto
 
-La ampliación añade siete rutinas PE64. Una reutiliza el caso base de la familia anterior; no se cuenta como un nuevo artefacto independiente. Las demás permiten aislar otras pérdidas de información.
+La ampliación estudia siete rutinas PE64. Una reutiliza el caso base de la familia anterior; no se cuenta como un nuevo artefacto independiente. Las demás permiten aislar otras pérdidas de información.
 
 | Cambio evaluado | Retornos o propiedad comprobada | Resultado |
 | --- | --- | --- |
@@ -97,9 +97,9 @@ La ampliación añade siete rutinas PE64. Una reutiliza el caso base de la famil
 | Invertir `je` y `jne` | Retornos 1 y 2 intercambiados para toda entrada | Firma completa igual |
 | Añadir un NOP: 41 frente a 42 instrucciones | Mismo retorno 3x−1 | Firma completa igual |
 
-Las diferencias aritméticas de dos o cuatro unidades no se anulan módulo 2³². En el ejemplo condicional, las dos ramas devuelven valores opuestos para cada entrada. Son cuatro parejas con diferencia de retorno demostrada. La pareja de NOP es un control de invariancia útil: conserva el comportamiento, aunque cambia el número bruto de instrucciones. Su igualdad combina la omisión de NOP con la pertenencia de 41 y 42 al mismo intervalo numérico.
+Las tres parejas aritméticas difieren en dos o cuatro unidades módulo 2³². Para x igual a cero, los dos ejemplos condicionales devuelven 1 y 2, respectivamente. Para las demás entradas se intercambian. El par con NOP conserva el retorno y presenta una sola diferencia en el vector bruto, el recuento 41 frente a 42. Ambos recuentos pertenecen al mismo intervalo.
 
-Las siete rutinas suman 224 comprobaciones adicionales de emulación; las dos versiones de radare2 y los tres tamaños de digest reproducen las cinco coincidencias. Así, los ejemplos no dependen únicamente de cambiar inmediatos. CCBHash retiene tipos distintos de operaciones, pero omite su orden y frecuencia y normaliza condiciones que pueden tener efectos diferentes.
+Se seleccionaron cinco comparaciones entre las siete rutinas. Las 224 emulaciones complementan el análisis simbólico. Las dos versiones de radare2 y los tres tamaños de digest reproducen las cinco igualdades. En la pareja condicional, el tipo de instrucción ya coincide en la captura. El campo de operaciones conserva tipos distintos y descarta su orden y frecuencia. Estos ejemplos aíslan efectos en las rutinas estudiadas, sin garantizar invariancia ante cualquier cambio de ese tipo.
 
 ## 4. Colisiones de componentes y concentración
 
@@ -119,7 +119,9 @@ Los CFG cubren todas las opciones del dominio declarado: cuatro vértices, con c
 
 Los tipos de variables locales emplean la misma operación de digest que los argumentos. Se incluyen testigos propios para esa componente, pero no se duplica el mismo dominio como si aportara observaciones independientes. También se guardan 18 parejas de vectores completos que aíslan una colisión de compresión mientras fijan los otros atributos. Son testigos de la transformación, sin afirmar que cada vector sea realizable por un programa.
 
-Para un digest uniforme de b bits y N textos distintos, la esperanza de pares iguales es N(N−1)/(2·2ᵇ). La figura compara esa referencia con los recuentos. El acuerdo en orden de magnitud no demuestra independencia entre atributos ni resistencia criptográfica.
+Bajo un modelo de salidas independientes y uniformes de b bits, cada par de textos distintos coincide con probabilidad 1/2ᵇ. Por linealidad de la esperanza, se esperan N(N−1)/(2·2ᵇ) pares. Uniformidad marginal sin un supuesto sobre las parejas no basta. La referencia se aplica a cada dominio declarado. El acuerdo aproximado no prueba uniformidad, independencia entre atributos ni resistencia criptográfica.
+
+En los 65.536 nombres, el único par coincidente a cuatro bytes tenía valores distintos a dos bytes. Se calcula BLAKE2b con cada longitud de salida. La ampliación reduce aquí el total, pero no conserva necesariamente las mismas parejas.
 
 ![Pares observados y referencia uniforme](figures/partial_collisions.png)
 
@@ -129,13 +131,13 @@ Figura 1. Colisiones parciales de 16 bits sobre textos distintos. La referencia 
 
 Se realizan 200 búsquedas de nombres en espacios separados, con semilla fija y un máximo de 10.000 textos por búsqueda. Todas encuentran una primera colisión antes del límite. La media es 323,695 textos; la mediana, 314,5; el mínimo, 10; y el máximo, 878. La mediana exacta del modelo uniforme de 16 bits es 302.
 
-La distribución se contrasta con la probabilidad discreta exacta de no tener repeticiones, obtenida mediante el producto de (1−j/65.536). El cálculo conserva los empates y el muestreo del modelo cubre todo su soporte, de 2 a 65.537 extracciones. La distancia máxima observada es 0,064584 y una simulación de 2.000 réplicas da p ≈ 0,331, usando la corrección de una unidad para el contraste Monte Carlo. El error estándar Monte Carlo aproximado de esa estimación es 0,011. No se rechaza la referencia a nivel 0,05.
+Se compara la distribución empírica con el modelo independiente uniforme. La probabilidad de no repetir tras n extracciones es el producto de (1−j/65.536) para j de 1 a n−1. Se usa una tabla de la distribución discreta de 2 a 65.537 en doble precisión y se respeta el salto conjunto de los empates. Con 2.000 réplicas, 661 distancias son al menos tan grandes como la observada (0,064584). La corrección Monte Carlo da (661+1)/(2.000+1) ≈ 0,331 y un error estándar aproximado de 0,011. No se rechaza la referencia al 5 %. La tabla evalúa la fórmula en coma flotante, que redondea las colas extremas.
 
 ![Primera colisión: referencia y búsquedas](figures/birthday_cdf.png)
 
 Figura 2. Distribución acumulada del número de textos necesarios hasta la primera colisión. Las búsquedas se refieren a nombres, no a colisiones completas entre funciones.
 
-Se comprueba asimismo el equilibrio de los dieciséis bits en cada uno de los cinco dominios textuales: 80 contrastes binomiales, corregidos conjuntamente con Holm. Ninguno rechaza al 5%; el menor p ajustado es 0,562604. Esta prueba examina el equilibrio marginal de bits en esos dominios. No demuestra uniformidad conjunta ni elimina las colisiones observadas.
+En los cinco dominios se contrasta que cada bit tenga probabilidad marginal 1/2 bajo la referencia de salidas independientes entre textos distintos. Los 80 contrastes binomiales forman una familia con corrección de Holm. El menor valor p ajustado es 0,562604. Este análisis exploratorio es distinto del ensayo de primera repetición. Ninguno demuestra que el algoritmo determinista produzca salidas independientes o uniformes en otros dominios.
 
 ### Cuantización numérica
 
@@ -161,11 +163,13 @@ Con dos o más textos variables no aparecen colisiones completas en estos estrat
 
 El último estrato deja solo dieciséis bits variables en la firma original. Por eso sería incorrecto usar una referencia uniforme de 128 bits para todos sus pares. Se trata de vectores artificiales: sirven para examinar la dependencia del resultado respecto a la distribución de atributos, sin estimar una frecuencia de programas ni de errores semánticos.
 
-## 5. Funciones compiladas y parejas con comportamiento conocido
+## 5. Funciones compiladas y equivalencia de retorno
 
 Para estudiar el efecto de la compilación se escribe una familia de 64 funciones en C sin aritmética con signo ni dependencias de bibliotecas. Cada función devuelve 3(x+c)−1 módulo 2³². Sus variables locales volátiles conservan una secuencia de accesos que permite analizar las funciones incluso después de optimizarlas. Una misma constante c define una pareja equivalente respecto al valor de retorno; dos constantes distintas definen retornos diferentes para cualquier x. La etiqueta procede de esa propiedad demostrada, antes de calcular CCBHash.
 
-Se utiliza Clang 19.1.7, distribuido con Zig 0.14.1, para compilar x86-64, ARM de 32 bits, AArch64 y RISC-V de 64 bits, en O0, O1, O2, O3 y Os. Las veinte combinaciones producen 1.280 funciones. Los símbolos ELF identifican cada función; el nombre que recupera radare2 se conserva como característica, incluso cuando difiere del nombre del símbolo. Se comprueban todos los bytes recuperados contra el ELF y se ejecutan 16 entradas por función con Unicorn. Las 20.480 salidas coinciden con su fórmula.
+Con Clang 19.1.7 de Zig 0.14.1 se compilan cuatro arquitecturas (x86-64, ARM32, AArch64 y RISC-V64) en O0, O1, O2, O3 y Os. Los símbolos ELF identifican 64 funciones por objeto. Se conserva el nombre recuperado por radare2, que a veces difiere del símbolo. Los bytes se cotejan con los del símbolo y las 20.480 ejecuciones en Unicorn, 16 por función, concuerdan con la fórmula.
+
+En la revisión 1.4 se decodifican también los 1.280 símbolos completos con Capstone. Se representan los valores bajos de registros y posiciones locales mediante pares (a,b) que denotan ax+b módulo 2³². Se comprueban los marcos de pila, lecturas de posiciones ya definidas, sumas, restas, escalados y operaciones neutras. La secuencia debe terminar en el retorno previsto. Las operaciones no contempladas interrumpen la comprobación. Cada símbolo produce (3, 3c−1) reducido al módulo. La prueba presupone decodificación correcta, llamada válida, pila accesible sin interferencias y la semántica de las instrucciones modeladas. No se extiende a otros efectos ni a otras compilaciones.
 
 Se calculan las 818.560 parejas posibles. De ellas, 817.408 contienen código recuperado diferente. Para elegir un umbral se utilizan solo las constantes 0-31; las constantes 32-63 forman la evaluación separada. Las parejas que mezclan ambos grupos se guardan, pero no intervienen en la elección ni en la medición del umbral. Así, ninguna variante de una función del segundo grupo entra en calibración.
 
@@ -180,13 +184,34 @@ Cada grupo contiene 204.480 parejas: 6.080 equivalentes y 198.400 diferentes. Se
 | Sensibilidad | 61,94% | 62,11% |
 | Fracción de parejas diferentes aceptadas | 44,63% | 44,50% |
 
-No aparecen colisiones completas perjudiciales en estos dos grupos. Las diferencias de nombre bastan para distinguir algunas firmas exactas, aunque sus puntuaciones siguen siendo muy próximas. Una puntuación alta tiene aquí un significado distinto de la igualdad completa: las funciones comparten deliberadamente estructura y operaciones, pero pueden devolver resultados diferentes.
+Ninguno de los 806.400 pares de constantes diferentes de toda la familia comparte firma completa, incluidos los cruces entre los dos grupos. El umbral 0,58 se eligió para la igualdad del retorno. El 44,50 % de la evaluación mide aceptación de pares con retornos diferentes a ese umbral. La fracción de esos pares con firma idéntica es cero.
 
 ![Comportamiento del umbral en la familia compilada](figures/compiled_roc.png)
 
 Figura 3. Sensibilidad frente a aceptación de parejas con retorno distinto en la evaluación separada. El punto señala el umbral elegido exclusivamente en calibración. Las proporciones describen la familia aritmética compilada, cuyas etiquetas se conocen por construcción.
 
-El experimento mide a la vez recuperación de funciones equivalentes entre compilaciones y confusión entre funciones de estructura similar. Sus recuentos son exactos sobre la familia enumerada; las numerosas parejas comparten funciones, por lo que no se tratan como ensayos binomiales independientes.
+### Sensibilidad al nombre, la arquitectura y las repeticiones
+
+Los análisis siguientes se añadieron después de observar los resultados originales. Los nombres de fuente siguen el patrón `case_XX`, donde XX codifica la constante. Separar las fórmulas entre calibración y evaluación impide reutilizar una misma constante, pero mantiene esa relación entre nombre y etiqueta. Se vuelven a comparar las firmas ya extraídas. Eliminar una columna en esta comparación no reproduce lo que ocurriría al quitar símbolos antes de desensamblar.
+
+| Regla en evaluación | Aceptados de 6.080 equivalentes | Aceptados de 198.400 diferentes |
+| --- | --- | --- |
+| Umbral 0,58 original | 3.776 | 88.288 |
+| Umbral 0,58 sin nombre | 2.528 | 88.288 |
+| Solo igualdad del digest del nombre | 3.936 | 6 |
+| Igualdad de los trece componentes | 672 | 0 |
+| Igualdad de los otros doce | 672 | 30.752 |
+
+El nombre aporta una centésima. En 1.248 pares equivalentes eleva la puntuación de 0,57 a 0,58. Sin el nombre quedan 99 puntos enteros. El umbral 0,58 requiere al menos 58 porque 0,58 × 99 = 57,42. La sensibilidad baja del 62,11 % al 41,58 %. En ambos grupos, al recorrer todos los cortes enteros de 0 a 99 sobre los doce componentes, la mejor exactitud equilibrada es 50 %. Estas observaciones describen una familia que deliberadamente comparte operaciones y estructura.
+
+| Arquitecturas en evaluación | Equivalentes aceptados / total | Diferentes aceptados / total |
+| --- | --- | --- |
+| Misma arquitectura | 1.280 / 1.280 | 49.600 / 49.600 |
+| Arquitecturas distintas | 2.496 / 4.800 | 38.688 / 148.800 |
+
+Al umbral fijado, se acepta todo par de la misma arquitectura. Entre arquitecturas, se acepta el 52 % de los equivalentes y el 26 % de los diferentes. Las 640 variantes de evaluación contienen 320 secuencias de bytes distintas. Si se excluyen los 576 pares con bytes idénticos quedan 3.200 positivos aceptados de 5.504 (58,14 %) y 88.288 negativos aceptados de 198.400. Excluir esos pares no elimina la dependencia entre variantes.
+
+Ninguna de estas medidas estima la eficacia de recuperación en una base externa. Las parejas comparten funciones y no constituyen ensayos binomiales independientes.
 
 ## 6. Resultados sobre cuatro binarios públicos
 
@@ -211,7 +236,7 @@ Se cotejan con los ficheros de entrada las 48.750 instrucciones de la primera ex
 | Colisiones completas | 2 | 2 |
 | Pares elevados por compresión textual | 3 | 3 |
 
-Las dos colisiones completas son las parejas `entry.init0` y `entry.fini0` de libpng y VLC. Tienen bytes recuperados diferentes, pero no se ha demostrado que su comportamiento sea distinto. En ambos casos el vector de características ya coincide antes de comprimir; las coincidencias permanecen con cuatro y ocho bytes. No se presentan como prueba de dos errores semánticos.
+Las dos igualdades completas relacionan libpng con VLC, una entre las dos rutinas llamadas `entry.init0` y otra entre las dos llamadas `entry.fini0`. Sus vectores ya coinciden antes de comprimir y la igualdad se mantiene con cuatro y ocho bytes. En las capturas difieren los bytes de 3 de 16 instrucciones y de 5 de 14, respectivamente. Es compatible con código común de inicialización y cierre. No se dispone de una etiqueta que permita decidir si sus efectos coinciden.
 
 La compresión añade tres coincidencias de nombre y eleva 0,01 la puntuación de sus parejas. Ninguna cruza los umbrales 0,50, 0,75, 0,90 o 1,00 por esa causa. En la extracción 5.8.8, la cuantización añade, por componente, 1.844 parejas en complejidad, 51 en llamadas entrantes, 248 en salientes, 780 en variables, 3.806 en bloques, 710 en instrucciones y 1.767 en marco de pila. Esas parejas pueden solaparse; sumarlas no da el número de colisiones completas.
 
@@ -231,9 +256,9 @@ El reductor de variables solo acepta las clases `arg` y `var`. Las listas actual
 
 Como comprobación secundaria se analizan los JSON distribuidos por el benchmark. De 649 registros, 177 se filtran, 146 carecen de CFG y 102 de variables; quedan 224 funciones y 24.976 pares. Reproducen las dos colisiones completas, aunque su menor cobertura aconseja usar las extracciones nuevas como resultado principal. No se suman esas observaciones a las nuevas como si fueran muestras independientes.
 
-## 7. El corpus público completo
+## 7. Vectores reconstruibles del depósito público
 
-La ampliación utiliza el archivo bruto de Zenodo asociado al trabajo de Bucci y sus colaboradores [5-7]. Se descargan sus 29.071.158.824 bytes, se comprueba el MD5 publicado y se calcula SHA-256. El inventario contiene 5.489 perfiles binarios de siete proyectos: ClamAV, curl, Nmap, OpenSSL, UnRAR, Z3 y zlib. Se recorren todos los perfiles, sin elegirlos por la puntuación obtenida. Los perfiles combinan 6 variantes de arquitectura, 8 combinaciones de compilador y versión y 5 niveles de optimización.
+Se estudia el archivo bruto de Zenodo de Bucci y colaboradores [5-7]. En la campaña original se descargaron sus 29.071.158.824 bytes, se cotejó el MD5 publicado y se calculó SHA-256. El inventario comprende 5.489 perfiles de ClamAV, curl, Nmap, OpenSSL, UnRAR, Z3 y zlib. Se incluyen seis variantes de arquitectura, ocho combinaciones de compilador y versión y cinco niveles de optimización. Se recorre el inventario sin seleccionar por puntuación.
 
 El depósito contiene metadatos de radare2 6.0.4, grafos, instrucciones y variables. Se reconstruye el vector de CCBHash a partir de esos datos; las firmas precalculadas de la variante del benchmark no se reutilizan. Los cuatro binarios de control permiten contrastar las conversiones de esquema con extracciones propias. Las comprobaciones incluyen 1.298 conversiones de destinos del CFG y 2.659 entradas de variables. La relación entre una variable y una función se resuelve por dirección: un nombre repetido no autoriza a trasladar las variables de otra función.
 
@@ -247,7 +272,7 @@ Cada función del registro de metadatos se asigna exactamente a una categoría. 
 | Sin variables exportadas para su dirección | 441.379 |
 | Vectores completos evaluados | 7.224.074 |
 
-Para los 7.224.074 vectores completos se cuentan todas las parejas mediante agrupación de firmas, sin muestrear parejas. El dominio contiene 26.093.618.966.701 pares: 39.981.119.871 dentro de un mismo perfil y 26.053.637.846.830 entre perfiles. Las columnas de firma contienen las seis salidas textuales y los siete códigos numéricos; su igualdad se compara byte a byte.
+Cada registro se identifica por perfil y dirección. Hay 5.357 perfiles con al menos un vector completo. Los 7.224.074 registros evaluables representan el 27,69 % del inventario y el 37,19 % de los 19.422.541 que superan el filtro. Se desconocen las tasas en los registros sin información suficiente. Se cuentan por agrupación los 26.093.618.966.701 pares posibles, 39.981.119.871 internos y 26.053.637.846.830 entre perfiles. De ellos, 26.093.606.574.499 contienen código recuperado distinto. Las firmas incluyen los seis digests y los siete códigos y se comparan byte a byte.
 
 Se identifican por SHA-256 tanto el vector previo a la compresión como el código recuperado. Este último identificador reúne la disposición relativa de los bloques y los bytes de sus instrucciones. Permite separar las coincidencias que repiten ese código de las que reúnen código recuperado diferente. Esa diferencia es una propiedad de los datos; la divergencia de comportamiento se demuestra en las familias controladas, no se deduce de un hash de bytes.
 
@@ -261,15 +286,35 @@ Se identifican por SHA-256 tanto el vector previo a la compresión como el códi
 
 La última columna permite atribuir las coincidencias por etapas. Antes de cuantizar ya aparecen 24.860.645 pares con código recuperado diferente e identificador de vector bruto igual. La cuantización añade 590.985. La compresión de textos añade 522, 0 y 0 pares para digests de dos, cuatro y ocho bytes, respectivamente. Las etapas se aplican en ese orden; sus incrementos no se suman como causas independientes por función.
 
-Se comprueba sobre todas las filas que cada clase de igualdad pertenece a una sola clase de la etapa siguiente. Esa condición justifica restar los recuentos para atribuir cada incremento. Las particiones con digests de cuatro y ocho bytes coinciden con la etapa previa al digest: se verifica la aplicación entre clases y la igualdad de su número, no solo la suma de pares. La identidad previa se refiere a las claves SHA-256 declaradas en la tabla; las firmas se comparan con todos sus bytes.
+Se comprueba que cada clase bruta está contenida en una sola clase cuantizada y que cada clase cuantizada está contenida en una sola clase de cada tamaño de digest. Esto permite restar los recuentos. Para cuatro y ocho bytes se verifica además la igualdad del número de clases respecto a la etapa previa. Así, las particiones coinciden en estos registros. No se presupone que los tres tamaños estén anidados entre sí en general. La igualdad previa se refiere a las claves SHA-256 declaradas.
+
+### Desglose posterior por perfil y procedencia
+
+| Ámbito de los pares | Vector bruto | Añade cuantizar | Añade comprimir | Total |
+| --- | --- | --- | --- | --- |
+| Mismo perfil | 0 | 0 | 112 | 112 |
+| Entre perfiles | 24.860.645 | 590.985 | 410 | 25.452.040 |
+| Total | 24.860.645 | 590.985 | 522 | 25.452.152 |
+
+La tabla incluye solo pares con código recuperado distinto. La compresión de 16 bits añade el 0,00205 % de esas igualdades de firma. Dentro de un perfil las 112 igualdades requieren compresión. Ningún nombre recuperado se repite dentro de su perfil entre los registros incluidos, de modo que no puede haber igualdad interna del vector bruto ni del cuantizado. De los 522 pares añadidos, 314 tienen nombres diferentes, incluidos los 112 internos. Otros atributos también podrían intervenir.
+
+| Unidad de recuento | Cantidad |
+| --- | --- |
+| Pares con el mismo proyecto y nombre | 24.383.639 |
+| Pares internos de ClamAV | 18.956.557 |
+| Registros con al menos una pareja de código distinto y firma igual | 3.105.981 |
+| Registros con alguna pareja adicional al comprimir | 419 |
+| Registros que solo tienen esas parejas al comprimir | 177 |
+
+En las dos primeras filas el denominador es 25.452.152 pares. El 95,80 % comparte proyecto y nombre, una observación compatible con recompilaciones. El nombre interviene en la firma, por lo que su coincidencia no es una etiqueta independiente de origen. ClamAV aporta el 17,11 % de los vectores y el 74,48 % de los pares. Las clases grandes pesan cuadráticamente al contar pares. Las tres últimas filas cuentan una sola vez cada registro afectado entre los 7.224.074. No se mide la posición de los candidatos en una búsqueda ni la consecuencia de aceptar una coincidencia.
 
 ![Funciones reconstruidas por proyecto](figures/large_projects.png)
 
-Figura 5. Funciones con las trece componentes reconstruidas, desglosadas por proyecto. Se incluye cada perfil del depósito; las categorías de procedencia de la tabla anterior explican la diferencia con el total de metadatos.
+Figura 5. Funciones con las trece componentes reconstruidas, desglosadas por proyecto. Los perfiles sin vectores completos aportan cero a la figura. La tabla de cobertura de la sección 7 detalla las exclusiones.
 
 El cálculo sobre grafos grandes utiliza un serializador en C que conserva el recorrido, la reasignación de identificadores y el orden del algoritmo original. Cuando un nodo se revisita, todas sus aristas ya se emitieron: actualizar su identificador sin volver a explorar esas aristas conserva exactamente la cola y la salida. Esta equivalencia se contrasta con el código original y una implementación Python en 66.476 casos, incluidos todos los grafos dirigidos de cuatro nodos, y en cinco casos adicionales dirigidos. La aceleración permite terminar la campaña manteniendo el modelo evaluado.
 
-Un segundo recuento, realizado con NumPy sobre todas las columnas exportadas, reproduce los resultados de SQL. Comprueba firmas distintas, clases, excedentes, clase máxima, pares iguales y pares con código recuperado diferente para los cinco niveles. También reproduce la partición dentro de cada perfil y entre perfiles. Se reconstruyen por otra implementación 15.528 vectores desde sus entradas brutas: tres por perfil cuando dispone de al menos tres funciones completas, y todas sus funciones completas cuando tiene menos. Se cotejan sus firmas en los tres tamaños de digest y se vincula cada reconstrucción a su fila exportada. Se comprueban además las 50.568.518 cantidades brutas y sus códigos de intervalo mediante búsqueda en los límites obtenidos del AST original. Los tres tamaños de firma coinciden en esos códigos. Se conservan y verifican los recuentos de advertencias de serialización por función. El archivo portable permite repetir estas comprobaciones y los recuentos completos sin volver a descargar el depósito.
+El recuento en NumPy reproduce el de SQL para los cinco niveles y sus particiones internas y externas. Se cotejan además los 50.568.518 valores numéricos con los intervalos y las tres firmas. La verificación de reconstrucción desde metadatos cubre 15.528 casos, los tres primeros válidos por perfil o todos si hay menos de tres. Es una selección determinista, sin garantía de representatividad. Las advertencias de serialización afectan a 425.659 registros y se conservan. Los controles de esquema y la muestra no demuestran la corrección de cada extracción del depósito.
 
 ## 8. Grafos y comportamiento del comparador
 
@@ -281,17 +326,17 @@ La comparación de archivos promedia el mejor candidato de cada función del arc
 
 Se comprueban las 8.192 combinaciones posibles de igualdad o desigualdad de las trece componentes, con un cálculo de referencia de pesos enteros. También se cotejan 2.016 parejas reales seleccionadas con una semilla fija y controles de comparación dirigida, empates y reutilización de candidatos. En aritmética de coma flotante la suma puede ser 1,0000000000000002. Las colisiones completas se deciden por igualdad del diccionario; los umbrales numéricos usan una tolerancia de 10⁻¹².
 
-Los 35 grupos de contratos cubren además repetibilidad, Unicode, persistencia, dimensiones de digest y entradas incompletas o vacías. Se exige que las trece componentes estén presentes para contar una colisión completa. Los controles de entradas inválidas guardan por separado las excepciones esperadas; las campañas con entradas válidas deben terminar sin fallos de procesamiento.
+Los 35 grupos de comprobaciones de la API cubren repetibilidad, Unicode, persistencia, dimensiones de digest y entradas incompletas o vacías. Se exige que las trece componentes estén presentes para contar una colisión completa. Los controles de entradas inválidas guardan por separado las excepciones esperadas; las campañas con entradas válidas deben terminar sin fallos de procesamiento.
 
 ## 9. Qué queda demostrado
 
-Los ejemplos controlados demuestran que la firma completa puede reunir rutinas con valores de retorno distintos para toda entrada del dominio declarado. La causa principal en esos ejemplos es la información omitida antes de aplicar BLAKE2b. Los hashes parciales de dieciséis bits añaden otra fuente de coincidencias, medible mediante enumeraciones y búsquedas reproducibles. La cuantización añade la suya al agrupar cantidades diferentes.
+En las rutinas controladas, la igualdad exacta de firma es compatible con retornos distintos para cualquier entrada común de 32 bits. Eso impide usar la firma como certificado de igualdad de retorno. La misma coincidencia puede ser útil para localizar variantes de una rutina. Determinar un perjuicio requeriría fijar una decisión y medir sus consecuencias.
 
-Ampliar los digests reduce las coincidencias de compresión en los dominios probados. No corrige las coincidencias debidas a inmediatos, orden, multiplicidades o condiciones ya perdidas, ni separa valores incluidos en el mismo intervalo. En los cuatro binarios de control, las dos colisiones completas se deben a vectores previos iguales y sobreviven tanto al cambio de versión como al análisis de sensibilidad del CFG. El depósito amplio confirma que las coincidencias deben examinarse por etapas: sus recuentos separan representación, cuantización y compresión, y distinguen el código recuperado igual del diferente.
+Los vectores de la familia de 256 rutinas coinciden antes de la compresión. Cambiar la longitud del digest no recupera lo omitido. En los datos reconstruidos, con cuatro y ocho bytes se observan las mismas clases de firma completa que antes de comprimir. En el dominio aislado de nombres hay una coincidencia a cuatro bytes. El efecto observado depende del dominio y del nivel de comparación.
 
-Estos resultados permiten discutir CCBHash como herramienta para recuperar candidatos de similitud. Una decisión que necesite igualdad de comportamiento requiere evidencia adicional sobre la función o la propiedad que interesa. La frecuencia de una coincidencia y su coste práctico dependerán del corpus, de los atributos compartidos y de la búsqueda del máximo entre muchos candidatos.
+Los incrementos por etapa cuantifican igualdades dentro de este corpus. No descomponen los 24.860.645 pares de vector bruto igual entre inmediatos, orden, multiplicidad, saltos, código compartido y efectos de extracción. Los recuentos no permiten ordenar esos factores por importancia práctica. Tampoco estiman falsos positivos en malware.
 
-El cierre del protocolo exige que las campañas estén terminadas y que sus verificadores reproduzcan los resultados. Cada tasa se refiere al conjunto de funciones definido en su experimento. Las etiquetas de la familia compilada se establecen mediante fórmulas de retorno y el umbral se fija en calibración antes de medir la evaluación separada. Los recuentos exactos de firmas se obtienen agrupando las componentes completas.
+El nombre y la arquitectura condicionan las cifras de la familia compilada. Para evaluar recuperación harían falta una tarea especificada, referencias independientes del nombre, variantes con y sin símbolos, medidas por consulta y una separación por proyectos o familias. Aquí se documentan límites de interpretación y resultados de las pruebas realizadas.
 
 ## Anexo. Reproducción y cierre de la revisión
 
@@ -303,9 +348,9 @@ El objeto de estudio es el commit `fd40d49973f5129c171dc5849ec6a8bb5fdd88a0` de 
 
 Ese valor corresponde a la copia de trabajo de Windows, con finales de línea CRLF. El fichero tal como está en el commit, con finales LF, tiene SHA-256 `5522164c0b595db171c74b298b79db23c7dff6185d0232c9c449deacf2946193`. Ambos contienen el mismo texto, y los scripts aceptan cualquiera de las dos formas.
 
-Los fixtures se fijan al commit `6cfda141e0d8ce76d58f1c5e8fc9969b4ba8d8a3` de BinRankBench. Se conservan fuentes, licencias, SHA-256, opciones de análisis y JSON brutos. Los binarios propios son benignos. Los cuatro binarios públicos se analizan estáticamente; la emulación se limita a las rutinas controladas.
+Los fixtures se fijan al commit `6cfda141e0d8ce76d58f1c5e8fc9969b4ba8d8a3` de BinRankBench. Se conservan fuentes, licencias, SHA-256, opciones de análisis y JSON brutos. Los binarios propios son rutinas aritméticas de prueba. Los cuatro binarios públicos se analizan estáticamente; la emulación se limita a las rutinas controladas.
 
-El entorno principal usa Python 3.12.14 en Windows 11 Pro 10.0.26200, AMD Ryzen 7 PRO 4750U. Las 21 dependencias están fijadas en `study/requirements.txt`. La comprobación con Python 3.9.0, indicado por el repositorio, reproduce 4.260 transformaciones de vectores completos, los 243.363 digests textuales y los 70.007 valores numéricos; cinco sondas adicionales reproducen la API con radare2 5.8.8. Los números anteriores identifican exactamente las comprobaciones del intérprete.
+La campaña original usó Python 3.12.14 en Windows 11 Pro 10.0.26200, AMD Ryzen 7 PRO 4750U. Las 21 dependencias están fijadas en `study/requirements.txt`. La comprobación con Python 3.9.0, indicado por el repositorio, reproduce 4.260 transformaciones de vectores completos, los 243.363 digests textuales y los 70.007 valores numéricos; cinco sondas adicionales reproducen la API con radare2 5.8.8. Los números anteriores identifican exactamente las comprobaciones del intérprete.
 
 La [distribución oficial de radare2 6.0.4](https://github.com/radareorg/radare2/releases/tag/6.0.4) se ejecuta con Wasmtime 49.0.0. El módulo WASI original queda identificado por su SHA-256. `prepare_wasi.py` añade únicamente un export para acceder al puntero mutable de pila existente; comprueba que todas las demás secciones, incluidas las de código y datos, permanecen idénticas. El host aumenta la memoria y sitúa allí una pila de 64 MiB antes de iniciar el módulo. Se montan las bases de datos de tipos de la misma distribución. Es una configuración del entorno de ejecución documentada y reproducible, utilizada en las campañas con radare2 6.0.4.
 
@@ -332,11 +377,11 @@ La adaptación de esquema está en `study/compat.py`. Sus reglas y las capturas 
 | Intérprete original | Paridad del núcleo con Python 3.9.0 y cinco sondas de API |
 | Revisión lógica y matemática | Pesos racionales, retornos simbólicos de los PE y refinamiento de todas las particiones |
 
-`verify_results.py`, `run_audit.py`, `verify_extensions.py`, `verify_compiled.py` y `verify_large.py` realizan cálculos separados de los generadores. Reconstruyen características, ordenan grupos para contar colisiones, obtienen límites del AST original, verifican los CSV de pares y repiten el contraste discreto de cumpleaños mediante otra formulación. Todos pasan. La verificación utiliza cálculos separados de los generadores y permite contrastar los resultados sin repetir la generación de los datos.
+Los verificadores cotejan resultados guardados, capturas, curvas, clases de igualdad y tablas. En la revisión 1.4 se añadieron `verify_returns.py` para los objetos aritméticos y `reanalysis.py` para las comparaciones posteriores al protocolo. Las comprobaciones son internas. La automatización de recuentos no garantiza por sí sola la idoneidad de las etiquetas o la validez externa.
 
 `publication_audit.py` añade una revisión de los argumentos: suma racional de pesos, 202 filas de métricas y selección del umbral con aritmética exacta, expresiones simbólicas recuperadas de los PE y clasificación de los pares por etapas. Los recuentos se repiten con enteros Python. Su explicación y salida constan en `study/REVISION_PUBLICACION.md` y `study/results/publication_audit.json`.
 
-`close_review.py` exige las evidencias anteriores y devuelve listas vacías de pruebas pendientes y fallos inesperados en entradas válidas. Los registros brutos conservan las decisiones de extracción y las advertencias por función. 
+La revisión 1.4, con Python 3.12.13 en macOS arm64, emplea los objetos y capturas archivados de la versión 1.3 y repite las emulaciones de las familias propias. Recuenta las columnas portables y verifica la muestra disponible. Se conservan de la campaña original la compilación, las extracciones de radare2 y el procesamiento del archivo bruto de 29 GB. Las comprobaciones históricas de Windows se identifican en la guía de reproducción. La revisión de código, análisis y redacción ha contado con asistencia de IA.
 
 ### Cómo repetirlo
 
@@ -347,13 +392,13 @@ En Windows, desde la raíz del paquete y con Python 3.12:
 ./study/run_all.ps1 -Python 'python' -ReextractControlled
 ```
 
-El primer comando instala las dependencias en `.tools/python` y descarga los entornos oficiales con comprobación de SHA-256. El segundo reconstruye las entradas propias, ejecuta las campañas y verifica su cierre. Incluye la descarga comprobada del archivo bruto de 29 GB y el procesamiento de todos sus perfiles; el contenido se lee por bloques sin expandir sus 574 GB a disco. `-SkipPdf` evita reconstruir el documento. Una regeneración del PDF requiere revisar su composición visual; el generador deja esa comprobación pendiente hasta completarla.
+Las órdenes anteriores describen la campaña original en Windows con los recursos de terceros del paquete completo. No se han probado de extremo a extremo en esta revisión. La regeneración desde cero incluye el archivo bruto de 29 GB. Para verificar los resultados sin regenerarlos puede utilizarse el procedimiento siguiente sobre una copia del paquete 1.4.
 
-Para contrastar los resultados guardados se ejecutan `study/verify_results.py`, `study/run_audit.py`, `study/verify_extensions.py`, `study/verify_compiled.py`, `study/verify_large.py` y `study/publication_audit.py`. Los dos últimos usan las columnas completas incluidas en el paquete y no necesitan descargar de nuevo el archivo bruto. Para verificar la integridad del paquete antes de regenerar resultados: `python study/provenance.py --verify-manifest`. Las semillas constan en los JSON y en la procedencia. Los tiempos de ejecución son informativos y no se interpretan como una comparación optimizada de rendimiento.
+Primero comprobar el manifiesto con `python study/provenance.py --verify-manifest`. Después ejecutar `python study/review_saved.py` con Python 3.12 y las dependencias de revisión. Se requieren las columnas, los resúmenes por perfil, las muestras y los controles incluidos en el paquete. La guía detalla las dependencias, el alcance y las órdenes por separado. Los verificadores escriben evidencia nueva en la copia de trabajo.
 
-El ZIP contiene el manuscrito, PDF, figuras PNG/SVG/PDF, CSV, JSON brutos, testigos, scripts, entradas y licencias. Excluye herramientas descargables y los resultados externos de `evaluation/intermediate`, `evaluation/output` y `evaluation/build_output` de BinRankBench, que no son necesarios para estas campañas. La copia local del repositorio permanece completa. SHA-256 detecta cambios de fichero; el manifiesto no se presenta como firma digital ni sello de tiempo independiente.
+El paquete completo contiene el manuscrito, PDF, figuras PNG/SVG/PDF, CSV, JSON brutos, testigos, scripts, entradas y licencias. Excluye herramientas descargables y los resultados externos de `evaluation/intermediate`, `evaluation/output` y `evaluation/build_output` de BinRankBench, que no son necesarios para estas campañas. SHA-256 detecta cambios de fichero; el manifiesto no se presenta como firma digital ni sello de tiempo independiente.
 
-El paquete reúne las evidencias necesarias para revisar y reproducir los resultados del manuscrito.
+La versión 1.3 de los datos de partida está archivada en [Zenodo](https://doi.org/10.5281/zenodo.24406637). Esta revisión 1.4 es un documento de trabajo y no atribuye al DOI anterior los nuevos análisis.
 
 ## Referencias
 
@@ -365,7 +410,7 @@ El paquete reúne las evidencias necesarias para revisar y reproducir los result
 
 [4] Ross, N. et al. *fuzzy-vulnerable-malware*. [Repositorio de evaluación](https://github.com/nross12/fuzzy-vulnerable-malware).
 
-[5] Bucci, V.; Olukoya, O.; Martínez del Rincón, J. (2026). *Bridging the compilation gap: a taxonomy and evaluation of fuzzy hashes for binary function similarity analysis*. Computers & Security 171, 105077; publicación en línea 30 de julio de 2026. [Ficha institucional](https://pure.qub.ac.uk/en/publications/bridging-the-compilation-gap-a-taxonomy-and-evaluation-of-fuzzy-h/), [DOI](https://doi.org/10.1016/j.cose.2026.105077).
+[5] Bucci, V.; Olukoya, O.; Martínez del Rincón, J. (2026). *Bridging the compilation gap: a taxonomy and evaluation of fuzzy hashes for binary function similarity analysis*. Computers & Security 171, 105077. [Texto institucional](https://pureadmin.qub.ac.uk/ws/files/706016442/Bridging_the_compilation_gap_2026.pdf), [DOI](https://doi.org/10.1016/j.cose.2026.105077).
 
 [6] Bucci, V. et al. *BinRankBench*, commit `6cfda141e0d8ce76d58f1c5e8fc9969b4ba8d8a3`. [Repositorio](https://github.com/valbucci/binrankbench).
 

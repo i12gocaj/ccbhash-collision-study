@@ -1,7 +1,8 @@
 {
-  "manuscript_sha256": "d92c0d307b6d42fb8a61f54ad45ec5da1acd1fb275956f1a7a3cbbd23b830495",
-  "quantitative_tables_checked": 9,
-  "scope": "Reported result tables checked against JSON; prose additionally reviewed",
+  "figure_data_files_checked": 5,
+  "manuscript_sha256": "e2b33332fa14f6b7fd18faab7875c1fe20e6b813696fa29946291916dce052f2",
+  "quantitative_tables_checked": 13,
+  "scope": "13 numeric tables compared with saved metrics. Additional checks on witnesses and selected prose; no automated certification of all prose or the coverage inventory.",
   "status": "passed",
-  "tables_checked": 11
+  "tables_checked": 15
 }

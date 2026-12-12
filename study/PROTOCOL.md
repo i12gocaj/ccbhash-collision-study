@@ -1,6 +1,6 @@
 # Protocolo de evaluación de colisiones de CCBHash
 
-El cierre automático exige la ejecución y verificación de todas las campañas descritas en este archivo. Las enumeraciones completas se identifican por su dominio; los ejemplos de divergencia se apoyan en una prueba algebraica y en ejecución controlada.
+El protocolo de partida corresponde a la versión 1.3. El cierre automático coteja las evidencias disponibles. No certifica una nueva ejecución completa. Las enumeraciones completas se identifican por su dominio; los ejemplos de divergencia se apoyan en una prueba algebraica y en ejecución controlada.
 
 Fecha de preparación: 6 de octubre de 2026. Documento local redactado antes de las campañas principales; no constituye prerregistro externo. Cambios y experimentos exploratorios se identificarán en el informe.
 
@@ -18,7 +18,7 @@ Evaluar la versión original, sin correcciones. Cualquier adaptación de entrada
 3. Colisión de cuantización: valores numéricos distintos agrupados en el mismo intervalo.
 4. Colisión de compresión: textos de características distintos con el mismo BLAKE2b de 2 bytes.
 5. Colisión completa de función: igualdad exacta de las 13 componentes, sin confundirla con una puntuación alta.
-6. Colisión perjudicial: firma igual con comportamiento demostrablemente distinto; aportar testigo verificable. La diferencia de bytes por sí sola no demuestra diferencia semántica.
+6. Igualdad de firma con divergencia de retorno demostrada. La versión 1.3 la denominaba «colisión perjudicial». El cambio terminológico no modifica la etiqueta ni el recuento. La diferencia de bytes por sí sola no demuestra diferencia semántica.
 7. Falso positivo por umbral: puntuación igual o superior al umbral y etiqueta negativa definida de forma independiente. Una etiqueta de origen distinto no demuestra necesariamente comportamiento distinto.
 
 La firma completa se compara como diccionario normalizado. No se confunde el almacenamiento JSON con una codificación binaria de 16 bytes. Denominadores: pares no ordenados de entradas distintas; contar por grupos con sumatoria k(k-1)/2. Informar además de clases y excedentes N-U.
@@ -27,7 +27,7 @@ La firma completa se compara como diccionario normalizado. No se confunde el alm
 
 - Todos los valores enteros 0..10000 para cada uno de los siete campos numéricos: intervalos, umbrales, saturación, todos los pares agrupados y testigos.
 - Textos distintos: 65536 nombres y 65536 subconjuntos de 16 categorías de operación. Distribuciones, colisiones parciales y testigos. Cambiar el tamaño del BLAKE2b a 4/8 bytes como ablación, no como versión original.
-- 200 búsquedas de primera colisión en nombres con namespaces separados y semilla documentada; comparar supervivencia con el modelo uniforme de 16 bits. Tope 10000 por búsqueda real; cualquier censura se conserva. El muestreo del modelo nulo utiliza su soporte completo, 2..65537 extracciones, sin truncar su cola.
+- 200 búsquedas de primera colisión en nombres con namespaces separados y semilla documentada; comparar supervivencia con el modelo uniforme de 16 bits. Tope 10000 por búsqueda real; cualquier censura se conserva. La tabla discreta va de 2 a 65.537 extracciones y está sujeta al redondeo de doble precisión.
 - Grafos CFG de cuatro vértices, con 0..2 destinos distintos por vértice: enumeración completa de 14641 representaciones. Separar igualdad de texto de igualdad de digest. Comparar cambios de etiquetas de rama, traslación de direcciones y orden de bloques.
 - Callgraphs: ciclos, etiquetas, orden, duplicación de aristas y nodos no alcanzables; testigos puntuales y enumeración de grafos pequeños.
 - 256 funciones PE64 benignas ensambladas con distintos inmediatos, iguales tipos de operaciones y comportamiento aritmético verificable. Ejecutar la API original mediante radare2, conservar resultados completos y errores. Verificar la fórmula de retorno por emulación.
@@ -46,7 +46,7 @@ La firma completa se compara como diccionario normalizado. No se confunde el alm
 
 ## Criterios de interpretación
 
-La existencia de colisiones perjudiciales se establece mediante testigos con comportamiento demostrado. Los recuentos de corpus describen todas las entradas evaluadas y conservan su procedencia. Separar revisión bibliográfica y resultados propios. Utilizar el corpus público de 2026 como entrada para el núcleo original, sin trasladar las firmas de otra variante de CCBHash.
+Los testigos permiten afirmar divergencia de retorno. El perjuicio depende de una decisión y un coste que no se han medido. Los recuentos de corpus describen todas las entradas evaluadas y conservan su procedencia. Separar revisión bibliográfica y resultados propios. Utilizar el corpus público de 2026 como entrada para el núcleo original, sin trasladar las firmas de otra variante de CCBHash.
 
 ## Extracción, contratos y auditoría
 
@@ -83,4 +83,8 @@ Se añaden, sin sustituir las campañas anteriores:
 
 La revisión final `publication_audit.py` exige además pesos y métricas con aritmética racional, ejecución simbólica modular de los bytes de las 256 rutinas y los siete casos adicionales, y comprobación de que las particiones del depósito se refinan por etapas. Recuenta los pares con enteros Python y comprueba la atribución de los incrementos a cuantización y compresión.
 
-El cierre de `close_review.py` exige todas estas evidencias y no admite fallos inesperados ni pruebas pendientes. Las revisiones internas se identifican como tales. La matriz de cierre se conserva en `study/results/protocol_completion.json`.
+El cierre de `close_review.py` exige las evidencias que indica su código y comprueba la coherencia de los resultados guardados. Las revisiones internas se identifican como tales. La matriz de cierre se conserva en `study/results/protocol_completion.json`.
+
+## Adenda del 12 de diciembre de 2026
+
+Los nuevos análisis de nombre, arquitectura, repetición de bytes, perfil, proyecto y registro son posteriores al protocolo y a la inspección de la versión 1.3. Se mantiene el umbral original. Se comprueba además la fórmula de los objetos compilados con un modelo afín sobre sus bytes. El campo histórico `harmful_full_collisions` significa exclusivamente igualdad de los trece componentes entre variantes de constantes distintas. Ninguna etiqueta mide daño operativo.

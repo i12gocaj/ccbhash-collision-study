@@ -1,3 +1,14 @@
+# Revisión 1.4 · 12 de diciembre de 2026
+
+Punto de partida Git `561677a0d0efd61fdd4e701eb5c346763ecdb7c3`, con los datos de Zenodo 1.3. Documento de trabajo sin publicación nueva.
+
+- Se distingue la igualdad de firma de una divergencia demostrada de retorno y del perjuicio en una tarea operacional.
+- Se añade comprobación afín de los 1.280 símbolos ELF y se repiten las emulaciones de las familias propias.
+- Se separan nombre, arquitectura, pares de bytes idénticos, perfil, proyecto y presencia de alguna coincidencia por registro. Se declara el carácter retrospectivo de estos análisis.
+- Se acota la afirmación sobre la ampliación de los digests y se precisa el modelo probabilístico de referencia.
+- Se amplía el cotejo del manuscrito a 13 tablas numéricas y cinco CSV. Se incorpora el CSV de colisiones parciales.
+- Se fija la copia LF del submódulo para el paquete y el verificador registra el hash real. El archivo de procedencia original identifica la campaña de 1.3. Los controles nuevos se registran por separado.
+
 # Revisión 1.1 · 6 de octubre de 2026
 
 Esta revisión conserva el objeto de estudio y todas las campañas originales. Añade controles y corrige afirmaciones que la primera versión no justificaba por completo.

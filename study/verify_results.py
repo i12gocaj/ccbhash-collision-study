@@ -106,7 +106,7 @@ if __name__=='__main__':
             assert expected_hash(w['input_a'],2)==expected_hash(w['input_b'],2)==w['signature']
             witness_count+=1
     checks.append(dict(check='all_full_compression_witnesses',witnesses=witness_count))
-    checks.append(dict(check='source_immutable',sha256=EXPECTED_SHA256))
+    checks.append(dict(check='source_immutable',sha256=hashlib.sha256(SOURCE.read_bytes()).hexdigest()))
     dump(ROOT/'study/results/verification.json',dict(status='passed',checks=checks,
          caveat='Independent calculations within the same project and machine; not external peer replication.'))
     print(canonical(dict(status='passed',checks=checks)))

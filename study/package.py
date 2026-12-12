@@ -18,19 +18,20 @@ def selected_files():
                 if rel.parts[3] in ('intermediate','output','build_output'): continue
             if p.suffix in ('.pyc','.zip') or p==ROOT/'output/package_checks.json': continue
             if p.name=='.env' or p.name.startswith('._') or p.name=='.DS_Store': continue
-            if p.name in ('CAMBIOS.md','download_large.py','prepare_prefix.py'): continue
+            if p.name in ('download_large.py','prepare_prefix.py'): continue
             if p.name=='pilot_x64.o': continue
             files.append(p)
     return sorted(set(files),key=lambda x:x.relative_to(ROOT).as_posix())
 
 if __name__=='__main__':
+    if not __debug__:raise RuntimeError('Use Python sin -O')
     files=selected_files()
     assert (ROOT/'study/SHA256SUMS.json') in files
     ARCHIVE.parent.mkdir(parents=True,exist_ok=True)
     with zipfile.ZipFile(ARCHIVE,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=9) as archive:
         for index,path in enumerate(files,1):
             name=path.relative_to(ROOT).as_posix()
-            entry=zipfile.ZipInfo(name,date_time=(2026,10,6,0,0,0))
+            entry=zipfile.ZipInfo(name,date_time=(2026,12,12,0,0,0))
             entry.compress_type=zipfile.ZIP_STORED if path.suffix in ('.npz','.gz') else zipfile.ZIP_DEFLATED
             entry.external_attr=0o100644 << 16
             with path.open('rb') as source,archive.open(entry,'w',force_zip64=True) as destination:
@@ -43,6 +44,7 @@ if __name__=='__main__':
         assert len(names)==len(set(names))==len(files)
         assert all(not Path(n).is_absolute() and '..' not in Path(n).parts for n in names)
         checks=json.loads(archive.read('study/SHA256SUMS.json'))
+        assert set(names)==set(checks['files'])|{'study/SHA256SUMS.json'}
         for name,record in checks['files'].items():
             sha=hashlib.sha256();size=0
             with archive.open(name) as source:

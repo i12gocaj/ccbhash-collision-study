@@ -1,0 +1,319 @@
+{
+  "compilacion": {
+    "calibracion": {
+      "codigo_distinto": {
+        "aceptacion_distintas": 0.44625,
+        "exactitud_equilibrada": 0.5666642441860466,
+        "fn": 2314,
+        "fp": 88536,
+        "sensibilidad": 0.579578488372093,
+        "vn": 109864,
+        "vp": 3190
+      },
+      "codigo_distinto_iguales_13": {
+        "aceptacion_distintas": 0.0,
+        "exactitud_equilibrada": 0.5087209302325582,
+        "fn": 5408,
+        "fp": 0,
+        "sensibilidad": 0.01744186046511628,
+        "vn": 198400,
+        "vp": 96
+      },
+      "codigos_unicos": 320,
+      "firma": {
+        "aceptacion_distintas": 0.44625,
+        "exactitud_equilibrada": 0.5865789473684211,
+        "fn": 2314,
+        "fp": 88536,
+        "sensibilidad": 0.6194078947368421,
+        "vn": 109864,
+        "vp": 3766
+      },
+      "iguales_12_sin_nombre": {
+        "aceptacion_distintas": 0.14578125,
+        "exactitud_equilibrada": 0.48237253289473686,
+        "fn": 5408,
+        "fp": 28923,
+        "sensibilidad": 0.11052631578947368,
+        "vn": 169477,
+        "vp": 672
+      },
+      "iguales_13": {
+        "aceptacion_distintas": 0.0,
+        "exactitud_equilibrada": 0.5552631578947368,
+        "fn": 5408,
+        "fp": 0,
+        "sensibilidad": 0.11052631578947368,
+        "vn": 198400,
+        "vp": 672
+      },
+      "maxima_exactitud_sin_nombre": 0.5,
+      "misma_arquitectura": {
+        "aceptacion_distintas": 1.0,
+        "exactitud_equilibrada": 0.5,
+        "fn": 0,
+        "fp": 49600,
+        "sensibilidad": 1.0,
+        "vn": 0,
+        "vp": 1280
+      },
+      "otra_arquitectura": {
+        "aceptacion_distintas": 0.26166666666666666,
+        "exactitud_equilibrada": 0.628125,
+        "fn": 2314,
+        "fp": 38936,
+        "sensibilidad": 0.5179166666666667,
+        "vn": 109864,
+        "vp": 2486
+      },
+      "sin_nombre": {
+        "aceptacion_distintas": 0.44625,
+        "exactitud_equilibrada": 0.4847697368421053,
+        "fn": 3552,
+        "fp": 88536,
+        "sensibilidad": 0.41578947368421054,
+        "vn": 109864,
+        "vp": 2528
+      },
+      "solo_58_puntos": {
+        "negativos": 0,
+        "positivos": 1238
+      },
+      "solo_nombre": {
+        "aceptacion_distintas": 3.0241935483870968e-05,
+        "exactitud_equilibrada": 0.8226822474533106,
+        "fn": 2156,
+        "fp": 6,
+        "sensibilidad": 0.6453947368421052,
+        "vn": 198394,
+        "vp": 3924
+      }
+    },
+    "evaluacion": {
+      "codigo_distinto": {
+        "aceptacion_distintas": 0.445,
+        "exactitud_equilibrada": 0.5681976744186047,
+        "fn": 2304,
+        "fp": 88288,
+        "sensibilidad": 0.5813953488372093,
+        "vn": 110112,
+        "vp": 3200
+      },
+      "codigo_distinto_iguales_13": {
+        "aceptacion_distintas": 0.0,
+        "exactitud_equilibrada": 0.5087209302325582,
+        "fn": 5408,
+        "fp": 0,
+        "sensibilidad": 0.01744186046511628,
+        "vn": 198400,
+        "vp": 96
+      },
+      "codigos_unicos": 320,
+      "firma": {
+        "aceptacion_distintas": 0.445,
+        "exactitud_equilibrada": 0.5880263157894737,
+        "fn": 2304,
+        "fp": 88288,
+        "sensibilidad": 0.6210526315789474,
+        "vn": 110112,
+        "vp": 3776
+      },
+      "iguales_12_sin_nombre": {
+        "aceptacion_distintas": 0.155,
+        "exactitud_equilibrada": 0.47776315789473683,
+        "fn": 5408,
+        "fp": 30752,
+        "sensibilidad": 0.11052631578947368,
+        "vn": 167648,
+        "vp": 672
+      },
+      "iguales_13": {
+        "aceptacion_distintas": 0.0,
+        "exactitud_equilibrada": 0.5552631578947368,
+        "fn": 5408,
+        "fp": 0,
+        "sensibilidad": 0.11052631578947368,
+        "vn": 198400,
+        "vp": 672
+      },
+      "maxima_exactitud_sin_nombre": 0.5,
+      "misma_arquitectura": {
+        "aceptacion_distintas": 1.0,
+        "exactitud_equilibrada": 0.5,
+        "fn": 0,
+        "fp": 49600,
+        "sensibilidad": 1.0,
+        "vn": 0,
+        "vp": 1280
+      },
+      "otra_arquitectura": {
+        "aceptacion_distintas": 0.26,
+        "exactitud_equilibrada": 0.63,
+        "fn": 2304,
+        "fp": 38688,
+        "sensibilidad": 0.52,
+        "vn": 110112,
+        "vp": 2496
+      },
+      "sin_nombre": {
+        "aceptacion_distintas": 0.445,
+        "exactitud_equilibrada": 0.48539473684210527,
+        "fn": 3552,
+        "fp": 88288,
+        "sensibilidad": 0.41578947368421054,
+        "vn": 110112,
+        "vp": 2528
+      },
+      "solo_58_puntos": {
+        "negativos": 0,
+        "positivos": 1248
+      },
+      "solo_nombre": {
+        "aceptacion_distintas": 3.0241935483870968e-05,
+        "exactitud_equilibrada": 0.8236690895585739,
+        "fn": 2144,
+        "fp": 6,
+        "sensibilidad": 0.6473684210526316,
+        "vn": 198394,
+        "vp": 3936
+      }
+    },
+    "total": {
+      "codigo_distinto": {
+        "aceptacion_distintas": 0.445625,
+        "exactitud_equilibrada": 0.5674309593023256,
+        "fn": 4618,
+        "fp": 359352,
+        "sensibilidad": 0.5804869186046512,
+        "vn": 447048,
+        "vp": 6390
+      },
+      "codigo_distinto_iguales_13": {
+        "aceptacion_distintas": 0.0,
+        "exactitud_equilibrada": 0.5087209302325582,
+        "fn": 10816,
+        "fp": 0,
+        "sensibilidad": 0.01744186046511628,
+        "vn": 806400,
+        "vp": 192
+      },
+      "codigos_unicos": 640,
+      "firma": {
+        "aceptacion_distintas": 0.445625,
+        "exactitud_equilibrada": 0.5873026315789474,
+        "fn": 4618,
+        "fp": 359352,
+        "sensibilidad": 0.6202302631578948,
+        "vn": 447048,
+        "vp": 7542
+      },
+      "iguales_12_sin_nombre": {
+        "aceptacion_distintas": 0.150390625,
+        "exactitud_equilibrada": 0.48006784539473685,
+        "fn": 10816,
+        "fp": 121275,
+        "sensibilidad": 0.11052631578947368,
+        "vn": 685125,
+        "vp": 1344
+      },
+      "iguales_13": {
+        "aceptacion_distintas": 0.0,
+        "exactitud_equilibrada": 0.5552631578947368,
+        "fn": 10816,
+        "fp": 0,
+        "sensibilidad": 0.11052631578947368,
+        "vn": 806400,
+        "vp": 1344
+      },
+      "maxima_exactitud_sin_nombre": 0.5,
+      "misma_arquitectura": {
+        "aceptacion_distintas": 1.0,
+        "exactitud_equilibrada": 0.5,
+        "fn": 0,
+        "fp": 201600,
+        "sensibilidad": 1.0,
+        "vn": 0,
+        "vp": 2560
+      },
+      "otra_arquitectura": {
+        "aceptacion_distintas": 0.2608333333333333,
+        "exactitud_equilibrada": 0.6290625,
+        "fn": 4618,
+        "fp": 157752,
+        "sensibilidad": 0.5189583333333333,
+        "vn": 447048,
+        "vp": 4982
+      },
+      "sin_nombre": {
+        "aceptacion_distintas": 0.445625,
+        "exactitud_equilibrada": 0.4850822368421053,
+        "fn": 7104,
+        "fp": 359352,
+        "sensibilidad": 0.41578947368421054,
+        "vn": 447048,
+        "vp": 5056
+      },
+      "solo_58_puntos": {
+        "negativos": 0,
+        "positivos": 2486
+      },
+      "solo_nombre": {
+        "aceptacion_distintas": 1.4880952380952381e-05,
+        "exactitud_equilibrada": 0.8231833489974937,
+        "fn": 4300,
+        "fp": 12,
+        "sensibilidad": 0.6463815789473685,
+        "vn": 806388,
+        "vp": 7860
+      }
+    }
+  },
+  "deposito": {
+    "etapas_codigo_distinto": {
+      "bruto": 24860645,
+      "bruto_internos": 0,
+      "bruto_nombres_distintos": 0,
+      "bruto_proyectos_distintos": 988805,
+      "compresion": 522,
+      "compresion_internos": 112,
+      "compresion_nombres_distintos": 314,
+      "compresion_proyectos_distintos": 11,
+      "cuantizacion": 590985,
+      "cuantizacion_internos": 0,
+      "cuantizacion_nombres_distintos": 0,
+      "cuantizacion_proyectos_distintos": 79393
+    },
+    "excedentes_nombre_internos": 0,
+    "firmas_distintas": 4577773,
+    "internos_por_proyecto_codigo_distinto": {
+      "clamav": 18956557,
+      "curl": 128375,
+      "nmap": 1081334,
+      "openssl": 1007947,
+      "unrar": 65813,
+      "z3": 2987501,
+      "zlib": 156416
+    },
+    "nombres_unicos": 103866,
+    "pares": {
+      "codigo_distinto": 25452152,
+      "con_algun_aviso": 373693,
+      "misma_arquitectura": 25339205,
+      "mismo_nombre": 25451838,
+      "mismo_perfil": 112,
+      "mismo_proyecto": 24383943,
+      "mismo_proyecto_y_nombre": 24383639,
+      "todos": 31203109
+    },
+    "perfiles_con_datos": 5357,
+    "registros": 7224074,
+    "registros_con_par_anadido": 419,
+    "registros_con_par_distinto": 3105981,
+    "registros_con_par_solo_por_compresion": 177
+  },
+  "nombres": {
+    "antes_distintos_a_2_bytes": 1,
+    "pares_4_bytes": 1
+  },
+  "script_sha256": "b7b3b3d90b89f370e3ec3607175e89134bcedb469d7a98dab6277188b85ef0e2"
+}
