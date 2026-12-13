@@ -1,6 +1,6 @@
 # Estudio de colisiones de CCBHash
 
-**Javier González Casares · Revisión 1.4 · 12 de diciembre de 2026**
+**Javier González Casares · Revisión 1.4.1 · 13 de diciembre de 2026**
 
 [Manuscrito en PDF](output/pdf/ESTUDIO_CCBHASH.pdf) · [Texto y referencias](output/ESTUDIO_CCBHASH.md) · [Reproducción](docs/REPRODUCCION.md) · [Nota para los autores](docs/HALLAZGOS_PARA_AUTORES.md) · [Protocolo y adenda](study/PROTOCOL.md)
 
@@ -16,7 +16,7 @@ La segunda familia comprende 64 fórmulas, cuatro arquitecturas y cinco optimiza
 
 ## Qué se contó en los datos públicos
 
-El depósito [de Bucci y colaboradores](https://doi.org/10.5281/zenodo.20439493) incluye 26.086.571 registros de metadatos. Se reconstruyeron 7.224.074 vectores completos. La tabla cuenta pares con código recuperado distinto y firma igual por la primera etapa en la que coinciden. Las cifras de cuantización y compresión son incrementos.
+El depósito [de Bucci y colaboradores](https://doi.org/10.5281/zenodo.20439493) incluye 26.086.571 registros de metadatos. Se reconstruyeron 7.224.074 vectores completos. La tabla cuenta pares con código recuperado distinto y firma igual por la primera etapa en la que coinciden. Las cifras de cuantización y compresión son incrementos. De los 522 pares añadidos en la última etapa, 48 también requieren cuantización.
 
 | Ámbito | Vector bruto | Cuantización | Digest de 16 bits | Total |
 | --- | ---: | ---: | ---: | ---: |
@@ -30,7 +30,9 @@ En cuatro binarios de control se observaron dos igualdades completas entre libpn
 
 ## Verificar la revisión
 
-En el paquete íntegro 1.4, desde la raíz de una copia de trabajo y con Python 3.12 en un entorno virtual limpio:
+La [repetición desde el archivo original](study/replica/LEEME.md) se realizó por separado del recorrido rápido. Se cotejaron las ocho columnas de los 7.224.074 registros, incluido el número de avisos de cada fila, y se repitió el recuento en SQL. La repetición usa los mismos metadatos de radare2 del depósito. Las pruebas adicionales con los ejecutables de Windows se hicieron mediante Wine en macOS.
+
+En el paquete íntegro 1.4.1, desde la raíz de una copia de trabajo y con Python 3.12 en un entorno virtual limpio:
 
 ```bash
 python -m pip install -r study/requirements-review.txt
@@ -48,8 +50,8 @@ La primera comprobación de integridad se hace antes de regenerar los resultados
 
 ## Procedencia, cita y licencias
 
-Revisión de trabajo 1.4, sin DOI propio. La [versión 1.3 de Zenodo](https://doi.org/10.5281/zenodo.24406637) conserva las entradas de partida. Los nuevos análisis de sensibilidad no se prerregistraron. La preparación del código, los análisis y la redacción han contado con asistencia de IA. La revisión interna no equivale a arbitraje científico ni réplica externa.
+La [versión 1.4.1 en GitHub](https://github.com/i12gocaj/ccbhash-collision-study/releases/tag/v1.4.1) incluye el enlace al depósito de esta revisión. La [versión 1.4](https://zenodo.org/records/25158153) conserva los resultados anteriores. La [versión 1.3 de Zenodo](https://doi.org/10.5281/zenodo.24406637) conserva las entradas de partida. Los nuevos análisis de sensibilidad no se prerregistraron. La preparación del código, los análisis y la redacción han contado con asistencia de IA. La revisión interna no equivale a arbitraje científico ni réplica externa.
 
-Para citar esta revisión, indicar «González Casares, Javier (2026). Estudio de colisiones de CCBHash. Revisión 1.4, documento de trabajo, 12 de diciembre». Citar aparte el depósito 1.3 y el corpus de Bucci y colaboradores.
+Para citar esta revisión, indicar «González Casares, Javier (2026). Estudio de colisiones de CCBHash. Revisión 1.4.1, documento de trabajo, 13 de diciembre». Citar el registro de la versión utilizada y, por separado, el corpus de Bucci y colaboradores.
 
 Los scripts propios se distribuyen bajo MIT. CCBHash conserva Apache-2.0. El paquete de partida y el conjunto de datos de Bucci y colaboradores se atribuyen bajo CC BY 4.0. Los componentes externos conservan sus licencias. Los objetos generados en el estudio son rutinas aritméticas benignas.

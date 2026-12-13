@@ -37,7 +37,8 @@ if __name__=='__main__':
           ('included','original_filter','missing_cfg','missing_variables'))
     large_verified=read('large/verification.json')
     assert large_verified['numeric_values_independently_verified']==large['counts']['included']*7
-    assert large_verified['raw_samples_linked_to_portable_columns'] and large_verified['per_record_serialization_diagnostics_verified']
+    assert large_verified['raw_samples_linked_to_portable_columns'] and large_verified['diagnostic_profiles_checked']==large['binaries']
+    assert large_verified['diagnostic_rows_recomputed']==large_verified['raw_vectors_reconstructed']==15528
     rows.append(dict(evidence='large/summary.json',status='passed'))
     controlled=read('controlled/summary.json')
     assert controlled['successful_functions']==256 and not controlled['adapted_worker_errors']
@@ -70,7 +71,7 @@ if __name__=='__main__':
     runtime['completion_status']='passed: both complete controlled APIs and the four real binaries evaluated'
     dump(ROOT/'study/results/runtime_resolution.json',runtime)
     dump(ROOT/'study/results/protocol_completion.json',dict(
-        status='passed',scope='Consistency of archived protocol evidence and 1.4 checks. This step does not rerun original extraction or compilation.',
+        status='passed',scope='Consistency of archived protocol evidence and 1.4.1 checks. This step does not rerun original extraction or compilation.',
         pending_protocol_tests=[],checks=rows,
         input_accounting=large['counts'],original_source_unchanged=True))
     print(canonical(dict(status='passed',evidence_groups=len(rows),pending_protocol_tests=[])))

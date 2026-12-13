@@ -31,7 +31,7 @@ if __name__=='__main__':
     with zipfile.ZipFile(ARCHIVE,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=9) as archive:
         for index,path in enumerate(files,1):
             name=path.relative_to(ROOT).as_posix()
-            entry=zipfile.ZipInfo(name,date_time=(2026,12,12,0,0,0))
+            entry=zipfile.ZipInfo(name,date_time=(2026,12,13,0,0,0))
             entry.compress_type=zipfile.ZIP_STORED if path.suffix in ('.npz','.gz') else zipfile.ZIP_DEFLATED
             entry.external_attr=0o100644 << 16
             with path.open('rb') as source,archive.open(entry,'w',force_zip64=True) as destination:

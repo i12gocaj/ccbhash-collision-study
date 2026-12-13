@@ -57,6 +57,7 @@
         "vn": 0,
         "vp": 1280
       },
+      "negativos_mismo_nombre_literal": 6,
       "otra_arquitectura": {
         "aceptacion_distintas": 0.26166666666666666,
         "exactitud_equilibrada": 0.628125,
@@ -146,6 +147,7 @@
         "vn": 0,
         "vp": 1280
       },
+      "negativos_mismo_nombre_literal": 6,
       "otra_arquitectura": {
         "aceptacion_distintas": 0.26,
         "exactitud_equilibrada": 0.63,
@@ -235,6 +237,7 @@
         "vn": 0,
         "vp": 2560
       },
+      "negativos_mismo_nombre_literal": 12,
       "otra_arquitectura": {
         "aceptacion_distintas": 0.2608333333333333,
         "exactitud_equilibrada": 0.6290625,
@@ -275,6 +278,8 @@
       "bruto_nombres_distintos": 0,
       "bruto_proyectos_distintos": 988805,
       "compresion": 522,
+      "compresion_con_aviso": 5,
+      "compresion_con_cantidades_distintas": 48,
       "compresion_internos": 112,
       "compresion_nombres_distintos": 314,
       "compresion_proyectos_distintos": 11,
@@ -315,5 +320,5 @@
     "antes_distintos_a_2_bytes": 1,
     "pares_4_bytes": 1
   },
-  "script_sha256": "b7b3b3d90b89f370e3ec3607175e89134bcedb469d7a98dab6277188b85ef0e2"
+  "script_sha256": "ad55d120920e2ad04283bfb1f8502b94b2a1c80458ed630535c1dc9a9bc5ec31"
 }

@@ -1,8 +1,8 @@
 {
-  "characters": 48690,
-  "manuscript_sha256": "e2b33332fa14f6b7fd18faab7875c1fe20e6b813696fa29946291916dce052f2",
+  "characters": 51319,
+  "manuscript_sha256": "fe9c4cfa067a689dbb94c5b57f8468b4cf26ee2726ed2b4c784a739e9437c4c6",
   "pages": 21,
-  "pdf_sha256": "4e5c6994b115c483e2bc3bab16eba0fbe61b7ba004fe6cbc3f12637d46e93c55",
+  "pdf_sha256": "fd147a48d24cc08743ac0c63c73fffcce001b67f5eb6ea499bef7a3af331727f",
   "rendered_pages": 21,
   "text_extraction": "passed",
   "visual_review": "passed",
@@ -29,5 +29,5 @@
     20,
     21
   ],
-  "visual_scope": "Poppler rendered 880px long edge, contact sheets reviewed for clipping, overlaps, layout and figure placement."
+  "visual_scope": "Poppler, 880 px long edge. Pages 16 and 20 inspected individually. The other 19 pages are pixel-identical to the inspected proposal."
 }

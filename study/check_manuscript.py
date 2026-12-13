@@ -39,6 +39,8 @@ if __name__=='__main__':
     corpora=[read(folder+'/summary.json') for folder in ('fresh_corpus','fresh_corpus_6.0.4-wasi')]
     for row,binary in zip(table('Binario')[2:-1],('git_2-47-1.exe','libpng16.so.16.43.0','vlc_3-0-20','zlib1_1-2-3.dll')):
         for column,data in enumerate(corpora,1):assert integer(row[column])==data['binary_counts'][binary]
+    assert table("Binario")[-1][0]=="Total"
+    assert list(map(integer,table("Binario")[-1][1:]))==[c["included_records"] for c in corpora]
     for row,key in zip(table('Medida')[2:],('pairs','score_ge_0.5','score_ge_0.75','score_ge_0.9','full_collisions','compression_inflated_pairs')):
         for column,data in enumerate(corpora,1):assert integer(row[column])==data['pair_metrics']['all'][key]
     compiled=read('compiled/summary.json')
@@ -91,6 +93,13 @@ if __name__=='__main__':
         dep['internos_por_proyecto_codigo_distinto']['clamav'],dep['registros_con_par_distinto'],
         dep['registros_con_par_anadido'],dep['registros_con_par_solo_por_compresion']]
     assert dep['excedentes_nombre_internos']==0 and dep['perfiles_con_datos']==5357
+    assert stages["compresion_con_cantidades_distintas"]==48
+    assert stages["compresion_con_aviso"]==5 and dep["pares"]["con_algun_aviso"]==373693
+    assert test["negativos_mismo_nombre_literal"]==test["solo_nombre"]["fp"]==6
+    assert test["codigo_distinto_iguales_13"]["vp"]==96
+    assert test["iguales_13"]["vp"]-test["codigo_distinto_iguales_13"]["vp"]==576
+    for literal in ("48 de los 522", "373.693 pares", "cinco de los 522","576 tienen bytes idénticos y 96","seis pares de constantes diferentes"):
+        assert literal in text,literal
     assert stages['compresion_nombres_distintos']==314 and stages['compresion_internos']==112
     assert test['codigos_unicos']==320 and test['codigo_distinto']['vp']==3200 and test['codigo_distinto']['fn']==2304
     def pct(a,b,digits=2):

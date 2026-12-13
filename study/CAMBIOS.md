@@ -1,6 +1,18 @@
+# Revisión 1.4.1 · 13 de diciembre de 2026
+
+Revisión a partir de la etiqueta v1.4. Las entradas, las reglas de puntuación y los recuentos principales se conservan.
+
+- Se precisa la unidad de los desensamblados, el método de redondeo, la interpretación de las coincidencias de nombre y el dominio de grafos.
+- Se separan las diferencias numéricas dentro de los 522 pares añadidos por compresión y se identifica qué pares tienen advertencias.
+- Se verifican las advertencias por perfil y en cada CFG de la muestra. La salida distingue esos controles del recálculo integral del archivo original.
+- Los controles adicionales de la revisión son retrospectivos. Sus programas y salidas se adjuntan en `study/contraste`.
+
+- Se repite por separado la reconstrucción desde el archivo íntegro de Bucci y colaboradores. Se comparan las ocho columnas y los identificadores de cada fila con los datos distribuidos. Se documentan los ensayos bajo Wine, las diferencias de entorno y las salidas sin firma.
+- El verificador adicional admite las dependencias de la carpeta de instalación de Windows. Los pasos de configuración de WASI atribuyen las incidencias históricas a la campaña de origen.
+
 # Revisión 1.4 · 12 de diciembre de 2026
 
-Punto de partida Git `561677a0d0efd61fdd4e701eb5c346763ecdb7c3`, con los datos de Zenodo 1.3. Documento de trabajo sin publicación nueva.
+Punto de partida Git `561677a0d0efd61fdd4e701eb5c346763ecdb7c3`, con los datos de Zenodo 1.3. El depósito de esta versión se publicó en [Zenodo](https://zenodo.org/records/25158153).
 
 - Se distingue la igualdad de firma de una divergencia demostrada de retorno y del perjuicio en una tarea operacional.
 - Se añade comprobación afín de los 1.280 símbolos ELF y se repiten las emulaciones de las familias propias.

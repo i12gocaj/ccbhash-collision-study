@@ -36,12 +36,14 @@ if __name__=='__main__':
                 expected.setdefault(identity,{})[suffix]=item['CRC'];break
     assert len(expected)==summary['binaries']==5489
     totals=Counter();identities=set()
+    diagnostics_by_profile={}
     for file in (OUT/'binary_summaries').glob('*.json'):
         record=json.loads(file.read_text(encoding='utf-8'));identity=record['identity']
         assert identity not in identities;identities.add(identity)
         assert record['status']=='passed' and record['input_crc32']==expected[identity]
         counts=record['counts'];assert counts['input_functions']==sum(counts.get(k,0) for k in
              ('included','original_filter','missing_cfg','missing_variables'))
+        diagnostics_by_profile[identity]=(counts.get('serialization_diagnostics',0),counts.get('functions_with_diagnostics',0))
         totals.update(counts)
     assert identities==set(expected) and dict(totals)==summary['counts']
     portable=json.loads((OUT/'portable_data.json').read_text(encoding='utf-8'))
@@ -65,6 +67,13 @@ if __name__=='__main__':
             if idcounts[row['binary']]<3:first_rows.setdefault(row['binary'],[]).append((index,row['name'],int(row['address'])))
             idcounts[row['binary']]+=1;binary_ids[index]=binary_lookup[row['binary']];rows+=1
     assert rows==n
+    assert diagnostics.shape==(n,) and diagnostics.dtype==np.dtype('<u4')
+    diag_sum=np.zeros(len(expected),dtype=np.int64)
+    diag_nonzero=np.zeros(len(expected),dtype=np.int64)
+    np.add.at(diag_sum,binary_ids,diagnostics)
+    np.add.at(diag_nonzero,binary_ids,diagnostics>0)
+    for identity,bid in binary_lookup.items():
+        assert (diag_sum[bid],diag_nonzero[bid])==diagnostics_by_profile[identity],identity
     project_counts=Counter();architecture_counts=Counter();compiler_counts=Counter();optimisation_counts=Counter()
     for identity in expected:
         project,binary=identity.split('/',1);size=idcounts[identity]
@@ -116,8 +125,9 @@ if __name__=='__main__':
         assert len(raw['samples'])==min(3,record['counts'].get('included',0))
         for item,(index,name,address) in zip(raw['samples'],first_rows.get(identity,[]),strict=True):
             assert name==item['info']['name'] and address==item['info'].get('addr',item['info'].get('offset'))
-            rebuilt,_=independent_features(item['info'],normalized_code(item['cfg']),variables_from_zig(item['zig']),[])
+            rebuilt,details=independent_features(item['info'],normalized_code(item['cfg']),variables_from_zig(item['zig']),[])
             rebuilt['callgraph']=reference_callgraph(item['info']['name'],raw['raw_callgraph'])
+            assert len(details['external_cfg_edges'])==int(diagnostics[index]),(identity,index)
             assert rebuilt==item['features']
             assert [rebuilt[k] for k in numeric]==raw_numeric[index].tolist()
             assert hashlib.sha256(canonical(rebuilt).encode()).digest()==bytes(sample_columns['raw'][index])
@@ -137,9 +147,10 @@ if __name__=='__main__':
     assert sample_identities==set(expected)
     data.close()
     dump(OUT/'verification.json',dict(status='passed',binaries=5489,records=n,
-       source_files_crc32='All selected archive members matched',input_accounting='Every finfo function classified exactly once',
+       source_files_crc32='Archived CRCs in profile summaries match archived inventory',input_accounting='Class totals reconcile in every saved profile summary',
        grouping='Independent NumPy exact fixed-byte grouping of every record and signature/code combination',
        raw_vectors_reconstructed=samples,raw_samples_linked_to_portable_columns=True,project_and_build_counts_verified=True,
        numeric_values_independently_verified=n*7,minimum_included_nblocks=minimum_blocks,
-       per_record_serialization_diagnostics_verified=True,all_widths_verified=True,counts=checked))
-    print('Complete primary archive evaluation independently verified',flush=True)
+       diagnostic_profiles_checked=len(identities),diagnostic_rows_recomputed=samples,
+       diagnostic_scope="Profile totals and sampled CFGs only. Not a full extraction.",all_widths_verified=True,counts=checked))
+    print('Portable columns, profile summaries and saved validation samples checked',flush=True)

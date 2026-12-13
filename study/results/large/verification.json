@@ -53,15 +53,17 @@
       "unique": 4577923
     }
   },
+  "diagnostic_profiles_checked": 5489,
+  "diagnostic_rows_recomputed": 15528,
+  "diagnostic_scope": "Profile totals and sampled CFGs only. Not a full extraction.",
   "grouping": "Independent NumPy exact fixed-byte grouping of every record and signature/code combination",
-  "input_accounting": "Every finfo function classified exactly once",
+  "input_accounting": "Class totals reconcile in every saved profile summary",
   "minimum_included_nblocks": 1,
   "numeric_values_independently_verified": 50568518,
-  "per_record_serialization_diagnostics_verified": true,
   "project_and_build_counts_verified": true,
   "raw_samples_linked_to_portable_columns": true,
   "raw_vectors_reconstructed": 15528,
   "records": 7224074,
-  "source_files_crc32": "All selected archive members matched",
+  "source_files_crc32": "Archived CRCs in profile summaries match archived inventory",
   "status": "passed"
 }

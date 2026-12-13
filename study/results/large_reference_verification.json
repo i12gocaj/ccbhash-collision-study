@@ -2,5 +2,5 @@
   "callgraph_cases": 66476,
   "source": "All four-node directed graphs and all included functions in both fresh extractions",
   "status": "passed",
-  "verifier_sha256": "1d9ebf7891fe454ffcee1c5af796b6e3a11823e5b84f85567d27facf412d7299"
+  "verifier_sha256": "8d1dbb088fabc1ff60abeb25f0852a57dd2d9f4b74b7483f7cda2850149aa7aa"
 }

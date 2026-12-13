@@ -159,7 +159,7 @@ def footer(c,doc):
             c.setFont('Study-Sans',8.1);c.setFillColor(colors.white);c.drawString(x,y-8,label)
         c.setFont('Study-Sans',10);c.setFillColor(NAVY)
         c.drawString(54,104,'Javier González Casares')
-        c.setFont('Study-Sans',8.5);c.drawString(54,83,'Revisión 1.4   /   12 de diciembre de 2026')
+        c.setFont('Study-Sans',8.5);c.drawString(54,83,'Revisión 1.4.1   /   13 de diciembre de 2026')
     else:
         c.setStrokeColor(colors.HexColor('#d5dfe3'));c.line(54,42,A4[0]-54,42)
         c.setFont('Study-Sans',8);c.setFillColor(colors.HexColor('#60717b'))
@@ -169,7 +169,7 @@ def footer(c,doc):
 
 path=OUT/'ESTUDIO_CCBHASH.pdf'
 doc=SimpleDocTemplate(str(path),pagesize=A4,rightMargin=54,leftMargin=54,topMargin=50,bottomMargin=52,
-                      title='Estudio de colisiones de CCBHash · Revisión 1.4',author="Javier González Casares",
+                      title='Estudio de colisiones de CCBHash · Revisión 1.4.1',author="Javier González Casares",
                       subject='Análisis experimental y matemático de colisiones con evidencia reproducible',invariant=1)
 doc.build(story,onFirstPage=footer,onLaterPages=footer)
 from pypdf import PdfReader

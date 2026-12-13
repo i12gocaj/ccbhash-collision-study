@@ -1,0 +1,14 @@
+{
+  "graphs": 65536,
+  "graphs_by_reachable_size": {
+    "1": 8192,
+    "2": 6144,
+    "3": 12288,
+    "4": 38912
+  },
+  "distinct_texts": 32114,
+  "distinct_reachable_rooted_graphs": 6898,
+  "texts_covering_multiple_distinct_reachable_rooted_graphs": 0,
+  "reachable_rooted_graphs_with_multiple_texts": 6704,
+  "scope": "Directed simple graph domain allowing self-loops, fixed root, at most four reachable nodes, ascending outgoing neighbor labels, all four node descriptors provided."
+}

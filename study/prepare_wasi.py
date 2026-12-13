@@ -53,7 +53,7 @@ if __name__=='__main__':
         original_stack_pointer=initial_sp,added_host_stack_bytes=64*1024*1024,
         modified_section='Export only: add access to the existing mutable LLVM C stack pointer',
         preserved_sections=unchanged,code_and_data_unchanged=True,
-        windows_native_failure='0xC00000FD; unmodified 32-bit and 64-bit builds',
-        initial_wasi_failure='Out-of-bounds memory trap during recursion; eliminated for the evaluated binaries by relocating the C stack into grown memory',
+        historical_windows_native_failure='Original campaign: 0xC00000FD; unmodified 32-bit and 64-bit builds',
+        historical_initial_wasi_failure='Original campaign: out-of-bounds memory trap during recursion; eliminated for the evaluated binaries by relocating the C stack into grown memory',
         completion_status='pending execution verification'))
     print(canonical(dict(initial_sp=initial_sp,original_sha256=hashlib.sha256(original).hexdigest())))

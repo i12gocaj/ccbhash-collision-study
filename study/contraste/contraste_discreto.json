@@ -1,0 +1,11 @@
+{
+  "model": "200 independent uncensored first-repeat times on 65536 equiprobable values",
+  "observed_D": 0.06458360491592269,
+  "observed_max_at": 176,
+  "lower_bound_inclusive": "0.34172981942666807588986482880100281927272332818919",
+  "upper_bound_inclusive": "0.34172981942666807588990789346758059852876817053872",
+  "last_step": 2700,
+  "small_cases_verified": 563,
+  "scale": "10^50",
+  "reference": "P(D >= D_observed)"
+}

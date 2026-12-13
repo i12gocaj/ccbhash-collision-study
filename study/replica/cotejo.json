@@ -1,0 +1,51 @@
+{
+  "alcance": "completo",
+  "coincidencias": 7224074,
+  "columnas": [
+    "raw",
+    "pre_digest",
+    "s2",
+    "s4",
+    "s8",
+    "code",
+    "raw_numeric",
+    "diagnostics"
+  ],
+  "datos_de_entrada": {
+    "record_ids.csv.gz": {
+      "bytes": 111822452,
+      "sha256": "244a16c84c69483af069301b64c5c3dc5d2f6b4aa9e2014e54938796dfa30d4c"
+    },
+    "signature_columns.npz": {
+      "bytes": 1196913997,
+      "sha256": "e528283c9775d1bdaeffe7d74951f96fd4ab9fbcb43b27c516ae24cdea28ff59"
+    }
+  },
+  "identificadores": [
+    "record_index",
+    "binary",
+    "name",
+    "address"
+  ],
+  "perfiles": 5489,
+  "proyectos": {
+    "clamav": 1235739,
+    "curl": 145944,
+    "nmap": 623613,
+    "openssl": 1045619,
+    "unrar": 75757,
+    "z3": 4025389,
+    "zlib": 72013
+  },
+  "sha256_perfiles": "3f02aea784f531e6701d7e608dbb682400c67d7a905516242814bb0e0a5e4a44",
+  "totales": {
+    "cfg_records": 7665460,
+    "functions_with_diagnostics": 425659,
+    "included": 7224074,
+    "input_functions": 26086571,
+    "missing_cfg": 11757088,
+    "missing_variables": 441379,
+    "original_filter": 6664030,
+    "serialization_diagnostics": 576704
+  }
+}

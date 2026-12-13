@@ -41,10 +41,13 @@ def compilacion(base):
                  (r["constant"] < 32) == (grupo == "calibracion")]
         h = {k: Counter() for k in ("firma", "sin_nombre", "solo_nombre",
                                     "misma_arquitectura", "otra_arquitectura", "codigo_distinto")}
+        nombres_negativos_literales = 0
         for a, b in itertools.combinations(filas, 2):
             x, y = a["signature"], b["signature"]
             coincide = a["constant"] == b["constant"]
             nombre = int(x["name"] == y["name"])
+            if not coincide and nombre and a["features"]["name"] == b["features"]["name"]:
+                nombres_negativos_literales += 1
             puntos = sum(p for k, p in PESOS.items() if x[k] == y[k])
             h["firma"][coincide, puntos] += 1
             h["sin_nombre"][coincide, puntos - nombre] += 1
@@ -63,6 +66,7 @@ def compilacion(base):
         res["maxima_exactitud_sin_nombre"] = max(
             medir(h["sin_nombre"], t)["exactitud_equilibrada"] for t in range(100))
         res["codigos_unicos"] = len({r["code_sha256"] for r in filas})
+        res["negativos_mismo_nombre_literal"] = nombres_negativos_literales
         salida[grupo] = res
     return salida
 
@@ -120,6 +124,8 @@ def deposito(base):
     with np.load(ruta / "signature_columns.npz", allow_pickle=False) as datos:
         firma, codigo, bruto, previo, avisos = (datos[k] for k in
             ("s2", "code", "raw", "pre_digest", "diagnostics"))
+        cantidades = datos["raw_numeric"]
+        assert cantidades.shape == (n, 7)
         assert all(len(x) == n for x in (firma, codigo, bruto, previo, avisos))
     # Segunda vía para los recuentos por procedencia. Una tabla por clase
     # repetida y combinaciones de categorías, con pares calculados por tamaños.
@@ -175,6 +181,9 @@ def deposito(base):
             por_proyecto[pr] += int(cuenta)
         representacion = bruto[u] == bruto[v]
         compresion = previo[u] != previo[v]
+        iz, de = u[compresion], v[compresion]
+        por_etapa["compresion_con_cantidades_distintas"] += int(np.any(cantidades[iz] != cantidades[de], axis=1).sum())
+        por_etapa["compresion_con_aviso"] += int(((avisos[iz] > 0) | (avisos[de] > 0)).sum())
         con_par[u] = con_par[v] = True
         con_par_previo[u[~compresion]] = con_par_previo[v[~compresion]] = True
         con_par_nuevo[u[compresion]] = con_par_nuevo[v[compresion]] = True

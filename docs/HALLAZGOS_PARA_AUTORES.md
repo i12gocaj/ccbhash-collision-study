@@ -2,7 +2,7 @@
 
 Este documento resume, para quienes mantienen CCBHash, qué observa el estudio en la implementación pública y qué cambios podrían abordar cada efecto. Las referencias de línea corresponden a `ccbhash-src/ccbhash.py` en el commit `fd40d49973f5129c171dc5849ec6a8bb5fdd88a0`, que el estudio conserva sin modificar.
 
-Se distinguen la igualdad exacta de firma, la divergencia del retorno y el coste de una decisión. Un resultado distinto puede ser compatible con una recuperación útil de código similar. Las propuestas se presentan como hipótesis por evaluar. Esta revisión 1.4 conserva la numeración de la nota original.
+Se distinguen la igualdad exacta de firma, la divergencia del retorno y el coste de una decisión. Un resultado distinto puede ser compatible con una recuperación útil de código similar. Las propuestas se presentan como hipótesis por evaluar. Esta revisión 1.4.1 conserva la numeración de la nota original.
 
 Cada hallazgo indica su evidencia en `study/results` y la sección del manuscrito (`output/ESTUDIO_CCBHASH.md`) donde se explica.
 
@@ -48,9 +48,9 @@ radare2 clasifica `je` y `jne` con el mismo `type`, `cjmp`. Además, la línea 1
 
 ## 4. Digests textuales de 16 bits
 
-La línea 191 usa `blake2b(..., digest_size=2)`.
+La función de la línea 176 fija dos bytes por defecto y la línea 191 pasa la longitud elegida a BLAKE2b mediante `digest_size=n_digits`.
 
-**Efecto medido.** En los dominios de 65.536 textos hay entre 32.582 y 33.204 pares coincidentes a dos bytes. La primera repetición de nombres tiene mediana 314,5. Con cuatro bytes aparece un solo par de nombres, diferente a dos bytes. El aumento de longitud reduce el total en estos ensayos, pero puede introducir otras parejas.
+**Efecto medido.** En los dominios de 65.536 textos hay entre 32.582 y 33.204 pares coincidentes a dos bytes. En 200 búsquedas sobre nombres distintos, la mediana hasta la primera repetición de un digest de 16 bits fue de 314,5 nombres evaluados. Con cuatro bytes aparece un solo par de nombres, diferente a dos bytes. El aumento de longitud reduce el total en estos ensayos, pero puede introducir otras parejas.
 
 En el depósito, la compresión añade 522 de los 25.452.152 pares con código recuperado distinto y firma completa igual. De ellos, 112 corresponden al mismo perfil y 410 a perfiles distintos. Las 112 igualdades internas dependen de la compresión del nombre. El peso relativo en el agregado no cuantifica un coste práctico. Tampoco se sabe qué fracción de las igualdades previas se debe a cada una de las observaciones 1 a 3.
 
@@ -71,7 +71,7 @@ En la línea 126, los destinos de cada bloque se ordenan como cadenas hexadecima
 
 `_get_callgraph` (líneas 60-103) reasigna el identificador de un nodo cada vez que sale de la cola (línea 80), y el resultado depende del orden de las llamadas.
 
-**Efecto medido.** Los casos de autorrecursión y recursión mutua terminan, y los nodos no alcanzables y las aristas duplicadas tienen un resultado caracterizado. Pero grafos isomorfos pueden serializarse de forma distinta, y de los 65.536 grafos dirigidos de cuatro vértices solo salen 32.114 textos distintos.
+**Efecto medido.** Los casos de autorrecursión y recursión mutua terminan, y los nodos no alcanzables y las aristas duplicadas tienen un resultado caracterizado. Pero grafos isomorfos pueden serializarse de forma distinta, y de los 65.536 grafos dirigidos de cuatro vértices salen 32.114 textos distintos. Las 33.422 repeticiones son registros excedentes. Con raíz 0 y destinos por índice, ningún texto junta dos topologías alcanzables distintas hasta isomorfismo con raíz en este dominio.
 
 **Hipótesis.** Evaluar por separado la estabilidad ante cambios de orden y la distinción de estructuras no isomorfas. Una huella de grafos de iteraciones limitadas no constituye por sí misma una forma canónica.
 
@@ -86,6 +86,8 @@ En la línea 126, los destinos de cada bloque se ordenan como cadenas hexadecima
 ## 8. El esquema JSON de radare2 ha cambiado
 
 El código espera `offset` en `aflj` y en los bloques de `agj`, y `bpvars`/`spvars`/`regpvars` en `afij`. En las capturas del estudio, radare2 5.8.8 conserva `offset`, pero usa `regvars` en lugar de `regpvars`. Con 6.0.4, la dirección pasa a `addr` y `afij` no incluye las variables, que se obtienen con `afvj`. En la sonda sin adaptador con 5.8.8, la implementación se ejecuta, pero descarta la función con `Error to get variables` y devuelve un resultado vacío (`probe.json`).
+
+En una repetición con los ejecutables de Windows bajo Wine 11.0 en macOS, `calculate_ccbhash` sin adaptar devolvió 256 diccionarios vacíos con 5.8.8. Con 6.0.4 para Windows las 256 llamadas terminaron en `KeyError` al solicitar `offset`. Estos casos carecen de firma y se excluyen del recuento de colisiones. La campaña histórica de Windows 11 había registrado un fallo de arranque de 6.0.4. El entorno de ejecución importa.
 
 El estudio usa un adaptador explícito (`study/compat.py`) que solo renombra claves y obtiene las listas reales de `afvj`, sin tocar reductores, intervalos, digests ni pesos.
 

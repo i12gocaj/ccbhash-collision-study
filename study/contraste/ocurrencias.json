@@ -1,0 +1,118 @@
+{
+  "fresh_corpus": {
+    "memory": {
+      "outside_executable_segment_or_PE_section": 234,
+      "outside_single_file_section": 234
+    },
+    "nonexec_unique_starts_by_binary": {
+      "libpng16.so.16.43.0": 234
+    },
+    "outside_section_or_nonexec_functions": 1,
+    "also_external_cfg": 0,
+    "functions_with_conflicting_sizes": 2,
+    "functions_with_repeated_start": 4,
+    "without_nonexec_or_outside_section": {
+      "functions": 467,
+      "pairs": 108810,
+      "50": 1513,
+      "75": 318,
+      "90": 258,
+      "100": 2,
+      "added_name": 3
+    },
+    "without_these_or_conflicts": {
+      "functions": 465,
+      "pairs": 107879,
+      "50": 1513,
+      "75": 318,
+      "90": 258,
+      "100": 2,
+      "added_name": 3
+    },
+    "without_these_or_repeated_starts": {
+      "functions": 463,
+      "pairs": 106952,
+      "50": 1513,
+      "75": 318,
+      "90": 258,
+      "100": 2,
+      "added_name": 3
+    },
+    "without_these_or_repeated_starts_or_external_cfg": {
+      "functions": 425,
+      "pairs": 90099,
+      "50": 1452,
+      "75": 304,
+      "90": 258,
+      "100": 2,
+      "added_name": 3
+    },
+    "occurrences": 48750,
+    "unique_file_and_address": 48692,
+    "same_start_multiple_sizes": 4,
+    "duplicate_bytes_ignoring_segmentation": [
+      [
+        "libpng16.so.16.43.0/sym.png_get_progressive_ptr",
+        "libpng16.so.16.43.0/sym.png_get_io_ptr"
+      ]
+    ]
+  },
+  "fresh_corpus_6.0.4-wasi": {
+    "memory": {
+      "outside_executable_segment_or_PE_section": 235,
+      "outside_single_file_section": 235
+    },
+    "nonexec_unique_starts_by_binary": {
+      "libpng16.so.16.43.0": 235
+    },
+    "outside_section_or_nonexec_functions": 1,
+    "also_external_cfg": 0,
+    "functions_with_conflicting_sizes": 2,
+    "functions_with_repeated_start": 4,
+    "without_nonexec_or_outside_section": {
+      "functions": 471,
+      "pairs": 110684,
+      "50": 1508,
+      "75": 306,
+      "90": 252,
+      "100": 2,
+      "added_name": 3
+    },
+    "without_these_or_conflicts": {
+      "functions": 469,
+      "pairs": 109745,
+      "50": 1508,
+      "75": 306,
+      "90": 252,
+      "100": 2,
+      "added_name": 3
+    },
+    "without_these_or_repeated_starts": {
+      "functions": 467,
+      "pairs": 108810,
+      "50": 1508,
+      "75": 306,
+      "90": 252,
+      "100": 2,
+      "added_name": 3
+    },
+    "without_these_or_repeated_starts_or_external_cfg": {
+      "functions": 426,
+      "pairs": 90524,
+      "50": 1499,
+      "75": 306,
+      "90": 252,
+      "100": 2,
+      "added_name": 3
+    },
+    "occurrences": 45535,
+    "unique_file_and_address": 45477,
+    "same_start_multiple_sizes": 4,
+    "duplicate_bytes_ignoring_segmentation": [
+      [
+        "libpng16.so.16.43.0/sym.png_get_progressive_ptr",
+        "libpng16.so.16.43.0/sym.png_get_io_ptr"
+      ]
+    ]
+  }
+}

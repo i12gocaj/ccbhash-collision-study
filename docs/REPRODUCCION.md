@@ -1,4 +1,4 @@
-# Cómo verificar la revisión 1.4
+# Cómo verificar la revisión 1.4.1
 
 ## 1. Comprobar el paquete distribuido
 
@@ -36,7 +36,7 @@ El recálculo incluye las 28.896 emulaciones de las rutinas aritméticas, las ex
 
 La copia debe incluir el submódulo `ccbhash-src` fijado en fd40d49973f5129c171dc5849ec6a8bb5fdd88a0. La copia Git excluye las columnas pesadas. Con las cinco dependencias anteriores se pueden ejecutar `verify_results.py`, `run_contracts.py`, `verify_extensions.py`, `verify_compiled.py`, `verify_returns.py`, `verify_large_reference.py` y `reanalysis.py` sin opciones desde la raíz, anteponiendo `python study/` a cada nombre de fichero.
 
-Para completar una copia 1.4 con las entradas originales, extraer **solo** estas rutas del [paquete 1.3](https://doi.org/10.5281/zenodo.24406637), respetando su posición. El MD5 registrado del ZIP de origen es `7af713e85df78a0136d6e4f65aace817`. Conservar los scripts, el PDF y los documentos de 1.4.
+Para completar una copia 1.4.1 con las entradas originales, extraer **solo** estas rutas del [paquete 1.3](https://doi.org/10.5281/zenodo.24406637), respetando su posición. El MD5 registrado del ZIP de origen es `7af713e85df78a0136d6e4f65aace817`. Conservar los scripts, el PDF y los documentos de 1.4.1.
 
 - `references/binrankbench/`
 - `study/results/large/signature_columns.npz`
@@ -61,4 +61,10 @@ Esa vía requiere herramientas externas y descarga [el bruto de 29.071.158.824 b
 
 ## 4. Documento y distribución
 
-`study/build_pdf.py` genera el PDF con Markdown, ReportLab, Pillow y pypdf. Requiere las tipografías de Windows o las alternativas de macOS indicadas en el script. Se debe revisar visualmente cada nueva composición. La evidencia de la revisión visual solo corresponde al SHA-256 del ejemplar distribuido. `study/package.py` empaqueta y valida los ficheros contra un manifiesto actualizado. Conservar licencias y referencias de terceros. La versión 1.4 no tiene DOI propio.
+`study/build_pdf.py` genera el PDF con Markdown, ReportLab, Pillow y pypdf. Requiere las tipografías de Windows o las alternativas de macOS indicadas en el script. Se debe revisar visualmente cada nueva composición. La evidencia de la revisión visual solo corresponde al SHA-256 del ejemplar distribuido. `study/package.py` empaqueta y valida los ficheros contra un manifiesto actualizado. Conservar licencias y referencias de terceros. La referencia de archivo para esta versión figura en la [entrega 1.4.1](https://github.com/i12gocaj/ccbhash-collision-study/releases/tag/v1.4.1).
+
+## 5. Comprobaciones adicionales de la revisión 1.4.1
+
+Desde la raíz del paquete íntegro y con las dependencias de revisión, ejecutar `python -B study/contraste/comprobar.py .`. Esta comprobación adicional lee las capturas guardadas. Se detalla en [la guía de contraste](../study/contraste/LEEME.md). Los datos por etapa se comprueban en el recorrido habitual de `review_saved.py`. La revisión 1.4.1 mantiene el alcance del protocolo de partida y añade contrastes retrospectivos, sin modificar el algoritmo.
+
+La verificación de las columnas conserva las huellas SHA-256. Comprueba los totales de avisos y de filas afectadas para cada perfil y recalcula los avisos de cada caso de la muestra. La validación de cada fila y la regeneración integral del archivo original se realizaron por separado. El [informe de repetición](../study/replica/LEEME.md) describe cómo cotejar una nueva reconstrucción y qué partes se ejecutaron con Wine 11.0. Las dos secuencias de PowerShell no se ensayaron de extremo a extremo en Windows 11.

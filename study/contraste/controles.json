@@ -1,0 +1,565 @@
+{
+  "fresh_corpus": {
+    "records": {
+      "total": 645,
+      "filtered": 177,
+      "external": 54,
+      "with_external": 41,
+      "instructions": 48750,
+      "reg": 353
+    },
+    "comparison": {
+      "all": {
+        "by_binary": {
+          "git_2-47-1.exe": 22,
+          "libpng16.so.16.43.0": 344,
+          "vlc_3-0-20": 7,
+          "zlib1_1-2-3.dll": 95
+        },
+        "n": 468,
+        "pairs": {
+          "all": {
+            "pairs": 109277,
+            "at_least_50": 1513,
+            "elevated_through_50": 0,
+            "at_least_75": 318,
+            "elevated_through_75": 0,
+            "at_least_90": 258,
+            "elevated_through_90": 0,
+            "at_least_100": 2,
+            "elevated_through_100": 0,
+            "full_2": 2,
+            "full_4": 2,
+            "full_8": 2
+          },
+          "same": {
+            "pairs": 63712,
+            "at_least_50": 1429,
+            "elevated_through_50": 0,
+            "at_least_75": 315,
+            "elevated_through_75": 0,
+            "at_least_90": 255,
+            "elevated_through_90": 0,
+            "at_least_100": 0,
+            "elevated_through_100": 0,
+            "full_2": 0,
+            "full_4": 0,
+            "full_8": 0
+          },
+          "cross": {
+            "pairs": 45565,
+            "at_least_50": 84,
+            "elevated_through_50": 0,
+            "at_least_75": 3,
+            "elevated_through_75": 0,
+            "at_least_90": 3,
+            "elevated_through_90": 0,
+            "at_least_100": 2,
+            "elevated_through_100": 0,
+            "full_2": 2,
+            "full_4": 2,
+            "full_8": 2
+          }
+        },
+        "added_by_component": {
+          "cc": 1844,
+          "stackframe": 1767,
+          "nblocks": 3806,
+          "outdegree": 248,
+          "ninstrs": 710,
+          "nvars": 780,
+          "indegree": 51,
+          "name": 3
+        },
+        "full": [
+          [
+            "libpng16.so.16.43.0/entry.init0",
+            "vlc_3-0-20/entry.init0",
+            16,
+            3,
+            true,
+            "0:1,3;1:2,3;2:;3:;4:0;",
+            "cb63"
+          ],
+          [
+            "libpng16.so.16.43.0/entry.fini0",
+            "vlc_3-0-20/entry.fini0",
+            14,
+            5,
+            true,
+            "0:1,4;1:2,3;2:3;3:;4:;",
+            "4515"
+          ]
+        ],
+        "inflated": [
+          [
+            "libpng16.so.16.43.0/sym.png_set_sCAL",
+            "libpng16.so.16.43.0/sym.png_get_x_offset_pixels",
+            8,
+            7
+          ],
+          [
+            "libpng16.so.16.43.0/fcn.0000c680",
+            "libpng16.so.16.43.0/fcn.000245c0",
+            7,
+            6
+          ],
+          [
+            "zlib1_1-2-3.dll/sym.zlib1.dll_gzgetc",
+            "zlib1_1-2-3.dll/sym.zlib1.dll_inflateInit_",
+            55,
+            54
+          ]
+        ],
+        "excluded": [
+          [
+            "libpng16.so.16.43.0/sym.png_get_progressive_ptr",
+            "libpng16.so.16.43.0/sym.png_get_io_ptr"
+          ]
+        ]
+      },
+      "closed": {
+        "by_binary": {
+          "git_2-47-1.exe": 15,
+          "libpng16.so.16.43.0": 316,
+          "vlc_3-0-20": 7,
+          "zlib1_1-2-3.dll": 89
+        },
+        "n": 427,
+        "pairs": {
+          "all": {
+            "pairs": 90950,
+            "at_least_50": 1452,
+            "elevated_through_50": 0,
+            "at_least_75": 304,
+            "elevated_through_75": 0,
+            "at_least_90": 258,
+            "elevated_through_90": 0,
+            "at_least_100": 2,
+            "elevated_through_100": 0,
+            "full_2": 2,
+            "full_4": 2,
+            "full_8": 2
+          },
+          "same": {
+            "pairs": 53811,
+            "at_least_50": 1368,
+            "elevated_through_50": 0,
+            "at_least_75": 301,
+            "elevated_through_75": 0,
+            "at_least_90": 255,
+            "elevated_through_90": 0,
+            "at_least_100": 0,
+            "elevated_through_100": 0,
+            "full_2": 0,
+            "full_4": 0,
+            "full_8": 0
+          },
+          "cross": {
+            "pairs": 37139,
+            "at_least_50": 84,
+            "elevated_through_50": 0,
+            "at_least_75": 3,
+            "elevated_through_75": 0,
+            "at_least_90": 3,
+            "elevated_through_90": 0,
+            "at_least_100": 2,
+            "elevated_through_100": 0,
+            "full_2": 2,
+            "full_4": 2,
+            "full_8": 2
+          }
+        },
+        "added_by_component": {
+          "stackframe": 1272,
+          "outdegree": 174,
+          "cc": 1433,
+          "nblocks": 2896,
+          "ninstrs": 632,
+          "nvars": 611,
+          "indegree": 42,
+          "name": 3
+        },
+        "full": [
+          [
+            "libpng16.so.16.43.0/entry.init0",
+            "vlc_3-0-20/entry.init0",
+            16,
+            3,
+            true,
+            "0:1,3;1:2,3;2:;3:;4:0;",
+            "cb63"
+          ],
+          [
+            "libpng16.so.16.43.0/entry.fini0",
+            "vlc_3-0-20/entry.fini0",
+            14,
+            5,
+            true,
+            "0:1,4;1:2,3;2:3;3:;4:;",
+            "4515"
+          ]
+        ],
+        "inflated": [
+          [
+            "libpng16.so.16.43.0/sym.png_set_sCAL",
+            "libpng16.so.16.43.0/sym.png_get_x_offset_pixels",
+            8,
+            7
+          ],
+          [
+            "libpng16.so.16.43.0/fcn.0000c680",
+            "libpng16.so.16.43.0/fcn.000245c0",
+            7,
+            6
+          ],
+          [
+            "zlib1_1-2-3.dll/sym.zlib1.dll_gzgetc",
+            "zlib1_1-2-3.dll/sym.zlib1.dll_inflateInit_",
+            55,
+            54
+          ]
+        ],
+        "excluded": [
+          [
+            "libpng16.so.16.43.0/sym.png_get_progressive_ptr",
+            "libpng16.so.16.43.0/sym.png_get_io_ptr"
+          ]
+        ]
+      }
+    }
+  },
+  "fresh_corpus_6.0.4-wasi": {
+    "records": {
+      "total": 649,
+      "filtered": 177,
+      "external": 114,
+      "with_external": 44,
+      "instructions": 45535,
+      "reg": 356
+    },
+    "comparison": {
+      "all": {
+        "by_binary": {
+          "git_2-47-1.exe": 23,
+          "libpng16.so.16.43.0": 347,
+          "vlc_3-0-20": 7,
+          "zlib1_1-2-3.dll": 95
+        },
+        "n": 472,
+        "pairs": {
+          "all": {
+            "pairs": 111155,
+            "at_least_50": 1508,
+            "elevated_through_50": 0,
+            "at_least_75": 306,
+            "elevated_through_75": 0,
+            "at_least_90": 252,
+            "elevated_through_90": 0,
+            "at_least_100": 2,
+            "elevated_through_100": 0,
+            "full_2": 2,
+            "full_4": 2,
+            "full_8": 2
+          },
+          "same": {
+            "pairs": 64769,
+            "at_least_50": 1423,
+            "elevated_through_50": 0,
+            "at_least_75": 303,
+            "elevated_through_75": 0,
+            "at_least_90": 249,
+            "elevated_through_90": 0,
+            "at_least_100": 0,
+            "elevated_through_100": 0,
+            "full_2": 0,
+            "full_4": 0,
+            "full_8": 0
+          },
+          "cross": {
+            "pairs": 46386,
+            "at_least_50": 85,
+            "elevated_through_50": 0,
+            "at_least_75": 3,
+            "elevated_through_75": 0,
+            "at_least_90": 3,
+            "elevated_through_90": 0,
+            "at_least_100": 2,
+            "elevated_through_100": 0,
+            "full_2": 2,
+            "full_4": 2,
+            "full_8": 2
+          }
+        },
+        "added_by_component": {
+          "cc": 1738,
+          "stackframe": 1904,
+          "nblocks": 3835,
+          "outdegree": 248,
+          "ninstrs": 737,
+          "nvars": 540,
+          "indegree": 51,
+          "name": 3
+        },
+        "full": [
+          [
+            "libpng16.so.16.43.0/entry.init0",
+            "vlc_3-0-20/entry.init0",
+            16,
+            3,
+            true,
+            "0:1,3;1:2,3;2:;3:;4:0;",
+            "cb63"
+          ],
+          [
+            "libpng16.so.16.43.0/entry.fini0",
+            "vlc_3-0-20/entry.fini0",
+            14,
+            5,
+            true,
+            "0:1,4;1:2,3;2:3;3:;4:;",
+            "4515"
+          ]
+        ],
+        "inflated": [
+          [
+            "libpng16.so.16.43.0/fcn.0000c680",
+            "libpng16.so.16.43.0/fcn.000245c0",
+            7,
+            6
+          ],
+          [
+            "libpng16.so.16.43.0/sym.png_set_sCAL",
+            "libpng16.so.16.43.0/sym.png_get_x_offset_pixels",
+            8,
+            7
+          ],
+          [
+            "zlib1_1-2-3.dll/sym.zlib1.dll_gzgetc",
+            "zlib1_1-2-3.dll/sym.zlib1.dll_inflateInit_",
+            55,
+            54
+          ]
+        ],
+        "excluded": [
+          [
+            "libpng16.so.16.43.0/sym.png_get_progressive_ptr",
+            "libpng16.so.16.43.0/sym.png_get_io_ptr"
+          ]
+        ]
+      },
+      "closed": {
+        "by_binary": {
+          "git_2-47-1.exe": 15,
+          "libpng16.so.16.43.0": 320,
+          "vlc_3-0-20": 7,
+          "zlib1_1-2-3.dll": 86
+        },
+        "n": 428,
+        "pairs": {
+          "all": {
+            "pairs": 91377,
+            "at_least_50": 1499,
+            "elevated_through_50": 0,
+            "at_least_75": 306,
+            "elevated_through_75": 0,
+            "at_least_90": 252,
+            "elevated_through_90": 0,
+            "at_least_100": 2,
+            "elevated_through_100": 0,
+            "full_2": 2,
+            "full_4": 2,
+            "full_8": 2
+          },
+          "same": {
+            "pairs": 54820,
+            "at_least_50": 1416,
+            "elevated_through_50": 0,
+            "at_least_75": 303,
+            "elevated_through_75": 0,
+            "at_least_90": 249,
+            "elevated_through_90": 0,
+            "at_least_100": 0,
+            "elevated_through_100": 0,
+            "full_2": 0,
+            "full_4": 0,
+            "full_8": 0
+          },
+          "cross": {
+            "pairs": 36557,
+            "at_least_50": 83,
+            "elevated_through_50": 0,
+            "at_least_75": 3,
+            "elevated_through_75": 0,
+            "at_least_90": 3,
+            "elevated_through_90": 0,
+            "at_least_100": 2,
+            "elevated_through_100": 0,
+            "full_2": 2,
+            "full_4": 2,
+            "full_8": 2
+          }
+        },
+        "added_by_component": {
+          "stackframe": 1278,
+          "nblocks": 2782,
+          "cc": 1139,
+          "outdegree": 118,
+          "ninstrs": 645,
+          "nvars": 327,
+          "indegree": 38,
+          "name": 3
+        },
+        "full": [
+          [
+            "libpng16.so.16.43.0/entry.init0",
+            "vlc_3-0-20/entry.init0",
+            16,
+            3,
+            true,
+            "0:1,3;1:2,3;2:;3:;4:0;",
+            "cb63"
+          ],
+          [
+            "libpng16.so.16.43.0/entry.fini0",
+            "vlc_3-0-20/entry.fini0",
+            14,
+            5,
+            true,
+            "0:1,4;1:2,3;2:3;3:;4:;",
+            "4515"
+          ]
+        ],
+        "inflated": [
+          [
+            "libpng16.so.16.43.0/fcn.0000c680",
+            "libpng16.so.16.43.0/fcn.000245c0",
+            7,
+            6
+          ],
+          [
+            "libpng16.so.16.43.0/sym.png_set_sCAL",
+            "libpng16.so.16.43.0/sym.png_get_x_offset_pixels",
+            8,
+            7
+          ],
+          [
+            "zlib1_1-2-3.dll/sym.zlib1.dll_gzgetc",
+            "zlib1_1-2-3.dll/sym.zlib1.dll_inflateInit_",
+            55,
+            54
+          ]
+        ],
+        "excluded": [
+          [
+            "libpng16.so.16.43.0/sym.png_get_progressive_ptr",
+            "libpng16.so.16.43.0/sym.png_get_io_ptr"
+          ]
+        ]
+      }
+    }
+  },
+  "corpus": {
+    "records": {
+      "total": 649,
+      "filtered": 177,
+      "retained": 224,
+      "missing_cfg": 146,
+      "missing_variables": 102
+    },
+    "comparison": {
+      "all": {
+        "by_binary": {
+          "git_2-47-1.exe": 1,
+          "libpng16.so.16.43.0": 167,
+          "vlc_3-0-20": 3,
+          "zlib1_1-2-3.dll": 53
+        },
+        "n": 224,
+        "pairs": {
+          "all": {
+            "pairs": 24976,
+            "at_least_50": 210,
+            "elevated_through_50": 0,
+            "at_least_75": 68,
+            "elevated_through_75": 0,
+            "at_least_90": 45,
+            "elevated_through_90": 0,
+            "at_least_100": 2,
+            "elevated_through_100": 0,
+            "full_2": 2,
+            "full_4": 2,
+            "full_8": 2
+          },
+          "cross": {
+            "pairs": 9734,
+            "at_least_50": 2,
+            "elevated_through_50": 0,
+            "at_least_75": 2,
+            "elevated_through_75": 0,
+            "at_least_90": 2,
+            "elevated_through_90": 0,
+            "at_least_100": 2,
+            "elevated_through_100": 0,
+            "full_2": 2,
+            "full_4": 2,
+            "full_8": 2
+          },
+          "same": {
+            "pairs": 15242,
+            "at_least_50": 208,
+            "elevated_through_50": 0,
+            "at_least_75": 66,
+            "elevated_through_75": 0,
+            "at_least_90": 43,
+            "elevated_through_90": 0,
+            "at_least_100": 0,
+            "elevated_through_100": 0,
+            "full_2": 0,
+            "full_4": 0,
+            "full_8": 0
+          }
+        },
+        "added_by_component": {
+          "stackframe": 462,
+          "nblocks": 1378,
+          "cc": 522,
+          "outdegree": 52,
+          "ninstrs": 75,
+          "nvars": 167,
+          "indegree": 17,
+          "name": 1
+        },
+        "full": [
+          [
+            "libpng16.so.16.43.0/entry.init0",
+            "vlc_3-0-20/entry.init0",
+            15,
+            3,
+            true,
+            "0:1;1:3,2;2:;3:4,2;4:;",
+            "a151"
+          ],
+          [
+            "libpng16.so.16.43.0/entry.fini0",
+            "vlc_3-0-20/entry.fini0",
+            12,
+            4,
+            true,
+            "0:2,1;1:;2:4,3;3:;4:3;",
+            "0795"
+          ]
+        ],
+        "inflated": [
+          [
+            "libpng16.so.16.43.0/sym.png_set_sCAL",
+            "libpng16.so.16.43.0/sym.png_get_x_offset_pixels",
+            8,
+            7
+          ]
+        ],
+        "excluded": []
+      }
+    }
+  }
+}

@@ -53,7 +53,7 @@ if __name__=='__main__':
     controlled=json.loads((ROOT/'study/results/controlled/summary.json').read_text(encoding='utf-8'))
     radarezip=ROOT/'.tools/radare/radare2-5.8.8-w64.zip'
     write(ROOT/'study/results/provenance.json',dict(
-        study_version='1.4',cutoff_date='2026-12-12',object=dict(
+        study_version='1.4.1',cutoff_date='2026-12-13',object=dict(
             repository='https://github.com/pblprz/ccbhash',commit='fd40d49973f5129c171dc5849ec6a8bb5fdd88a0',
             file='ccbhash-src/ccbhash.py',sha256=sha(ROOT/'ccbhash-src/ccbhash.py')),
         fixture_repository=dict(url='https://github.com/valbucci/binrankbench',commit='6cfda141e0d8ce76d58f1c5e8fc9969b4ba8d8a3'),

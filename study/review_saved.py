@@ -1,4 +1,4 @@
-"""Verifica en una copia de trabajo el paquete íntegro 1.4 con las capturas guardadas."""
+"""Verifica en una copia de trabajo el paquete íntegro 1.4.1 con las capturas guardadas."""
 from common import ROOT, dump
 import sys, subprocess, hashlib, platform, importlib.metadata
 from pathlib import Path
@@ -20,7 +20,7 @@ if __name__=='__main__':
         print('Revisión:',script,flush=True)
         subprocess.run([sys.executable,str(path),*args],cwd=ROOT,check=True)
         evidence.append(dict(script=path.name,args=args,sha256=sha(path)))
-    dump(target,dict(status='passed',version='1.4',scope='Saved evidence, arithmetic objects and portable columns',
+    dump(target,dict(status='passed',version='1.4.1',scope='Saved evidence, arithmetic objects and portable columns',
         excluded=['original extraction','recompilation','Windows setup','full raw archive regeneration','external replication'],
         python=platform.python_version(),platform=platform.system(),machine=platform.machine(),
         packages={name:importlib.metadata.version(name) for name in ['capstone','unicorn','r2pipe','scipy','numpy']},

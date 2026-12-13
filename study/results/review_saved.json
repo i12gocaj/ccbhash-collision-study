@@ -7,7 +7,7 @@
     "external replication"
   ],
   "machine": "arm64",
-  "manuscript_sha256": "e2b33332fa14f6b7fd18faab7875c1fe20e6b813696fa29946291916dce052f2",
+  "manuscript_sha256": "fe9c4cfa067a689dbb94c5b57f8468b4cf26ee2726ed2b4c784a739e9437c4c6",
   "packages": {
     "capstone": "5.0.6",
     "numpy": "2.2.6",
@@ -60,7 +60,7 @@
         "--guardar"
       ],
       "script": "reanalysis.py",
-      "sha256": "b7b3b3d90b89f370e3ec3607175e89134bcedb469d7a98dab6277188b85ef0e2"
+      "sha256": "ad55d120920e2ad04283bfb1f8502b94b2a1c80458ed630535c1dc9a9bc5ec31"
     },
     {
       "args": [],
@@ -70,19 +70,19 @@
     {
       "args": [],
       "script": "verify_large.py",
-      "sha256": "1d9ebf7891fe454ffcee1c5af796b6e3a11823e5b84f85567d27facf412d7299"
+      "sha256": "8d1dbb088fabc1ff60abeb25f0852a57dd2d9f4b74b7483f7cda2850149aa7aa"
     },
     {
       "args": [],
       "script": "close_review.py",
-      "sha256": "b5afa2671d8de211413875b1002e76313b26b20795af002ec65cfa09789201c3"
+      "sha256": "87cc517990814a28539c2889cc3fcae2864ca9048cee72580f8d29e66976ca2b"
     },
     {
       "args": [],
       "script": "check_manuscript.py",
-      "sha256": "5f80895e57e7527829e6cbceab81fecba656ee032bf981b1992262bde9a687c1"
+      "sha256": "70236304975e2087b292b3961208cdff58152bf8592039668fe103dd61097e74"
     }
   ],
   "status": "passed",
-  "version": "1.4"
+  "version": "1.4.1"
 }

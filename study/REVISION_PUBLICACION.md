@@ -4,7 +4,7 @@ Esta revisión interna comprueba los argumentos que sostienen los resultados del
 
 ## Igualdad y comparación
 
-Los trece pesos se leen como fracciones decimales exactas del código fijado. Todos son positivos y su suma es uno. La auditoría recorre las 8.192 combinaciones de componentes iguales o distintas y contrasta la API con la suma racional. La igualdad de diccionarios decide la colisión completa; las pequeñas diferencias de coma flotante no se convierten en colisiones ni cambian los umbrales.
+Los trece pesos se leen como fracciones decimales exactas del código fijado. Todos son positivos y su suma es uno. La auditoría recorre las 8.192 combinaciones de componentes iguales o distintas y contrasta la API con la suma racional. La igualdad de diccionarios decide la colisión completa. La familia compilada compara centésimas enteras y los cuatro controles aplican 10⁻¹² de tolerancia. Estos últimos cortes coinciden con la clasificación decimal exacta. Una comparación directa sin tolerancia puede cambiar los recuentos de umbral según el orden de suma.
 
 La capacidad nominal se obtiene multiplicando seis dominios de 2^16 salidas, un dominio de 256 códigos y seis dominios de 16 códigos: 2^128. Se trata de capacidad combinatoria, no de una distribución uniforme ni de independencia entre características.
 
@@ -62,7 +62,7 @@ El verificador comprueba los prólogos y epílogos previstos, la cobertura de lo
 
 `reanalysis.py` recalcula los pares compilados desde las firmas y conserva la división 0 a 31 y 32 a 63. Al retirar la contribución nominal del nombre, el corte es el techo de 0,58 × 99. La comparación de sus doce componentes no emula una extracción sin símbolos. Las proporciones se calculan sobre los positivos y los negativos del grupo evaluado por separado. La exactitud equilibrada es la media de sensibilidad y especificidad.
 
-En las columnas del depósito se ordenan las firmas de dos bytes por componente textual y se recorren los pares dentro de cada clase, por distancia creciente en esa ordenación. Se excluyen pares de código recuperado igual. Se registran perfiles, proyectos y nombres literales. Por separado se agrupan los tamaños y se restan los pares que comparten identificador de código, tanto globalmente como dentro de cada proyecto. Se comprueba también el número de registros que tienen al menos una pareja de código diferente. Una clase de tamaño k contribuye con k registros a esa medida cuando contiene al menos dos códigos. Un registro con varias coincidencias adicionales cuenta una sola vez. Las 177 entradas que solo coinciden por compresión carecen de otra pareja de código distinto en la etapa previa.
+En las columnas del depósito se ordenan las firmas completas con digests de dos bytes por texto y se recorren los pares dentro de cada clase, por distancia creciente en esa ordenación. Se excluyen pares de código recuperado igual. Se registran perfiles, proyectos y nombres literales. Por separado se agrupan los tamaños y se restan los pares que comparten identificador de código, tanto globalmente como dentro de cada proyecto. Se comprueba también el número de registros que tienen al menos una pareja de código diferente. Una clase de tamaño k contribuye con k registros a esa medida cuando contiene al menos dos códigos. Un registro con varias coincidencias adicionales cuenta una sola vez. Las 177 entradas que solo coinciden por compresión carecen de otra pareja de código distinto en la etapa previa.
 
 ### Qué validan los controles
 
