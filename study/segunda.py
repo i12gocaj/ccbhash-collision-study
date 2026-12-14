@@ -42,7 +42,7 @@ assert sha(path)=='614426ca2c23c07664d422e099e31727c9d805b169520d4cd941cb0da8046
 assert not res.exists()
 with zipfile.ZipFile(path) as z:
     for name in z.namelist():
-        if name.startswith(('references/','ccbhash-src/','study/results/fresh_corpus/raw/','study/results/fresh_corpus_6.0.4-wasi/raw/')) or (name.startswith('study/') and name.count('/')==1 and name.endswith(('.py','.json','.c'))):
+        if name=='study/results/fresh_corpus/records.json' or name.startswith(('references/','ccbhash-src/','study/results/fresh_corpus/raw/','study/results/fresh_corpus_6.0.4-wasi/raw/')) or (name.startswith('study/') and name.count('/')==1 and name.endswith(('.py','.json','.c'))):
             assert not Path(name).is_absolute() and '..' not in Path(name).parts
             z.extract(name,run)
 for folder in ('fresh_corpus','fresh_corpus_6.0.4-wasi'):

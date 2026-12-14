@@ -48,10 +48,33 @@ jobs:
             $platform = 'win_amd64'
             @('wasmtime==49.0.0 --hash=sha256:46a4e4220fd1bee45ad9c29a73cadad54373dad840eff104726490527bc7ef89','numpy==2.2.6 --hash=sha256:c1f9540be57940698ed329904db803cf7a402f3fc200bfe599334c9bd84a40b2','scipy==1.15.3 --hash=sha256:52092bc0472cfd17df49ff17e70624345efece4e1a12b23783a1ac59a1b728ed') | Set-Content pin.txt -Encoding ascii
           }
-          Receive-VerifiedFile "https://ziglang.org/download/0.14.1/zig-$archZig-windows-0.14.1.zip" zig.zip $zigSha
+          "ZIGARCH=$archZig" >> $env:GITHUB_ENV
+          "ZIGSHA=$zigSha" >> $env:GITHUB_ENV
+          "TARGET_PLATFORM=$platform" >> $env:GITHUB_ENV
+      - name: Preparar el compilador de la arquitectura seleccionada
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $archZig = $env:ZIGARCH
+          $zigSha = $env:ZIGSHA
+          $ok = $false
+          foreach ($mirror in @('https://pkg.hexops.org/zig','https://zig.linus.dev/zig','https://ziglang.org/download/0.14.1')) {
+            curl.exe --max-time 180 --connect-timeout 15 -fsSL "$mirror/zig-$archZig-windows-0.14.1.zip" -o zig.zip
+            if ($LASTEXITCODE -eq 0 -and (Get-FileHash zig.zip).Hash -eq $zigSha) { $ok = $true; break }
+          }
+          if (-not $ok) { throw 'Integridad de Zig' }
           New-Item -ItemType Directory -Path campaign/.tools/zig/0.14.1 | Out-Null
           tar -xf zig.zip -C campaign/.tools/zig/0.14.1
           if ($LASTEXITCODE -ne 0) { throw 'Zig' }
+      - name: Preparar las bibliotecas
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $platform = $env:TARGET_PLATFORM
+          function Receive-VerifiedFile($url,$file,$sha) {
+            curl.exe --retry 4 -fsSL $url -o $file
+            if ($LASTEXITCODE -ne 0 -or (Get-FileHash $file).Hash -ne $sha) { throw "Integridad de $file" }
+          }
           Expand-Archive python.zip runtime
           @('python312.zip','.','../campaign/study','../r2pipe-1.9.6','../deps','import site') | Set-Content runtime/python312._pth -Encoding ascii
           Receive-VerifiedFile https://files.pythonhosted.org/packages/53/1c/674d70acdc1a03099db8728f8e5154b2a6c686e1e7a261dd66221777768b/r2pipe-1.9.6.tar.gz r2pipe.tar.gz 3804b762bd4298c32e8443ffb513bd6007586777a689bd21b97977feb8cb2c99
