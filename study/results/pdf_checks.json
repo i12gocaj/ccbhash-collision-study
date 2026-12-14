@@ -2,7 +2,7 @@
   "characters": 30250,
   "manuscript_sha256": "75d73a72c0a14a6b254796dac61e7781e42a70f55b3d0dfe7708aed93216eca4",
   "pages": 16,
-  "pdf_sha256": "20a3247947ab4abd40610f900db7452423fdb743e9cdab3fa1bcb3179514c191",
+  "pdf_sha256": "cc99a7e518413c47a1738c0f18411671dcbe8e9e777e04e0197c2cac4772054c",
   "text_extraction": "passed",
   "visual_review": "passed",
   "rendered_pages": 16,

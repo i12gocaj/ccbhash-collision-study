@@ -1,5 +1,9 @@
 """Render the reviewed Markdown manuscript as a typeset, searchable PDF."""
 from common import *
+import os
+from datetime import datetime, timezone
+# Deterministic document metadata uses the revision date printed on the cover.
+os.environ['SOURCE_DATE_EPOCH']=str(int(datetime(2026,12,13,tzinfo=timezone.utc).timestamp()))
 import re
 import xml.etree.ElementTree as ET
 from xml.sax.saxutils import escape

@@ -164,7 +164,7 @@
     },
     "output/pdf/ESTUDIO_CCBHASH.pdf": {
       "bytes": 204781,
-      "sha256": "20a3247947ab4abd40610f900db7452423fdb743e9cdab3fa1bcb3179514c191"
+      "sha256": "cc99a7e518413c47a1738c0f18411671dcbe8e9e777e04e0197c2cac4772054c"
     },
     "output/referencias.bib": {
       "bytes": 4538,
@@ -5055,8 +5055,8 @@
       "sha256": "8d668480a9cf590de7a44a67b14e3dc3462d6844fb00e3eb4f05c01ea0c0b978"
     },
     "study/build_pdf.py": {
-      "bytes": 13655,
-      "sha256": "47e92701f343f81968cb7637b6ab4e487a67bbacbd0247b939a210c968973da2"
+      "bytes": 13879,
+      "sha256": "0f0dff8e0cb63c1367f20061fbabac677fa28f6e1259980455ea0af79d8f1107"
     },
     "study/check_manuscript.py": {
       "bytes": 15905,
@@ -58932,7 +58932,7 @@
     },
     "study/results/pdf_checks.json": {
       "bytes": 697,
-      "sha256": "e5078e6e4f50dd3cf0176c9799a01171776726f76b14934350c207cea42e4db4"
+      "sha256": "fbf4ef76fe018f95c7219364083d2da8c2d420ea2de25a3c371f58aa256b5cca"
     },
     "study/results/probe.json": {
       "bytes": 8841,
