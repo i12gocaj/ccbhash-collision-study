@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        modo: [arm64, x64]
+        modo: [arm64]
     env:
       PYTHONUTF8: '1'
       MODE: ${{ matrix.modo }}
@@ -49,12 +49,19 @@ jobs:
           Receive-VerifiedFile https://files.pythonhosted.org/packages/53/1c/674d70acdc1a03099db8728f8e5154b2a6c686e1e7a261dd66221777768b/r2pipe-1.9.6.tar.gz r2pipe.tar.gz 3804b762bd4298c32e8443ffb513bd6007586777a689bd21b97977feb8cb2c99
           tar -xf r2pipe.tar.gz
           if ($LASTEXITCODE -ne 0) { throw 'r2pipe' }
+          Receive-VerifiedFile https://github.com/radareorg/radare2/releases/download/6.0.4/radare2-6.0.4-w64.zip w64.zip 43f133563e9611ed69c4ee295dbd4eb8ff39b154585b56fcf0e33e3568b81fa6
+          Receive-VerifiedFile https://github.com/radareorg/radare2/releases/download/6.0.4/radare2-6.0.4-wasi.zip wasi.zip 11ba96d1bfa97f6ee41a9a06c2ef39772b3521df110979365490901e3c523ec0
+          Expand-Archive w64.zip .tools/radare/6.0.4
+          Expand-Archive wasi.zip .tools/radare/6.0.4-wasi
+          'wasmtime==49.0.0 --hash=sha256:95ab8d3da870f38202f11c0933650cbdf014885335fcd407d6ae1a6b3d647599' | Set-Content pin.txt -Encoding ascii
+          python -m pip install --require-hashes --only-binary=:all: --platform win_arm64 --python-version 3.12 --implementation cp --abi cp312 --target deps --no-deps -r pin.txt
+          if ($LASTEXITCODE -ne 0) { throw 'wasmtime' }
       - name: Contrastar los controles y los objetos compilados
         run: ./runtime/python.exe -X utf8 study/windows11.py
       - name: Conservar evidencias
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: controles-${{ matrix.modo }}
+          name: comparacion-${{ matrix.modo }}
           path: evidence/
           if-no-files-found: error

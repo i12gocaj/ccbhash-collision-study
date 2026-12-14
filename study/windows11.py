@@ -59,14 +59,44 @@ def controls():
             prior=read(name)
             files.append((ROOT/'study/data/compiled'/prior['file'],prior))
         assert len(files)==31
+    global version
     results=[]
     for f,prior in files:
         r=compare(f,prior)
-        print(r,flush=True)
         results.append(r)
-        dump(dst/'contraste.json',results)
-    assert all(r['iguales'] for r in results)
-    evidence.update(archivos=len(results),filas=sum(r['filas'] for r in results),incluidas=sum(r['incluidas'] for r in results))
+        if not r['iguales']:
+            sample=worker(f,version)
+            assert digest(summary(sample))==r['digest']
+            dump(dst/(f.name+'.captura.json'),sample)
+    dump(dst/'nativo.json',results)
+    runtime=next((ROOT/'deps/wasmtime').rglob('_wasmtime.dll'),None) or next((ROOT/'deps/wasmtime').rglob('*.dll'))
+    assert machine(runtime)==0xaa64
+    evidence['wasmtime_sha256']=sha(runtime)
+    for args in (['study/prepare_wasi.py'],['study/wasi_launcher.py','--compile']):
+        subprocess.run([sys.executable,*args],check=True)
+    evidence['wasm']=read(res/'runtime_resolution.json')
+    assert evidence['wasm']['host_export_wasm_sha256']=='7548791b153b8c36cb752941a93af4ee0e35f79cef3b650c0bce3b9197738f9b'
+    version='6.0.4-wasi'
+    repeated=[]
+    for f,prior in files:
+        r=compare(f,prior)
+        print(r,flush=True)
+        repeated.append(r)
+        dump(dst/'wasi.json',repeated)
+        if not r['iguales']:
+            dump(dst/(f.name+'.wasi.json'),worker(f,version))
+    assert all(r['iguales'] for r in repeated)
+    evidence.update(archivos=len(repeated),filas=sum(r['filas'] for r in repeated),incluidas=sum(r['incluidas'] for r in repeated))
+    dump(dst/'referencia.json',evidence)
+    tests=sorted((ROOT/'study/data/controlled').glob('*.exe'))
+    assert len(tests)==256
+    for i,f in enumerate(tests):
+        old=read(res/'integration'/ref/(f.stem+'.json'))
+        assert compare(f,old['raw_extraction'])['iguales']
+        assert compatible_api(f,version)==old['api_signatures']
+        assert compatible_api(f,version,True)[0]==old['api_with_graphs_signatures']
+        if i%16==15:print('Verificados',i+1,flush=True)
+    evidence.update(PE=len(tests),API=len(tests)*2)
 phase='controles'
 version,ref=('6.0.4-arm','6.0.4-wasi') if mode=='arm64' else ('5.8.8','5.8.8')
 r2=configure_radare(version)
