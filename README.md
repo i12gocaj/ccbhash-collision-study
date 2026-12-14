@@ -1,12 +1,20 @@
 # Estudio de colisiones de CCBHash
 
-**Javier González Casares · Revisión 1.4.1 · 13 de diciembre de 2026**
+**Javier González Casares · Revisión 1.5 · 13 de diciembre de 2026**
 
-[Manuscrito en PDF](output/pdf/ESTUDIO_CCBHASH.pdf) · [Texto y referencias](output/ESTUDIO_CCBHASH.md) · [Reproducción](docs/REPRODUCCION.md) · [Nota para los autores](docs/HALLAZGOS_PARA_AUTORES.md) · [Protocolo y adenda](study/PROTOCOL.md)
+[Manuscrito en PDF](output/pdf/ESTUDIO_CCBHASH.pdf) · [Texto y referencias](output/ESTUDIO_CCBHASH.md) · [Métodos y tablas](output/DETALLE.md) · [Reproducción](docs/REPRODUCCION.md) · [Nota para los autores](docs/HALLAZGOS_PARA_AUTORES.md) · [Protocolo y adenda](study/PROTOCOL.md)
 
 Una firma completa idéntica no garantiza el mismo retorno para una misma entrada. El estudio documenta esa limitación de [CCBHash](https://github.com/pblprz/ccbhash/tree/fd40d49973f5129c171dc5849ec6a8bb5fdd88a0) y cuantifica en qué etapa aparecen las coincidencias. Su utilidad depende de la tarea de similitud. No se estiman tasas de error en malware.
 
 **English summary.** Equal CCBHash signatures do not guarantee identical return values. This revision checks all 1,280 compiled arithmetic routines using modular affine expressions and revisits the role of function names, architecture, and corpus composition. Equal signatures, matching a search threshold, and operational errors are distinct outcomes. The original data package is version 1.3. The additional analyses are retrospective.
+
+## Tres resultados nuevos
+
+- **Composición.** Entre pares de código recuperado distinto hay 0,975 coincidencias completas por millón. Al retirar ClamAV se obtienen 0,317 y al retirar Z3, 4,391. Se evaluó el 27,69 % del inventario.
+- **Búsqueda.** En 640 consultas aritméticas, el primer puesto recupera una fórmula equivalente en el 75 % de los casos. Al retirar de cada búsqueda las variantes con los mismos bytes, el porcentaje baja al 20 %. Los nombres de origen contienen pistas sobre las fórmulas.
+- **Retornos en zlib.** En dos parejas que comparten una variante, con código recuperado distinto y firma idéntica, los retornos de Adler-32 coincidieron con la referencia en 329 entradas. De 40 variantes, 33 completaron la prueba, dos se interrumpieron y cinco quedaron excluidas.
+
+[Datos, supuestos y límites de las tres comprobaciones](study/ampliacion/LEEME.md)
 
 ## Qué se comprobó
 
@@ -32,7 +40,7 @@ En cuatro binarios de control se observaron dos igualdades completas entre libpn
 
 La [repetición desde el archivo original](study/replica/LEEME.md) se realizó por separado del recorrido rápido. Se cotejaron las ocho columnas de los 7.224.074 registros, incluido el número de avisos de cada fila, y se repitió el recuento en SQL. La repetición usa los mismos metadatos de radare2 del depósito. Las pruebas adicionales con los ejecutables de Windows se hicieron mediante Wine en macOS.
 
-En el paquete íntegro 1.4.1, desde la raíz de una copia de trabajo y con Python 3.12 en un entorno virtual limpio:
+En el paquete íntegro 1.5, desde la raíz de una copia de trabajo y con Python 3.12 en un entorno virtual limpio:
 
 ```bash
 python -m pip install -r study/requirements-review.txt
@@ -50,8 +58,8 @@ La primera comprobación de integridad se hace antes de regenerar los resultados
 
 ## Procedencia, cita y licencias
 
-La [versión 1.4.1 en GitHub](https://github.com/i12gocaj/ccbhash-collision-study/releases/tag/v1.4.1) incluye el enlace al depósito de esta revisión. La [versión 1.4](https://zenodo.org/records/25158153) conserva los resultados anteriores. La [versión 1.3 de Zenodo](https://doi.org/10.5281/zenodo.24406637) conserva las entradas de partida. Los nuevos análisis de sensibilidad no se prerregistraron. La preparación del código, los análisis y la redacción han contado con asistencia de IA. La revisión interna no equivale a arbitraje científico ni réplica externa.
+Esta copia corresponde a la revisión local 1.5. La [versión 1.4.1](https://zenodo.org/records/25166848) conserva la reconstrucción integral de partida. La [versión 1.4](https://zenodo.org/records/25158153) conserva los resultados anteriores. La [versión 1.3 de Zenodo](https://doi.org/10.5281/zenodo.24406637) conserva las entradas de partida. Los nuevos análisis de sensibilidad no se prerregistraron. La preparación del código, los análisis y la redacción han contado con asistencia de IA. La revisión interna no equivale a arbitraje científico ni réplica externa.
 
-Para citar esta revisión, indicar «González Casares, Javier (2026). Estudio de colisiones de CCBHash. Revisión 1.4.1, documento de trabajo, 13 de diciembre». Citar el registro de la versión utilizada y, por separado, el corpus de Bucci y colaboradores.
+Para citar esta revisión, indicar «González Casares, Javier (2026). Estudio de colisiones de CCBHash. Revisión 1.5, documento de trabajo, 13 de diciembre». El identificador de la versión 1.4.1 corresponde exclusivamente al trabajo anterior. Citar por separado el depósito de Bucci y colaboradores.
 
-Los scripts propios se distribuyen bajo MIT. CCBHash conserva Apache-2.0. El paquete de partida y el conjunto de datos de Bucci y colaboradores se atribuyen bajo CC BY 4.0. Los componentes externos conservan sus licencias. Los objetos generados en el estudio son rutinas aritméticas benignas.
+Los scripts propios se distribuyen bajo MIT. CCBHash conserva Apache-2.0. El paquete de partida y el conjunto de datos de Bucci y colaboradores se atribuyen bajo CC BY 4.0. Los componentes externos conservan sus licencias. Los [extractos de Adler-32](study/ampliacion/LEEME.md) se atribuyen a las fuentes allí indicadas.

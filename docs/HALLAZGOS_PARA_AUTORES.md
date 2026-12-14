@@ -2,7 +2,7 @@
 
 Este documento resume, para quienes mantienen CCBHash, qué observa el estudio en la implementación pública y qué cambios podrían abordar cada efecto. Las referencias de línea corresponden a `ccbhash-src/ccbhash.py` en el commit `fd40d49973f5129c171dc5849ec6a8bb5fdd88a0`, que el estudio conserva sin modificar.
 
-Se distinguen la igualdad exacta de firma, la divergencia del retorno y el coste de una decisión. Un resultado distinto puede ser compatible con una recuperación útil de código similar. Las propuestas se presentan como hipótesis por evaluar. Esta revisión 1.4.1 conserva la numeración de la nota original.
+Se distinguen la igualdad exacta de firma, la divergencia del retorno y el coste de una decisión. Un resultado distinto puede ser compatible con una recuperación útil de código similar. Las propuestas se presentan como hipótesis por evaluar. Esta revisión 1.5 conserva la numeración de la nota original.
 
 Cada hallazgo indica su evidencia en `study/results` y la sección del manuscrito (`output/ESTUDIO_CCBHASH.md`) donde se explica.
 

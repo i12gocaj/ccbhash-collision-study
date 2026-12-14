@@ -1,4 +1,5 @@
 {
+  "detail_sha256": "5e51cc8d551c8db1841b9e42cebc69ddc75ebc2d7b159c2e6ddf3eb0f2288207",
   "excluded": [
     "original extraction",
     "recompilation",
@@ -7,7 +8,7 @@
     "external replication"
   ],
   "machine": "arm64",
-  "manuscript_sha256": "fe9c4cfa067a689dbb94c5b57f8468b4cf26ee2726ed2b4c784a739e9437c4c6",
+  "manuscript_sha256": "75d73a72c0a14a6b254796dac61e7781e42a70f55b3d0dfe7708aed93216eca4",
   "packages": {
     "capstone": "5.0.6",
     "numpy": "2.2.6",
@@ -17,7 +18,7 @@
   },
   "platform": "Darwin",
   "python": "3.12.13",
-  "scope": "Saved evidence, arithmetic objects and portable columns",
+  "scope": "Saved evidence, arithmetic objects, portable columns, sensitivity by project, queries and sampled Adler-32 returns",
   "scripts": [
     {
       "args": [],
@@ -75,14 +76,46 @@
     {
       "args": [],
       "script": "close_review.py",
-      "sha256": "87cc517990814a28539c2889cc3fcae2864ca9048cee72580f8d29e66976ca2b"
+      "sha256": "9d28a23daa8e2c7715ce4a87cc286bb5101189648098afbcde5b796ea3ef5319"
+    },
+    {
+      "args": [],
+      "script": "replica/verificar.py",
+      "sha256": "043b248b1a1f653730c78ac5fee636d96336996a6b4d0757b3f632b240e69cad"
+    },
+    {
+      "args": [],
+      "script": "ampliacion/proyectos.py",
+      "sha256": "0ceb95526c490d71359a1beedf6b30e44981a8f1f8e310d11a5420ed870a7f36"
+    },
+    {
+      "args": [],
+      "script": "ampliacion/contrastar.py",
+      "sha256": "89e3593ac65800520f3a3117f5215fe4159574134aff71f24b5448ce5fbfebb0"
+    },
+    {
+      "args": [],
+      "script": "ampliacion/consultas.py",
+      "sha256": "9e367222b1b9bb462f6c8dd7db08a623f126feffcc66a79ca30edb0d7beb4460"
+    },
+    {
+      "args": [],
+      "script": "ampliacion/adler.py",
+      "sha256": "521d5cb22c5ca94d26aeb0cb4e67b1b7d1a9baf215c9e99b772debd981e57c3f"
+    },
+    {
+      "args": [
+        "."
+      ],
+      "script": "contraste/comprobar.py",
+      "sha256": "3a3275d02eb3a04fb159ee539561771cd0a42ed3825b47879966d9b3699d8f58"
     },
     {
       "args": [],
       "script": "check_manuscript.py",
-      "sha256": "70236304975e2087b292b3961208cdff58152bf8592039668fe103dd61097e74"
+      "sha256": "4be005e084565fb421adfc8d4ccf7951ea5624746866e8eff52c7e5156aabad2"
     }
   ],
   "status": "passed",
-  "version": "1.4.1"
+  "version": "1.5"
 }

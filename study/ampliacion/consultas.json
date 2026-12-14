@@ -1,0 +1,71 @@
+{
+  "otra_arquitectura": {
+    "azar": 3.125,
+    "maximo": 480,
+    "minimo": 480,
+    "original": {
+      "a_veces": 128,
+      "empates": 544,
+      "fraccion": "129/160",
+      "mediana": 4.0,
+      "nunca": 0,
+      "porcentaje": 80.625,
+      "siempre": 512
+    },
+    "sin_nombre": {
+      "a_veces": 640,
+      "empates": 640,
+      "fraccion": "1/32",
+      "mediana": 128.0,
+      "nunca": 0,
+      "porcentaje": 3.125,
+      "siempre": 0
+    }
+  },
+  "otros_bytes": {
+    "azar": 2.69893603,
+    "maximo": 639,
+    "minimo": 636,
+    "original": {
+      "a_veces": 0,
+      "empates": 544,
+      "fraccion": "1/5",
+      "mediana": 93.0,
+      "nunca": 512,
+      "porcentaje": 20.0,
+      "siempre": 128
+    },
+    "sin_nombre": {
+      "a_veces": 128,
+      "empates": 640,
+      "fraccion": "189/79375",
+      "mediana": 124.0,
+      "nunca": 512,
+      "porcentaje": 0.23811024,
+      "siempre": 0
+    }
+  },
+  "todos": {
+    "azar": 2.97339593,
+    "maximo": 639,
+    "minimo": 639,
+    "original": {
+      "a_veces": 0,
+      "empates": 640,
+      "fraccion": "3/4",
+      "mediana": 3.0,
+      "nunca": 160,
+      "porcentaje": 75.0,
+      "siempre": 480
+    },
+    "sin_nombre": {
+      "a_veces": 480,
+      "empates": 640,
+      "fraccion": "2091/120650",
+      "mediana": 127.0,
+      "nunca": 160,
+      "porcentaje": 1.73311231,
+      "siempre": 0
+    }
+  }
+}

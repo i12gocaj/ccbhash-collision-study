@@ -10,7 +10,11 @@ def integer(value):
 
 if __name__=='__main__':
     text=(ROOT/'output/ESTUDIO_CCBHASH.md').read_text(encoding='utf-8')
+    detail_path=ROOT/'output/DETALLE.md'
+    text+='\n'+detail_path.read_text(encoding='utf-8')
     assert '\ufffd' not in text
+    from ampliacion.control_texto import comprobar
+    comprobar(ROOT)
     tables=[]
     for block in re.findall(r'(?m)(?:^\|[^\n]+\n)+',text):
         rows=[[c.strip() for c in line.strip().strip('|').split('|')] for line in block.splitlines()]
@@ -61,7 +65,7 @@ if __name__=='__main__':
         actual=large['collision_counts'][key]
         for index,metric in enumerate(('unique','all_equal_pairs','distinct_recovered_code_collision_pairs'),1):
             assert integer(row[index])==actual[metric],(row,metric)
-    assert len(tables)==15
+    assert len(tables)==18
     for header,n in [('Componente',13),('Resultado de la familia',6),('Cambio evaluado',5),('Texto de característica',5),('Cantidad',7),('Medida con umbral 0,58',6),('Regla en evaluación',5),('Arquitecturas en evaluación',2),('Binario',5),('Medida',6),('Registros del depósito',5),('Nivel de comparación',5),('Ámbito de los pares',3),('Unidad de recuento',5),('Campaña',14)]:
         assert len(table(header))==n+2,header
     assert list(family.values())==[controlled['successful_functions'],controlled['distinct_feature_vectors']['unique'],
@@ -173,9 +177,49 @@ if __name__=='__main__':
         assert float(r['fraction'])==above/total
     assert len(list(figures.glob('*.png')))==5
     assert '5.489' in text
+    def annex(name):return json.loads((ROOT/'study/ampliacion'/(name+'.json')).read_bytes())
+    projects,queries,adler=map(annex,['proyectos','consultas','adler'])
+    def fmt(x):
+        return str(Decimal(str(x)).quantize(Decimal('0.01'),rounding=ROUND_HALF_UP)).replace('.',',')+' %'
+    cov=projects['cobertura']
+    for row,name in zip(table('Proyecto')[2:],sorted(cov),strict=True):
+        c=cov[name]
+        assert row[0].lower()==name and [integer(n) for n in row[1:3]]==[c['input_functions'],c['included']]
+        assert row[3]==fmt(100*c['included']/c['input_functions']),row
+    for row,k in zip(table('Candidatas por consulta')[2:],('todos','otros_bytes','otra_arquitectura'),strict=True):
+        m=queries[k]
+        assert row[1:]==[fmt(m['original']['porcentaje']),fmt(m['sin_nombre']['porcentaje']),fmt(m['azar'])],row
+        for variant in ('original','sin_nombre'):
+            assert sum(m[variant][v] for v in ('siempre','nunca','a_veces'))==640
+    assert queries['todos']['original']['siempre']==480 and queries['todos']['original']['nunca']==160
+    assert queries['otros_bytes']['original']['siempre']==128
+    assert queries['todos']['sin_nombre']['mediana']==127 and queries['todos']['original']['mediana']==3
+    assert [integer(row[1]) for row in table('Resultado de la comprobación')[2:]]==[adler['completos'],
+           sum('interrupcion' in v for v in adler['por_indice'].values()),sum('excluido' in v for v in adler['por_indice'].values())]
+    assert adler['entradas']==329 and adler['perfiles']==40 and len(adler['codigo_distinto'])==2
+    assert adler['firmas_iguales']==7 and adler['pares_completos']==6
+    assert all(v.get('salidas')==adler['referencia'] for v in adler['por_indice'].values() if v.get('completos')==329)
+    def rate(m):return m['iguales']*10**6/m['posibles']
+    for row,k in zip(csv_rows(figures/'sensibilidad.csv'),['todos']+sorted(cov),strict=True):
+        assert row['conjunto'].lower()==('todos' if k=='todos' else 'sin '+k)
+        m=projects['total'] if k=='todos' else projects['sin'][k]
+        assert (int(row['iguales']),int(row['posibles']))==(m['iguales'],m['posibles'])
+        assert row['por_millon']==f'{rate(m):.3f}'
+    within=[projects['matriz'][k+' / '+k] for k in cov]
+    m=projects['total']
+    for v in (rate(m),rate(projects['sin']['clamav']),rate(projects['sin']['z3']),
+              mean(rate(t) for t in within),sum(t['iguales'] for t in within)*10**6/sum(t['posibles'] for t in within),
+              m['iguales_sin_aviso']*10**6/m['posibles_sin_aviso']):
+        assert f'{v:.3f}'.replace('.',',') in text
+    for v in [m['iguales_sin_aviso'],m['posibles_sin_aviso'],m['iguales'],m['posibles'],large['collision_counts']['s2']['equal_recovered_code_pairs']]:
+        assert f'{v:,}'.replace(',','.') in text
+    assert pct(m['bruto'],m['iguales']) in text
+    for v in ['480, todas','otras 160','128 de las 640','329 entradas','265 entradas','780 parejas',
+              '19 equivalentes','dos parejas','La primera fila','La repetición de la versión 1.4.1','ocho columnas de los 7.224.074 registros']:
+        assert v in text,v
     checks=read('protocol_completion.json')
     assert checks['status']=='passed' and not checks['pending_protocol_tests']
     dump(ROOT/'study/results/manuscript_checks.json',dict(status='passed',tables_checked=len(tables),
-        quantitative_tables_checked=13,figure_data_files_checked=5,scope='13 numeric tables compared with saved metrics. Additional checks on witnesses and selected prose; no automated certification of all prose or the coverage inventory.',
+        quantitative_tables_checked=16,figure_data_files_checked=6,detail_sha256=hashlib.sha256(detail_path.read_bytes()).hexdigest(),scope='16 numeric tables compared with saved metrics. Additional checks on witnesses and selected prose; no automated certification of all prose or the coverage inventory.',
         manuscript_sha256=hashlib.sha256((ROOT/'output/ESTUDIO_CCBHASH.md').read_bytes()).hexdigest()))
     print('Manuscript result tables verified against evaluated evidence')

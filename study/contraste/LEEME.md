@@ -1,11 +1,11 @@
-# Verificación de las secciones 4, 5 y 6 de CCBHash 1.4.1
+# Verificación de las secciones 4, 5 y 6 de CCBHash 1.5
 
-La revisión usa los archivos conservados en el paquete completo 1.4.1. No vuelve a compilar ni a desensamblar. Evalúa de nuevo las observaciones guardadas y contrasta sus medidas con las tablas, las curvas y los ficheros de pares. Se emplean los reductores del código original de CCBHash para reconstruir las características desde las capturas. El recuento y los contrastes se implementan aparte de los del estudio.
+La revisión usa los archivos conservados en el paquete completo 1.5. No vuelve a compilar ni a desensamblar. Evalúa de nuevo las observaciones guardadas y contrasta sus medidas con las tablas, las curvas y los ficheros de pares. Se emplean los reductores del código original de CCBHash para reconstruir las características desde las capturas. El recuento y los contrastes se implementan aparte de los del estudio.
 
 En un entorno con Python 3.12 y las dependencias de `study/requirements-review.txt`, ejecutar desde este directorio lo siguiente.
 
 ```sh
-python -B comprobar.py /ruta/al/paquete_1.4.1
+python -B comprobar.py /ruta/al/paquete_1.5
 ```
 
 La ruta debe apuntar a la carpeta que contiene `study`, `references`, `ccbhash-src` y `output`. La comprobación coteja los JSON entregados sin escribir sobre los datos. Exige coincidencia exacta de enteros y cadenas y tolerancia absoluta de 10⁻¹² para resultados de coma flotante. Cada programa se puede ejecutar por separado con el mismo argumento.
@@ -19,6 +19,8 @@ La ruta debe apuntar a la carpeta que contiene `study`, `references`, `ccbhash-s
 | `dominios.py` | Reconstrucción de los cinco dominios, bits de salida, primera repetición, Monte Carlo, intervalos numéricos, testigos, estratos y datos de las figuras 1 y 2. |
 | `contraste_discreto.py` | Cotas deterministas para el valor p de la distancia discreta respecto al modelo ideal. |
 | `grafos.py` | Isomorfismo del subgrafo alcanzable en los grafos de llamadas sintéticos de cuatro vértices. |
+
+Las referencias a las figuras 1 a 5 de la tabla siguen la numeración de la 1.4.1. Esas cinco figuras se conservan en el suplemento de la 1.5. La figura nueva se contrasta por separado.
 
 ## Precisiones de interpretación
 

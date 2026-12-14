@@ -1,0 +1,189 @@
+{
+  "codigo_distinto": [
+    [
+      2743922,
+      5770691
+    ],
+    [
+      4732497,
+      5770691
+    ]
+  ],
+  "completos": 33,
+  "entradas": 329,
+  "firmas_iguales": 7,
+  "pares_completos": 6,
+  "perfiles": 40,
+  "por_indice": {
+    "1584099": {
+      "completos": 329,
+      "salidas": "b473ba54fc76e411e02dce6d50656996bd823fb7a9fb05d96469e952b7606341"
+    },
+    "1838311": {
+      "completos": 329,
+      "salidas": "b473ba54fc76e411e02dce6d50656996bd823fb7a9fb05d96469e952b7606341"
+    },
+    "2102411": {
+      "completos": 329,
+      "salidas": "b473ba54fc76e411e02dce6d50656996bd823fb7a9fb05d96469e952b7606341"
+    },
+    "2294739": {
+      "completos": 329,
+      "salidas": "b473ba54fc76e411e02dce6d50656996bd823fb7a9fb05d96469e952b7606341"
+    },
+    "2306363": {
+      "completos": 329,
+      "salidas": "b473ba54fc76e411e02dce6d50656996bd823fb7a9fb05d96469e952b7606341"
+    },
+    "2381725": {
+      "completos": 329,
+      "salidas": "b473ba54fc76e411e02dce6d50656996bd823fb7a9fb05d96469e952b7606341"
+    },
+    "2392163": {
+      "completos": 329,
+      "salidas": "b473ba54fc76e411e02dce6d50656996bd823fb7a9fb05d96469e952b7606341"
+    },
+    "2485163": {
+      "completos": 329,
+      "salidas": "b473ba54fc76e411e02dce6d50656996bd823fb7a9fb05d96469e952b7606341"
+    },
+    "2493725": {
+      "completos": 329,
+      "salidas": "b473ba54fc76e411e02dce6d50656996bd823fb7a9fb05d96469e952b7606341"
+    },
+    "2604315": {
+      "completos": 329,
+      "salidas": "b473ba54fc76e411e02dce6d50656996bd823fb7a9fb05d96469e952b7606341"
+    },
+    "2743922": {
+      "completos": 329,
+      "salidas": "b473ba54fc76e411e02dce6d50656996bd823fb7a9fb05d96469e952b7606341"
+    },
+    "2832924": {
+      "completos": 329,
+      "salidas": "b473ba54fc76e411e02dce6d50656996bd823fb7a9fb05d96469e952b7606341"
+    },
+    "3120093": {
+      "completos": 329,
+      "salidas": "b473ba54fc76e411e02dce6d50656996bd823fb7a9fb05d96469e952b7606341"
+    },
+    "3120295": {
+      "completos": 329,
+      "salidas": "b473ba54fc76e411e02dce6d50656996bd823fb7a9fb05d96469e952b7606341"
+    },
+    "3153516": {
+      "completos": 329,
+      "salidas": "b473ba54fc76e411e02dce6d50656996bd823fb7a9fb05d96469e952b7606341"
+    },
+    "3279949": {
+      "completos": 329,
+      "salidas": "b473ba54fc76e411e02dce6d50656996bd823fb7a9fb05d96469e952b7606341"
+    },
+    "32820": {
+      "completos": 265,
+      "interrupcion": "Unhandled CPU exception (UC_ERR_EXCEPTION)",
+      "longitud": 7,
+      "salidas": "af659f8d984d70bf8be90bc2a26f85d7732f38998f8cc947570201e5c80c771c"
+    },
+    "3421624": {
+      "completos": 329,
+      "salidas": "b473ba54fc76e411e02dce6d50656996bd823fb7a9fb05d96469e952b7606341"
+    },
+    "347294": {
+      "excluido": [
+        "operaciones no admitidas"
+      ]
+    },
+    "3646855": {
+      "completos": 265,
+      "interrupcion": "Unhandled CPU exception (UC_ERR_EXCEPTION)",
+      "longitud": 7,
+      "salidas": "af659f8d984d70bf8be90bc2a26f85d7732f38998f8cc947570201e5c80c771c"
+    },
+    "3724919": {
+      "completos": 329,
+      "salidas": "b473ba54fc76e411e02dce6d50656996bd823fb7a9fb05d96469e952b7606341"
+    },
+    "4534074": {
+      "completos": 329,
+      "salidas": "b473ba54fc76e411e02dce6d50656996bd823fb7a9fb05d96469e952b7606341"
+    },
+    "4705825": {
+      "completos": 329,
+      "salidas": "b473ba54fc76e411e02dce6d50656996bd823fb7a9fb05d96469e952b7606341"
+    },
+    "4728373": {
+      "excluido": [
+        "operaciones no admitidas"
+      ]
+    },
+    "4732497": {
+      "completos": 329,
+      "salidas": "b473ba54fc76e411e02dce6d50656996bd823fb7a9fb05d96469e952b7606341"
+    },
+    "5106939": {
+      "completos": 329,
+      "salidas": "b473ba54fc76e411e02dce6d50656996bd823fb7a9fb05d96469e952b7606341"
+    },
+    "5208662": {
+      "completos": 329,
+      "salidas": "b473ba54fc76e411e02dce6d50656996bd823fb7a9fb05d96469e952b7606341"
+    },
+    "5229994": {
+      "excluido": [
+        "operaciones no admitidas"
+      ]
+    },
+    "531247": {
+      "completos": 329,
+      "salidas": "b473ba54fc76e411e02dce6d50656996bd823fb7a9fb05d96469e952b7606341"
+    },
+    "5347445": {
+      "completos": 329,
+      "salidas": "b473ba54fc76e411e02dce6d50656996bd823fb7a9fb05d96469e952b7606341"
+    },
+    "5755301": {
+      "completos": 329,
+      "salidas": "b473ba54fc76e411e02dce6d50656996bd823fb7a9fb05d96469e952b7606341"
+    },
+    "5770691": {
+      "completos": 329,
+      "salidas": "b473ba54fc76e411e02dce6d50656996bd823fb7a9fb05d96469e952b7606341"
+    },
+    "5787666": {
+      "excluido": [
+        "operaciones no admitidas"
+      ]
+    },
+    "5850668": {
+      "completos": 329,
+      "salidas": "b473ba54fc76e411e02dce6d50656996bd823fb7a9fb05d96469e952b7606341"
+    },
+    "6187183": {
+      "excluido": [
+        "operaciones no admitidas"
+      ]
+    },
+    "6686660": {
+      "completos": 329,
+      "salidas": "b473ba54fc76e411e02dce6d50656996bd823fb7a9fb05d96469e952b7606341"
+    },
+    "798977": {
+      "completos": 329,
+      "salidas": "b473ba54fc76e411e02dce6d50656996bd823fb7a9fb05d96469e952b7606341"
+    },
+    "830268": {
+      "completos": 329,
+      "salidas": "b473ba54fc76e411e02dce6d50656996bd823fb7a9fb05d96469e952b7606341"
+    },
+    "839378": {
+      "completos": 329,
+      "salidas": "b473ba54fc76e411e02dce6d50656996bd823fb7a9fb05d96469e952b7606341"
+    },
+    "995914": {
+      "completos": 329,
+      "salidas": "b473ba54fc76e411e02dce6d50656996bd823fb7a9fb05d96469e952b7606341"
+    }
+  },
+  "referencia": "b473ba54fc76e411e02dce6d50656996bd823fb7a9fb05d96469e952b7606341"
+}

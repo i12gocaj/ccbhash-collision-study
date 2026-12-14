@@ -1,8 +1,9 @@
 {
-  "figure_data_files_checked": 5,
-  "manuscript_sha256": "fe9c4cfa067a689dbb94c5b57f8468b4cf26ee2726ed2b4c784a739e9437c4c6",
-  "quantitative_tables_checked": 13,
-  "scope": "13 numeric tables compared with saved metrics. Additional checks on witnesses and selected prose; no automated certification of all prose or the coverage inventory.",
+  "detail_sha256": "5e51cc8d551c8db1841b9e42cebc69ddc75ebc2d7b159c2e6ddf3eb0f2288207",
+  "figure_data_files_checked": 6,
+  "manuscript_sha256": "75d73a72c0a14a6b254796dac61e7781e42a70f55b3d0dfe7708aed93216eca4",
+  "quantitative_tables_checked": 16,
+  "scope": "16 numeric tables compared with saved metrics. Additional checks on witnesses and selected prose; no automated certification of all prose or the coverage inventory.",
   "status": "passed",
-  "tables_checked": 15
+  "tables_checked": 18
 }

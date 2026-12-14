@@ -93,6 +93,6 @@
   },
   "original_source_unchanged": true,
   "pending_protocol_tests": [],
-  "scope": "Consistency of archived protocol evidence and 1.4.1 checks. This step does not rerun original extraction or compilation.",
+  "scope": "Consistency of archived protocol evidence and 1.5 checks. This step does not rerun original extraction or compilation.",
   "status": "passed"
 }

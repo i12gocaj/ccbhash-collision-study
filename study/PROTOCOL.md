@@ -88,3 +88,8 @@ El cierre de `close_review.py` exige las evidencias que indica su código y comp
 ## Adenda del 12 de diciembre de 2026
 
 Los nuevos análisis de nombre, arquitectura, repetición de bytes, perfil, proyecto y registro son posteriores al protocolo y a la inspección de la versión 1.3. Se mantiene el umbral original. Se comprueba además la fórmula de los objetos compilados con un modelo afín sobre sus bytes. El campo histórico `harmful_full_collisions` significa exclusivamente igualdad de los trece componentes entre variantes de constantes distintas. Ninguna etiqueta mide daño operativo.
+
+
+## Adenda retrospectiva 1.5
+
+La [nota de preguntas](ampliacion/PLAN.md) y la [guía de análisis](ampliacion/LEEME.md) separan las nuevas pruebas de los criterios de la campaña original. Se mantiene la unidad de los recuentos anteriores. El análisis de consultas cambia la unidad a una búsqueda por función. La emulación de Adler-32 está limitada a una selección pública y se informa aparte.

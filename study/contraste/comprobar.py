@@ -6,7 +6,7 @@ import math, json, subprocess, sys
 if not __debug__:
     raise RuntimeError("Ejecutar sin -O")
 if len(sys.argv) != 2:
-    raise SystemExit("Uso: python -B comprobar.py /ruta/al/paquete_1.4.1")
+    raise SystemExit("Uso: python -B comprobar.py /ruta/al/paquete_1.5")
 folder = Path(__file__).resolve().parent
 repo = Path(sys.argv[1]).resolve()
 

@@ -67,3 +67,9 @@ En las columnas del depósito se ordenan las firmas completas con digests de dos
 ### Qué validan los controles
 
 El comprobador de manuscrito contrasta valores de 13 tablas numéricas, determinados datos de los testigos y del texto y los cinco CSV de figuras. La tabla narrativa de cobertura y la interpretación científica requieren lectura. La revisión de artefactos no certifica que las capturas iniciales sean perfectas. La validación de metadatos de 15.528 casos reutiliza parte de la adaptación del esquema y no es una muestra probabilística. En particular, el campo histórico `source_files_crc32` de la verificación extensa coteja inventarios y resúmenes ya guardados. La regeneración desde el archivo bruto es una operación distinta.
+
+## Adenda de la revisión 1.5
+
+Se conservan los resultados de base. La reconstrucción completa de metadatos está documentada en [la 1.4.1](replica/LEEME.md). En la 1.5 se contrastan sus huellas con las columnas distribuidas y se añaden [tres análisis retrospectivos](ampliacion/LEEME.md). La prueba de Adler-32 usa fragmentos recuperados de una biblioteca pública en emulación. La declaración de la adenda anterior sobre las rutinas ejecutadas se refiere a la 1.4.
+
+El verificador de manuscrito lee el informe y su suplemento. Compara 16 tablas de resultados con la evidencia, cuenta además la tabla de ejemplos y la de cobertura de pruebas, y comprueba seis CSV de figuras. El módulo `ampliacion/control_texto.py` verifica la ubicación de cifras y salvedades esenciales. No certifica automáticamente la interpretación del resto del texto. Las pruebas de alteración se ejecutaron sobre copias temporales y sus casos se enumeran en [mutaciones.json](ampliacion/mutaciones.json).

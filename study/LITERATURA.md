@@ -43,3 +43,7 @@ OpenAlex devolvió ocho trabajos citantes para `W4394985008` en la captura guard
 | Bridging the compilation gap | 10.1016/j.cose.2026.105077 | Incluido; código/fixtures utilizados con atribución. |
 
 Las lecturas parciales están señaladas. Ningún título, resumen, cita entrante o ausencia de resultados de búsqueda demuestra por sí mismo la ausencia de colisiones. La contribución del paquete reúne una clasificación de mecanismos, testigos reproducibles y recuentos completos de las campañas. Las fuentes consultadas y los experimentos propios conservan su procedencia.
+
+## Fuentes adicionales de la revisión 1.5
+
+El [apartado 2.2 de RFC 1950](https://www.rfc-editor.org/rfc/rfc1950.html#section-2.2) define la suma Adler-32. El [archivo de zlib 1.2.11](https://github.com/madler/zlib/blob/v1.2.11/adler32.c) identifica el cálculo y sus límites de bloque. La revisión del 13 de diciembre de 2026 usó la fórmula del RFC para los retornos y los metadatos de Bucci y colaboradores para seleccionar las variantes. Se actualizaron dos notas desfasadas de `referencias.bib` tras cotejar los archivos completos de Ross y Bucci con el inventario de lectura.

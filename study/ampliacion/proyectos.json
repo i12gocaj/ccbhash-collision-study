@@ -1,0 +1,416 @@
+{
+  "cobertura": {
+    "clamav": {
+      "cfg_records": 1254032,
+      "functions_with_diagnostics": 6262,
+      "included": 1235739,
+      "input_functions": 3839080,
+      "missing_cfg": 2025484,
+      "missing_variables": 18293,
+      "original_filter": 559564,
+      "profiles": 960,
+      "serialization_diagnostics": 12345,
+      "usable_profiles": 913
+    },
+    "curl": {
+      "cfg_records": 147999,
+      "functions_with_diagnostics": 2781,
+      "included": 145944,
+      "input_functions": 356476,
+      "missing_cfg": 87881,
+      "missing_variables": 2055,
+      "original_filter": 120596,
+      "profiles": 235,
+      "serialization_diagnostics": 5913,
+      "usable_profiles": 235
+    },
+    "nmap": {
+      "cfg_records": 653281,
+      "functions_with_diagnostics": 40737,
+      "included": 623613,
+      "input_functions": 2131736,
+      "missing_cfg": 788077,
+      "missing_variables": 29668,
+      "original_filter": 690378,
+      "profiles": 690,
+      "serialization_diagnostics": 51839,
+      "usable_profiles": 690
+    },
+    "openssl": {
+      "cfg_records": 1060622,
+      "functions_with_diagnostics": 15977,
+      "included": 1045619,
+      "input_functions": 3459404,
+      "missing_cfg": 1139284,
+      "missing_variables": 15001,
+      "original_filter": 1259500,
+      "profiles": 2200,
+      "serialization_diagnostics": 25526,
+      "usable_profiles": 2115
+    },
+    "unrar": {
+      "cfg_records": 75831,
+      "functions_with_diagnostics": 5046,
+      "included": 75757,
+      "input_functions": 197104,
+      "missing_cfg": 66647,
+      "missing_variables": 70,
+      "original_filter": 54630,
+      "profiles": 235,
+      "serialization_diagnostics": 6364,
+      "usable_profiles": 235
+    },
+    "z3": {
+      "cfg_records": 4401391,
+      "functions_with_diagnostics": 353733,
+      "included": 4025389,
+      "input_functions": 15967601,
+      "missing_cfg": 7625343,
+      "missing_variables": 376001,
+      "original_filter": 3940868,
+      "profiles": 229,
+      "serialization_diagnostics": 473053,
+      "usable_profiles": 229
+    },
+    "zlib": {
+      "cfg_records": 72304,
+      "functions_with_diagnostics": 1123,
+      "included": 72013,
+      "input_functions": 135170,
+      "missing_cfg": 24372,
+      "missing_variables": 291,
+      "original_filter": 38494,
+      "profiles": 940,
+      "serialization_diagnostics": 1664,
+      "usable_profiles": 940
+    }
+  },
+  "matriz": {
+    "clamav / clamav": {
+      "agrupacion": 146850,
+      "bruto": 18809553,
+      "compresion": 154,
+      "iguales": 18956557,
+      "iguales_sin_aviso": 18946504,
+      "posibles": 763519833885,
+      "posibles_sin_aviso": 755801283422
+    },
+    "clamav / curl": {
+      "agrupacion": 1220,
+      "bruto": 13245,
+      "compresion": 0,
+      "iguales": 14465,
+      "iguales_sin_aviso": 14315,
+      "posibles": 180348672448,
+      "posibles_sin_aviso": 176015604503
+    },
+    "clamav / nmap": {
+      "agrupacion": 3798,
+      "bruto": 39584,
+      "compresion": 0,
+      "iguales": 43382,
+      "iguales_sin_aviso": 43382,
+      "posibles": 770622888480,
+      "posibles_sin_aviso": 716632625845
+    },
+    "clamav / openssl": {
+      "agrupacion": 59069,
+      "bruto": 624391,
+      "compresion": 1,
+      "iguales": 683461,
+      "iguales_sin_aviso": 678301,
+      "posibles": 1292111479433,
+      "posibles_sin_aviso": 1265920515195
+    },
+    "clamav / unrar": {
+      "agrupacion": 1170,
+      "bruto": 12449,
+      "compresion": 0,
+      "iguales": 13619,
+      "iguales_sin_aviso": 13619,
+      "posibles": 93615879423,
+      "posibles_sin_aviso": 86937548147
+    },
+    "clamav / z3": {
+      "agrupacion": 66,
+      "bruto": 628,
+      "compresion": 0,
+      "iguales": 694,
+      "iguales_sin_aviso": 694,
+      "posibles": 4974330156825,
+      "posibles_sin_aviso": 4514216591059
+    },
+    "clamav / zlib": {
+      "agrupacion": 3510,
+      "bruto": 45459,
+      "compresion": 0,
+      "iguales": 48969,
+      "iguales_sin_aviso": 48969,
+      "posibles": 88989269660,
+      "posibles_sin_aviso": 87157621583
+    },
+    "curl / curl": {
+      "agrupacion": 12849,
+      "bruto": 115526,
+      "compresion": 0,
+      "iguales": 128375,
+      "iguales_sin_aviso": 127815,
+      "posibles": 10649738532,
+      "posibles_sin_aviso": 10247738926
+    },
+    "curl / nmap": {
+      "agrupacion": 1045,
+      "bruto": 14577,
+      "compresion": 0,
+      "iguales": 15622,
+      "iguales_sin_aviso": 15622,
+      "posibles": 91012566009,
+      "posibles_sin_aviso": 83446271100
+    },
+    "curl / openssl": {
+      "agrupacion": 290,
+      "bruto": 12936,
+      "compresion": 0,
+      "iguales": 13226,
+      "iguales_sin_aviso": 13226,
+      "posibles": 152601791980,
+      "posibles_sin_aviso": 147406624120
+    },
+    "curl / unrar": {
+      "agrupacion": 350,
+      "bruto": 4871,
+      "compresion": 0,
+      "iguales": 5221,
+      "iguales_sin_aviso": 5221,
+      "posibles": 11056279608,
+      "posibles_sin_aviso": 10123198893
+    },
+    "curl / z3": {
+      "agrupacion": 162,
+      "bruto": 322,
+      "compresion": 0,
+      "iguales": 484,
+      "iguales_sin_aviso": 484,
+      "posibles": 587481360113,
+      "posibles_sin_aviso": 525645279755
+    },
+    "curl / zlib": {
+      "agrupacion": 1050,
+      "bruto": 15736,
+      "compresion": 0,
+      "iguales": 16786,
+      "iguales_sin_aviso": 16786,
+      "posibles": 10509862800,
+      "posibles_sin_aviso": 10148822598
+    },
+    "nmap / nmap": {
+      "agrupacion": 83028,
+      "bruto": 998304,
+      "compresion": 2,
+      "iguales": 1081334,
+      "iguales_sin_aviso": 1016687,
+      "posibles": 194446109807,
+      "posibles_sin_aviso": 169871762023
+    },
+    "nmap / openssl": {
+      "agrupacion": 905,
+      "bruto": 39942,
+      "compresion": 0,
+      "iguales": 40847,
+      "iguales_sin_aviso": 40637,
+      "posibles": 652061579603,
+      "posibles_sin_aviso": 600153599662
+    },
+    "nmap / unrar": {
+      "agrupacion": 1045,
+      "bruto": 14512,
+      "compresion": 0,
+      "iguales": 15557,
+      "iguales_sin_aviso": 15557,
+      "posibles": 47243049934,
+      "posibles_sin_aviso": 41215744729
+    },
+    "nmap / z3": {
+      "agrupacion": 1,
+      "bruto": 849,
+      "compresion": 0,
+      "iguales": 850,
+      "iguales_sin_aviso": 850,
+      "posibles": 2510284900880,
+      "posibles_sin_aviso": 2140120156289
+    },
+    "nmap / zlib": {
+      "agrupacion": 3535,
+      "bruto": 53729,
+      "compresion": 0,
+      "iguales": 57264,
+      "iguales_sin_aviso": 57262,
+      "posibles": 44908236592,
+      "posibles_sin_aviso": 41320073263
+    },
+    "openssl / openssl": {
+      "agrupacion": 70723,
+      "bruto": 937219,
+      "compresion": 5,
+      "iguales": 1007947,
+      "iguales_sin_aviso": 985291,
+      "posibles": 546658479405,
+      "posibles_sin_aviso": 530080312064
+    },
+    "openssl / unrar": {
+      "agrupacion": 275,
+      "bruto": 11295,
+      "compresion": 0,
+      "iguales": 11570,
+      "iguales_sin_aviso": 11570,
+      "posibles": 79212958583,
+      "posibles_sin_aviso": 72807015462
+    },
+    "openssl / z3": {
+      "agrupacion": 27,
+      "bruto": 288,
+      "compresion": 10,
+      "iguales": 325,
+      "iguales_sin_aviso": 325,
+      "posibles": 4209023196186,
+      "posibles_sin_aviso": 3780491214349
+    },
+    "openssl / zlib": {
+      "agrupacion": 825,
+      "bruto": 67578,
+      "compresion": 0,
+      "iguales": 68403,
+      "iguales_sin_aviso": 68403,
+      "posibles": 75298158507,
+      "posibles_sin_aviso": 72991318840
+    },
+    "unrar / unrar": {
+      "agrupacion": 7695,
+      "bruto": 58118,
+      "compresion": 0,
+      "iguales": 65813,
+      "iguales_sin_aviso": 62838,
+      "posibles": 2869506812,
+      "posibles_sin_aviso": 2499971147
+    },
+    "unrar / z3": {
+      "agrupacion": 0,
+      "bruto": 260,
+      "compresion": 0,
+      "iguales": 260,
+      "iguales_sin_aviso": 260,
+      "posibles": 304951394473,
+      "posibles_sin_aviso": 259626467416
+    },
+    "unrar / zlib": {
+      "agrupacion": 1050,
+      "bruto": 15229,
+      "compresion": 0,
+      "iguales": 16279,
+      "iguales_sin_aviso": 16279,
+      "posibles": 5455488841,
+      "posibles_sin_aviso": 5012702790
+    },
+    "z3 / z3": {
+      "agrupacion": 177573,
+      "bruto": 2809578,
+      "compresion": 350,
+      "iguales": 2987501,
+      "iguales_sin_aviso": 2721020,
+      "posibles": 8101870561700,
+      "posibles_sin_aviso": 6740521400229
+    },
+    "z3 / zlib": {
+      "agrupacion": 0,
+      "bruto": 925,
+      "compresion": 0,
+      "iguales": 925,
+      "iguales_sin_aviso": 925,
+      "posibles": 289880334868,
+      "posibles_sin_aviso": 260283690651
+    },
+    "zlib / zlib": {
+      "agrupacion": 12874,
+      "bruto": 143542,
+      "compresion": 0,
+      "iguales": 156416,
+      "iguales_sin_aviso": 155617,
+      "posibles": 2592839112,
+      "posibles_sin_aviso": 2512600030
+    }
+  },
+  "sin": {
+    "clamav": {
+      "agrupacion": 375302,
+      "bruto": 5315336,
+      "compresion": 367,
+      "iguales": 5691005,
+      "iguales_sin_aviso": 5332675,
+      "posibles": 17930068394345,
+      "posibles_sin_aviso": 15506525964336
+    },
+    "curl": {
+      "agrupacion": 574019,
+      "bruto": 24683432,
+      "compresion": 522,
+      "iguales": 25257973,
+      "iguales_sin_aviso": 24884990,
+      "posibles": 25049946303009,
+      "posibles_sin_aviso": 22146174214195
+    },
+    "nmap": {
+      "agrupacion": 497628,
+      "bruto": 23699148,
+      "compresion": 520,
+      "iguales": 24197296,
+      "iguales_sin_aviso": 23888462,
+      "posibles": 21783027243194,
+      "posibles_sin_aviso": 19316447521179
+    },
+    "openssl": {
+      "agrupacion": 458871,
+      "bruto": 23166996,
+      "compresion": 506,
+      "iguales": 23626373,
+      "iguales_sin_aviso": 23280706,
+      "posibles": 19086638930802,
+      "posibles_sin_aviso": 16639357154398
+    },
+    "unrar": {
+      "agrupacion": 579400,
+      "bruto": 24743911,
+      "compresion": 522,
+      "iguales": 25323833,
+      "iguales_sin_aviso": 24953115,
+      "posibles": 25549202016825,
+      "posibles_sin_aviso": 22630985105506
+    },
+    "z3": {
+      "agrupacion": 413156,
+      "bruto": 22047795,
+      "compresion": 162,
+      "iguales": 22461113,
+      "iguales_sin_aviso": 22353901,
+      "posibles": 5115784669454,
+      "posibles_sin_aviso": 4888302954342
+    },
+    "zlib": {
+      "agrupacion": 568141,
+      "bruto": 24518447,
+      "compresion": 522,
+      "iguales": 25087110,
+      "iguales_sin_aviso": 24714218,
+      "posibles": 25575972384119,
+      "posibles_sin_aviso": 22629780924335
+    }
+  },
+  "total": {
+    "agrupacion": 590985,
+    "bruto": 24860645,
+    "compresion": 522,
+    "iguales": 25452152,
+    "iguales_sin_aviso": 25078459,
+    "posibles": 26093606574499,
+    "posibles_sin_aviso": 23109207754090
+  }
+}

@@ -1,3 +1,13 @@
+# Revisión 1.5 · 13 de diciembre de 2026
+
+Base 1.4.1, commit `7c73c69ad811d55a348d136f8d1d4ddac2593bbd`. Se mantienen la implementación, la selección de los registros, el umbral y los recuentos anteriores.
+
+- Se cuantifica cómo cambian los denominadores y la frecuencia al retirar cada proyecto y al excluir registros con avisos. Dos métodos comprueban la matriz de proyectos.
+- Se miden 640 consultas con fórmulas de retorno conocidas. Se consideran empates, nombres, copias exactas y distintas arquitecturas.
+- Se contrastan retornos de Adler-32 en datos de zlib. Se documentan selección, casos sin resultado, dependencia entre parejas y límites de emulación.
+- Se reorganizan el manuscrito y el suplemento para que las conclusiones ocupen una página. Se corrigen dos notas bibliográficas de acceso a textos completos.
+- La revisión de la evidencia guardada incorpora los nuevos controles, la verificación por perfil y los siete contrastes de la versión anterior.
+
 # Revisión 1.4.1 · 13 de diciembre de 2026
 
 Revisión a partir de la etiqueta v1.4. Las entradas, las reglas de puntuación y los recuentos principales se conservan.

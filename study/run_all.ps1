@@ -44,5 +44,5 @@ try {
     }
     & $Python study/provenance.py
     if ($LASTEXITCODE -ne 0) { throw 'Provenance generation failed.' }
-    Write-Output 'All defined campaigns and independent checks completed.'
+    Write-Output 'Original campaigns completed. For the retrospective checks, follow docs/REPRODUCCION.md on the portable distribution.'
 } finally { Pop-Location }

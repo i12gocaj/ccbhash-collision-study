@@ -71,7 +71,7 @@ if __name__=='__main__':
     runtime['completion_status']='passed: both complete controlled APIs and the four real binaries evaluated'
     dump(ROOT/'study/results/runtime_resolution.json',runtime)
     dump(ROOT/'study/results/protocol_completion.json',dict(
-        status='passed',scope='Consistency of archived protocol evidence and 1.4.1 checks. This step does not rerun original extraction or compilation.',
+        status='passed',scope='Consistency of archived protocol evidence and 1.5 checks. This step does not rerun original extraction or compilation.',
         pending_protocol_tests=[],checks=rows,
         input_accounting=large['counts'],original_source_unchanged=True))
     print(canonical(dict(status='passed',evidence_groups=len(rows),pending_protocol_tests=[])))

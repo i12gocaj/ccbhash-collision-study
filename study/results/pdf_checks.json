@@ -1,11 +1,11 @@
 {
-  "characters": 51319,
-  "manuscript_sha256": "fe9c4cfa067a689dbb94c5b57f8468b4cf26ee2726ed2b4c784a739e9437c4c6",
-  "pages": 21,
-  "pdf_sha256": "fd147a48d24cc08743ac0c63c73fffcce001b67f5eb6ea499bef7a3af331727f",
-  "rendered_pages": 21,
+  "characters": 30250,
+  "manuscript_sha256": "75d73a72c0a14a6b254796dac61e7781e42a70f55b3d0dfe7708aed93216eca4",
+  "pages": 16,
+  "pdf_sha256": "20a3247947ab4abd40610f900db7452423fdb743e9cdab3fa1bcb3179514c191",
   "text_extraction": "passed",
   "visual_review": "passed",
+  "rendered_pages": 16,
   "visual_review_pages": [
     1,
     2,
@@ -22,12 +22,10 @@
     13,
     14,
     15,
-    16,
-    17,
-    18,
-    19,
-    20,
-    21
+    16
   ],
-  "visual_scope": "Poppler, 880 px long edge. Pages 16 and 20 inspected individually. The other 19 pages are pixel-identical to the inspected proposal."
+  "visual_scope": "Inspección de todas las páginas renderizadas con Poppler, 810 px. Tras cada ajuste se revisaron las páginas modificadas y se compararon las restantes.",
+  "outline_entries": 15,
+  "unique_links": 17,
+  "svg_bars_checked": 8
 }
