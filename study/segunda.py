@@ -73,6 +73,16 @@ with zipfile.ZipFile(path) as z:
         if name.endswith('summary.json') or info['results'][name][0]!=info['results'][name][1]:
             shutil.copyfile(new,dst/name.replace('/','_'))
     save()
+# Bajo emulación x64, platform.machine() identifica el sistema ARM64.
+# Elegir la biblioteca de la arquitectura comprobada del proceso Python.
+if not arm:
+    loader=ROOT/'deps/wasmtime/_ffi.py'
+    lib=loader.parent/'win32-x86_64/_wasmtime.dll'
+    assert machine(lib)==machine(Path(sys.executable))==0x8664
+    old_ffi=loader.read_bytes()
+    assert old_ffi.count(b'machine = platform.machine()')==1
+    loader.write_bytes(old_ffi.replace(b'machine = platform.machine()',b"machine = 'x86_64'"))
+    info['loader']=[hashlib.sha256(old_ffi).hexdigest(),sha(loader)]
 step('prepare_wasi')
 assert read(res/'runtime_resolution.json')['host_export_wasm_sha256']=='7548791b153b8c36cb752941a93af4ee0e35f79cef3b650c0bce3b9197738f9b'
 step('wasi_launcher','--compile')
@@ -90,7 +100,12 @@ with zipfile.ZipFile(path) as z:
 assert graph['native_backend']['target']==target+'-windows-gnu'
 assert graph.pop('native_backend')['source_sha256']==old.pop('native_backend')['source_sha256']
 assert old==graph
-assert all(a==b for k,(a,b) in info['results'].items() if k!='study/results/core/summary.json')
+with zipfile.ZipFile(path) as z:
+    for name,(a,b) in info['results'].items():
+        if name=='study/results/core/summary.json':continue
+        if name=='study/results/contracts.json':
+            assert (run/name).read_bytes().replace(b'\r\n',b'\n')==z.read(name)
+        else:assert a==b,name
 def compare(a,b,key):
     assert type(a)==type(b),key
     if isinstance(a,dict):
@@ -99,7 +114,7 @@ def compare(a,b,key):
     elif isinstance(a,list):
         assert len(a)==len(b)
         for x,y in zip(a,b):compare(x,y,key)
-    elif key in ('p','holm_p','d') and isinstance(a,float):
+    elif key in ('p','holm_p') and isinstance(a,float):
         assert abs(a-b)<=1e-12,(key,a,b)
     else:assert a==b,(key,a,b)
 with zipfile.ZipFile(path) as z:
