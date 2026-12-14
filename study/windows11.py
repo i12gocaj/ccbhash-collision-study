@@ -49,8 +49,10 @@ def core():
     for n in ('verification','contracts'):shutil.copyfile(res/(n+'.json'),dst/(n+'.json'))
 
 def columns():
-    assert mode=='x64'
-    for n in ('run_audit','verify_extensions','verify_compiled','verify_returns','verify_large_reference'):step(n)
+    import numpy as np
+    evidence['numpy']=np.__version__
+    assert machine(Path(np._core._multiarray_umath.__file__))==expected
+    evidence['numpy_PE']=expected
     base='https://github.com/i12gocaj/ccbhash-collision-study/releases/download/v1.4.1/CCBHash-1.4.1-completo.zip.'
     path=ROOT/'datos.zip'
     with path.open('wb') as out:
@@ -63,9 +65,10 @@ def columns():
     assert sha(path)=='614426ca2c23c07664d422e099e31727c9d805b169520d4cd941cb0da804609b'
     with zipfile.ZipFile(path) as z:
         for name in z.namelist():
-            if name.startswith('study/results/large/binary_summaries/') or name in ('study/results/large/signature_columns.npz','study/results/large/record_ids.csv.gz'):
+            if name.startswith(('study/results/large/binary_summaries/', 'references/binrankbench/tests/test_data/binaries/')) or name in ('study/results/compiled/pairs.csv','study/results/large/signature_columns.npz','study/results/large/record_ids.csv.gz'):
                 assert not Path(name).is_absolute() and '..' not in Path(name).parts
                 z.extract(name,ROOT)
+    step('verify_large_reference')
     step('replica/verificar')
     # Leer 10,8 GB de muestras desde el ZIP, una por una, sin duplicarlas en disco.
     src=ROOT/'study/verify_large.py'
@@ -79,7 +82,12 @@ def columns():
     adapter.write_text(s.replace(old,new),encoding='utf8')
     shutil.copyfile(adapter,dst/'verificador.txt')
     step('verify_stream')
-    for p in (res/'large/verification.json',res/'compiled/verification.json',res/'returns_review.json'):
+    shutil.copyfile(res/'large/verification.json',dst/'large-verification.json')
+    if mode=='arm64':
+        step('verify_extensions')
+        return
+    for n in ('run_audit','verify_extensions','verify_compiled','verify_returns'):step(n)
+    for p in (res/'compiled/verification.json',res/'returns_review.json'):
         shutil.copyfile(p,dst/(p.parent.name+'-'+p.name))
 
 phase='deposito' if len(sys.argv)>1 else 'nucleo'

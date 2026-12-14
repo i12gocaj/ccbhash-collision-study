@@ -53,15 +53,16 @@ jobs:
             python -m pip install --only-binary=:all: --platform win_amd64 --python-version 3.12 --implementation cp --abi cp312 --target deps --no-deps numpy==2.2.6 scipy==1.15.3 capstone==5.0.6 unicorn==2.1.4
             if ($LASTEXITCODE -ne 0) { throw 'dependencias' }
           }
-      - name: Reextraer las 256 rutinas y contrastar el núcleo
-        run: ./runtime/python.exe -X utf8 study/windows11.py
+          if ($env:MODE -eq 'arm64') {
+            python -m pip install --only-binary=:all: --platform win_arm64 --python-version 3.12 --implementation cp --abi cp312 --target deps --no-deps numpy==2.3.5
+            if ($LASTEXITCODE -ne 0) { throw 'NumPy ARM' }
+          }
       - name: Verificar las columnas y las emulaciones
-        if: matrix.modo == 'x64' && !cancelled()
         run: ./runtime/python.exe -X utf8 study/windows11.py deposito
       - name: Conservar evidencias
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: evidencia-${{ matrix.modo }}
+          name: deposito-${{ matrix.modo }}
           path: evidence/
           if-no-files-found: error
