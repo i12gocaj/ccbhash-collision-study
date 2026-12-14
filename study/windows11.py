@@ -64,6 +64,15 @@ def columns():
             tmp.unlink()
     assert sha(path)=='614426ca2c23c07664d422e099e31727c9d805b169520d4cd941cb0da804609b'
     with zipfile.ZipFile(path) as z:
+        # Git for Windows puede convertir LF en CRLF. Usar los bytes publicados
+        # y exigir que ambas copias coincidan al normalizar los saltos de línea.
+        rel='study/replica/perfiles.json'
+        checkout=(ROOT/rel).read_bytes()
+        original=z.read(rel)
+        assert checkout.replace(b'\r\n',b'\n')==original
+        evidence['perfiles_checkout']=hashlib.sha256(checkout).hexdigest()
+        evidence['perfiles_zip']=hashlib.sha256(original).hexdigest()
+        (ROOT/rel).write_bytes(original)
         for name in z.namelist():
             if name.startswith(('study/results/large/binary_summaries/', 'references/binrankbench/tests/test_data/binaries/')) or name in ('study/results/compiled/pairs.csv','study/results/large/signature_columns.npz','study/results/large/record_ids.csv.gz'):
                 assert not Path(name).is_absolute() and '..' not in Path(name).parts
