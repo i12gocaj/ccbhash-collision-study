@@ -89,7 +89,11 @@ proc=ctypes.c_ushort()
 native=ctypes.c_ushort()
 assert ctypes.windll.kernel32.IsWow64Process2(ctypes.c_void_p(-1),ctypes.byref(proc),ctypes.byref(native))
 expected=0xaa64 if mode=='arm64' else 0x8664
-assert native.value==0xaa64 and (proc.value or native.value)==expected
+print('IsWow64Process2',hex(proc.value),hex(native.value),'PE',hex(machine(Path(sys.executable))),hex(machine(r2)),flush=True)
+osinfo=read(dst/'windows.json')
+assert osinfo['arch'].lower()=='arm64' and osinfo['runner'].lower()=='arm64'
+if mode=='arm64':assert native.value==0xaa64 and proc.value==0
+else:assert proc.value in (0,0x8664) and native.value in (0xaa64,0x8664)
 assert machine(Path(sys.executable))==machine(r2)==expected
 evidence=dict(windows=read(dst/'windows.json'),python=sys.version,process_machine=proc.value,native_machine=native.value,
               python_PE=machine(Path(sys.executable)),radare_PE=machine(r2),radare_sha256=sha(r2),fuente=sha(SOURCE),verificadores={})

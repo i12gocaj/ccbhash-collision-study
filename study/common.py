@@ -53,5 +53,10 @@ def configure_radare(version='5.8.8'):
     matches = list((ROOT / '.tools/radare' / version).rglob('radare2.exe'))
     if not matches:
         raise FileNotFoundError(f'radare2 {version} is not installed locally')
-    os.environ['PATH'] = str(matches[0].parent) + os.pathsep + os.environ.get('PATH', '')
+    # Each extraction opens several pipes. Prepending the same directory on
+    # every call exhausts the Windows environment variable length limit.
+    folder = str(matches[0].parent)
+    previous = os.environ.get('PATH', '').split(os.pathsep)
+    if previous[0] != folder:
+        os.environ['PATH'] = os.pathsep.join([folder] + [p for p in previous if p != folder])
     return matches[0]
