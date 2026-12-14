@@ -49,20 +49,12 @@ jobs:
           Receive-VerifiedFile https://files.pythonhosted.org/packages/53/1c/674d70acdc1a03099db8728f8e5154b2a6c686e1e7a261dd66221777768b/r2pipe-1.9.6.tar.gz r2pipe.tar.gz 3804b762bd4298c32e8443ffb513bd6007586777a689bd21b97977feb8cb2c99
           tar -xf r2pipe.tar.gz
           if ($LASTEXITCODE -ne 0) { throw 'r2pipe' }
-          if ($env:MODE -eq 'x64') {
-            python -m pip install --only-binary=:all: --platform win_amd64 --python-version 3.12 --implementation cp --abi cp312 --target deps --no-deps numpy==2.2.6 scipy==1.15.3 capstone==5.0.6 unicorn==2.1.4
-            if ($LASTEXITCODE -ne 0) { throw 'dependencias' }
-          }
-          if ($env:MODE -eq 'arm64') {
-            python -m pip install --only-binary=:all: --platform win_arm64 --python-version 3.12 --implementation cp --abi cp312 --target deps --no-deps numpy==2.3.5
-            if ($LASTEXITCODE -ne 0) { throw 'NumPy ARM' }
-          }
-      - name: Verificar las columnas y las emulaciones
-        run: ./runtime/python.exe -X utf8 study/windows11.py deposito
+      - name: Contrastar los controles y los objetos compilados
+        run: ./runtime/python.exe -X utf8 study/windows11.py
       - name: Conservar evidencias
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: deposito-${{ matrix.modo }}
+          name: controles-${{ matrix.modo }}
           path: evidence/
           if-no-files-found: error
