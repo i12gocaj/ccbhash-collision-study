@@ -1,3 +1,13 @@
+# Revisión 1.6 · 16 de diciembre de 2026
+
+Integra la revisión local 1.5 (`2ffbb1a`) con las ampliaciones verificadas del 14 al 16 de diciembre y empaqueta la entrega autónoma `CCBHash-Revision-integrada.zip` junto con `CCBHash-Sintesis.pdf` (2 páginas).
+
+- Reproducción nativa en Windows 11 Enterprise ARM64 (compilación 26200) de los 7.224.074 registros y 5.489 perfiles desde los metadatos de Bucci y colaboradores.
+- Extracción directa completa de los binarios públicos ELF de Cisco Talos (`19.422.541` elegibles, `5.244` sin firma en ambas extracciones, `97.842.214` parejas con código distinto, `1.402.986` por reducción final, `1.524.869` cambios de firma sobre `7.213.444` registros enlazados y ensayo de parejas etiquetadas Nmap/Z3).
+- Contraste estático PE en Windows frente a `1.513` referencias completas de 44 familias y `170` infectores de 6 grupos (`311` de `1.994` fallidas documentadas): `30/459` (`6,54 %`) en la serie inicial y `501/964` (`51,97 %`) en la ampliada, con corrección documentada de `1/30` y `12/501` alertas dependientes exclusivamente de la reducción final.
+- Atribución escalonada sobre las `210.245` parejas: criterio estricto por bytes e instaladores (`6.453` CRT/UCRT y MFC, `1.603` NSIS/Inno —incluidas las `224` de supuesto huésped— y `117` UPX → `202.072` pendientes) y contraste estructural separado de C++ en 575 archivos de 32 bits (`16.322` `type_info`, `11.984` `clase_publica` en posición 0 y `57.642` `metodo_publico` en posiciones ≥ 1 → `116.124` pendientes en `24/459` y `404/964` controles principales).
+- Certificado exacto de cobertura mínima por testigos disjuntos (`73` combinaciones de patrones en `principal`, `43` en `infectores`, `79` en `union`, `98` por referencia), pruebas de sensibilidad por tamaño y ambigüedad de tabla virtual (`368/964` y `305/964`), verificación íntegra sin conexión (`python3 -I -B comprobar.py`), 7 pruebas negativas con recálculo de huellas y comprobación automática de ausencia de huellas privadas.
+
 # Revisión 1.5 · 13 de diciembre de 2026
 
 Base 1.4.1, commit `7c73c69ad811d55a348d136f8d1d4ddac2593bbd`. Se mantienen la implementación, la selección de los registros, el umbral y los recuentos anteriores.

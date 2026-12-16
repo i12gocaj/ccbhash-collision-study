@@ -2,7 +2,7 @@
 
 Este documento resume, para quienes mantienen CCBHash, qué observa el estudio en la implementación pública y qué cambios podrían abordar cada efecto. Las referencias de línea corresponden a `ccbhash-src/ccbhash.py` en el commit `fd40d49973f5129c171dc5849ec6a8bb5fdd88a0`, que el estudio conserva sin modificar.
 
-Se distinguen la igualdad exacta de firma, la divergencia del retorno y el coste de una decisión. Un resultado distinto puede ser compatible con una recuperación útil de código similar. Las propuestas se presentan como hipótesis por evaluar. Esta revisión 1.5 conserva la numeración de la nota original.
+Se distinguen la igualdad exacta de firma, la divergencia del retorno y el coste de una decisión. Un resultado distinto puede ser compatible con una recuperación útil de código similar. Las propuestas se presentan como hipótesis por evaluar. Esta revisión 1.6 conserva intactos los hallazgos 1 a 11 y añade el balance del contraste PE en Windows y la atribución de falsas alertas (sección 12).
 
 Cada hallazgo indica su evidencia en `study/results` y la sección del manuscrito (`output/ESTUDIO_CCBHASH.md`) donde se explica.
 
@@ -21,6 +21,7 @@ Cada hallazgo indica su evidencia en `study/results` y la sección del manuscrit
 | 9 | Bucle de reintento sin límite | Robustez | `contracts.json` |
 | 10 | La comparación de ficheros es direccional | Semántica del comparador | `contracts.json`, sección 8 |
 | 11 | Suma de pesos en coma flotante | Detalle numérico | `contracts.json`, sección 8 |
+| 12 | Falsas alertas por coincidencia exacta de una sola función en programas PE | Uso operacional y atribución | `REVISION_INTEGRADA.md`, `CCBHash-Revision-integrada.zip` |
 
 ## 1. La componente de operaciones omite el valor de los inmediatos
 
@@ -113,8 +114,17 @@ Los pesos suman 1 en decimal, pero la suma en coma flotante puede dar `1.0000000
 
 **Propuesta.** Expresar los pesos en centésimas enteras (25, 16, 15, ...) y dividir solo al presentar el resultado.
 
+## 12. Falsas alertas por coincidencia exacta en programas PE y papel del código compartido
+
+En la ampliación 1.6 se evaluó la regla de igualdad exacta de los trece componentes a nivel de archivo (basta una función coincidente; cada archivo cuenta una vez) frente a 1.513 referencias completas de 44 familias de malware PE y 170 archivos de seis grupos de infectores (aparte; 311 de 1.994 quedaron sin lectura completa).
+
+**Efecto medido.** Se marcaron **30/459 (6,54 %)** controles en la serie inicial (440 MSYS2) y **501/964 (51,97 %)** en la ampliada (284 de 1.248 admitidos sin lectura completa). Solo **1/30** y **12/501** alertas dependen exclusivamente de la reducción final; 29 y 489 se mantienen al exigir rasgos originales idénticos. De las 210.245 parejas examinadas en la unión (31 y 510 controles), el criterio estricto por bytes e instaladores explica 8.173 (6.453 bibliotecas CRT/UCRT y MFC, 1.603 NSIS/Inno —incluidas las 224 de posible huésped— y 117 UPX), y el contraste estructural separado de C++ en 575 archivos de 32 bits añade 85.948 (16.322 `type_info`, 11.984 primera entrada de tabla virtual y 57.642 métodos por posición), quedando **116.124 parejas sin resolver** en 24/459 y 404/964 controles principales (con un mínimo demostrado de 73 combinaciones disjuntas de patrones; 305/964 incluso retirando toda ambigüedad de tabla virtual).
+
+**Hipótesis.** En comparación a nivel de archivo, una regla de coincidencia exacta de una sola función amplifica las coincidencias incidentales por código compartido (bibliotecas, instaladores, metadatos C++) y por generalización de rasgos en funciones cortas o estructuralmente comunes. Separar el filtrado de bibliotecas/instaladores, ponderar por tamaño/unicidad de función y evaluar umbrales sobre conjuntos representativos son líneas naturales que corresponde validar a los autores.
+
 ## Lo que no se afirma
 
-- No se estima una tasa de falsos positivos en malware real. Los recuentos del corpus público describen ese corpus. No se ha medido cuántas coincidencias reúnen funciones del mismo código fuente compilado de otra forma, que es lo que un fuzzy hash debe agrupar.
+- Las tasas de falsas alertas medidas en las dos series PE (`30/459` y `501/964`) describen únicamente esas selecciones y la regla de igualdad exacta en los trece componentes; no se generalizan al software de Windows en conjunto ni al umbral de similitud de `0,58`.
+- Una coincidencia de firma, de biblioteca, de instalador, de empaquetador o de tabla virtual C++ no prueba equivalencia de comportamiento, compilador, versión, malicia ni parentesco entre familias.
 - La divergencia de comportamiento solo se afirma donde se ha demostrado: en las familias controladas, mediante una fórmula de retorno, emulación y ejecución simbólica.
 - Las propuestas no se han evaluado en este estudio. Son puntos de partida para que los autores midan su efecto en la tarea para la que se diseñó CCBHash.

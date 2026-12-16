@@ -6,7 +6,8 @@ authors:
   - family-names: "González Casares"
     given-names: "Javier"
 repository-code: "https://github.com/i12gocaj/ccbhash-collision-study"
-version: "1.5"
+version: "1.6"
+date-released: "2026-12-16"
 license: MIT
 keywords:
   - fuzzy hashing
@@ -16,6 +17,12 @@ keywords:
   - hash collisions
   - reproducibility
 references:
+  - type: software
+    title: "Estudio de colisiones de CCBHash, versión 1.4.1"
+    authors:
+      - family-names: "González Casares"
+        given-names: Javier
+    doi: 10.5281/zenodo.25166848
   - type: dataset
     title: "Estudio de colisiones de CCBHash, paquete reproducible de partida, versión 1.3"
     authors:
