@@ -1,12 +1,12 @@
 cff-version: 1.2.0
 message: "Si utilizas este estudio, cítalo con estos metadatos."
-title: "Estudio de colisiones de CCBHash: mecanismos, ejemplos verificables y resultados sobre la implementación pública"
-type: software
+title: "Colisiones y falsas alarmas en CCBHash"
+type: dataset
 authors:
   - family-names: "González Casares"
     given-names: "Javier"
+doi: 10.5281/zenodo.25306919
 repository-code: "https://github.com/i12gocaj/ccbhash-collision-study"
-version: "2.0"
 date-released: "2026-12-16"
 license: MIT
 keywords:
