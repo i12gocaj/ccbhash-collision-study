@@ -16,15 +16,15 @@ Este documento reúne las cifras principales del estudio y la forma de comprobar
 
 Se extrajeron los 13 datos exactos de las **3.432.123 funciones** de los **3.106 ejecutables completos de Windows** (`1.513` muestras de malware de 44 familias, `170` infectores de 6 grupos, `459` programas sanos iniciales y `964` programas sanos ampliados; `0` fallos; comprobado en 100 parejas reales frente al `ccbhash.py` original con diferencia máxima `4,89 × 10⁻¹³`).
 
-| Regla aplicada al lote ampliado de programas sanos (`n = 964`) | `sano → mal` (`ab`) | `mal → sano` (`ba`) | Media de ambos | Mínimo de ambos |
-| --- | ---: | ---: | ---: | ---: |
-| Al menos 1 función llega a `0,58` | 960 (99,59 %) | 960 (99,59 %) | No aplica | No aplica |
-| Al menos 1 función exacta (`= 1,00`) | 501 (51,97 %) | 501 (51,97 %) | No aplica | No aplica |
-| `compare_files ≥ 0,58` | **671 (69,61 %)** | **889 (92,22 %)** | **523 (54,25 %)** | **368 (38,17 %)** |
-| `compare_files ≥ 0,70` | 335 (34,75 %) | 462 (47,93 %) | 265 (27,49 %) | 219 (22,72 %) |
-| `compare_files ≥ 0,75` | 257 (26,66 %) | 352 (36,51 %) | 223 (23,13 %) | 174 (18,05 %) |
-| `compare_files ≥ 0,90` | 90 (9,34 %) | 171 (17,74 %) | 80 (8,30 %) | 66 (6,85 %) |
-| `compare_files = 1,00` | 23 (2,39 %) | 23 (2,39 %) | 23 (2,39 %) | 23 (2,39 %) |
+| Regla (964 sanos ampliados vs. 1.513 muestras de malware) | `sano → mal` (`ab`) | `mal → sano` (`ba`) | Media de ambos | Mínimo de ambos | Malware misma fam. (mín.) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Al menos 1 función llega a `0,58` | 960 (99,59 %) | 960 (99,59 %) | No aplica | No aplica | 1.482 (97,95 %) |
+| Al menos 1 función exacta (`= 1,00`) | 501 (51,97 %) | 501 (51,97 %) | No aplica | No aplica | 1.294 (85,53 %) |
+| `compare_files ≥ 0,58` | **671 (69,61 %)** | **889 (92,22 %)** | **523 (54,25 %)** | **368 (38,17 %)** | **1.335 (88,24 %)** |
+| `compare_files ≥ 0,70` | 335 (34,75 %) | 462 (47,93 %) | 265 (27,49 %) | 219 (22,72 %) | 1.268 (83,81 %) |
+| `compare_files ≥ 0,75` | 257 (26,66 %) | 352 (36,51 %) | 223 (23,13 %) | 174 (18,05 %) | 1.243 (82,15 %) |
+| `compare_files ≥ 0,90` | 90 (9,34 %) | 171 (17,74 %) | 80 (8,30 %) | **66 (6,85 %)** | **1.129 (74,62 %)** |
+| `compare_files = 1,00` | 23 (2,39 %) | 23 (2,39 %) | 23 (2,39 %) | 23 (2,39 %) | 834 (55,12 %) |
 
 - **Lote inicial (`n = 459`, 440 herramientas de MSYS2):** `30/459 (6,54 %)` con 1 función exacta, pero **`221/459 (48,15 %)`** en `ab`, **`177/459 (38,56 %)`** en `ba`, **`124/459 (27,02 %)`** con la media y **`109/459 (23,75 %)`** con el mínimo a corte `0,58`.
 - **Identificación de familia dentro del malware (`1.513` muestras, 44 familias):** el archivo más parecido de la base pertenece a la misma familia en el **`88,24 %`** (`ab`), **`89,16 %`** (media) y **`89,29 %`** (mínimo; **`89,70 %`** en familias con al menos 25 muestras). Con el mínimo de ambos sentidos, los cruces con otra familia que superan `0,58` caen del `55,92 %` al `36,02 %` y las muestras con algún pariente de su misma familia por encima de `0,58` pasan del `91,21 %` al `88,24 %`. El área bajo la curva ROC entre misma y otra familia vale **`0,7657`** (media), y frente a sanos ampliados vale **`0,7583`** en `ab` y **`0,6817`** en `ba` (`ba > ab` en `712/964` programas sanos, salto medio `0,105`).
