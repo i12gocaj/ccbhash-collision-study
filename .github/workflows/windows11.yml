@@ -1,16 +1,16 @@
-name: Reconstrucción desde Zenodo en Windows 11 ARM
+name: Reconstrucción desde Zenodo y verificación en Windows x64
 on:
   push:
-    branches: [verificacion/win11-arm]
+    branches: [verificacion/win-x64]
 permissions:
   contents: read
 jobs:
   comprobar:
-    runs-on: windows-11-arm
+    runs-on: windows-2025
     timeout-minutes: 330
     strategy:
       fail-fast: false
-      max-parallel: 8
+      max-parallel: 12
       matrix:
         rango: ["0-2", "3-5", "6-8", "9-11", "12-15", "21-24", "18-20", "25-27", "16-17", "28-29", "30-32", "33-34"]
     env:
@@ -21,7 +21,7 @@ jobs:
         with:
           submodules: true
           persist-credentials: false
-      - name: Identificar Windows y preparar Python
+      - name: Identificar Windows x64 y preparar Python
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
@@ -30,17 +30,15 @@ jobs:
           $info = [ordered]@{caption=$os.Caption; build=$os.BuildNumber; ver=$os.Version; arch=$arch; product=$os.ProductType; runner=$env:RUNNER_ARCH; commit=$env:GITHUB_SHA; run=$env:GITHUB_RUN_ID; image=$env:ImageVersion}
           New-Item -ItemType Directory -Path evidence | Out-Null
           $info | ConvertTo-Json | Tee-Object -FilePath evidence/windows.json
-          if ($os.Caption -notmatch 'Windows 11' -or $os.ProductType -ne 1 -or $arch -ne 'Arm64' -or [int]$os.BuildNumber -lt 22000) { throw 'Windows 11 ARM requerido' }
+          if ($arch -ne 'X64') { throw "Windows X64 requerido, obtenido: $arch" }
           if ((git -C ccbhash-src rev-parse HEAD) -ne 'fd40d49973f5129c171dc5849ec6a8bb5fdd88a0') { throw 'Fuente inesperada' }
           function Receive-VerifiedFile($url,$file,$sha) {
             curl.exe --retry 4 -fsSL $url -o $file
             if ($LASTEXITCODE -ne 0 -or (Get-FileHash $file).Hash -ne $sha) { throw "Integridad de $file" }
           }
-            Receive-VerifiedFile https://www.python.org/ftp/python/3.12.10/python-3.12.10-embed-arm64.zip python.zip 3065efc3d382d1cda66757ac71ade11904fa6e350f5a97eb74811acd71ba5532
-            $archZig = 'aarch64'
-            $zigSha = 'b5aac0ccc40dd91e8311b1f257717d8e3903b5fefb8f659de6d65a840ad1d0e7'
-          "ZIGARCH=$archZig" >> $env:GITHUB_ENV
-          "ZIGSHA=$zigSha" >> $env:GITHUB_ENV
+          Receive-VerifiedFile https://www.python.org/ftp/python/3.12.10/python-3.12.10-embed-amd64.zip python.zip 4acbed6dd1c744b0376e3b1cf57ce906f9dc9e95e68824584c8099a63025a3c3
+          "ZIGARCH=x86_64" >> $env:GITHUB_ENV
+          "ZIGSHA=554f5378228923ffd558eac35e21af020c73789d87afeabf4bfd16f2e6feed2c" >> $env:GITHUB_ENV
       - name: Preparar el compilador de la arquitectura seleccionada
         shell: pwsh
         run: |
@@ -75,6 +73,41 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: bruto-${{ matrix.rango }}
+          name: bruto-x64-${{ matrix.rango }}
           path: evidence/
+          if-no-files-found: error
+  controlado-x64:
+    runs-on: windows-2025
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          submodules: true
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12.10'
+          architecture: 'x64'
+      - name: Verificar contratos, aritmética controlada y referencias en Windows x64
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory -Path evidence-ctrl | Out-Null
+          $os = Get-CimInstance Win32_OperatingSystem
+          $arch = [System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture.ToString()
+          [ordered]@{caption=$os.Caption; build=$os.BuildNumber; ver=$os.Version; arch=$arch; runner=$env:RUNNER_ARCH; commit=$env:GITHUB_SHA; run=$env:GITHUB_RUN_ID} | ConvertTo-Json | Tee-Object -FilePath evidence-ctrl/windows.json
+          if ($arch -ne 'X64') { throw "Windows X64 requerido" }
+          python -m pip install -q -r study/requirements-review.txt
+          python -B study/verify_results.py | Tee-Object -FilePath evidence-ctrl/verify_results.json
+          python -B study/run_contracts.py | Tee-Object -FilePath evidence-ctrl/run_contracts.json
+          python -B study/verify_extensions.py | Tee-Object -FilePath evidence-ctrl/verify_extensions.json
+          python -B study/verify_compiled.py | Tee-Object -FilePath evidence-ctrl/verify_compiled.json
+          python -B study/verify_returns.py | Tee-Object -FilePath evidence-ctrl/verify_returns.json
+          python -B study/verify_large_reference.py | Tee-Object -FilePath evidence-ctrl/verify_large_reference.json
+      - name: Conservar evidencias controladas x64
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: controlado-x64
+          path: evidence-ctrl/
           if-no-files-found: error

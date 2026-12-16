@@ -36,7 +36,7 @@ def prepare():
     k = ctypes.windll.kernel32
     process, native = ctypes.c_ushort(), ctypes.c_ushort()
     assert k.IsWow64Process2(ctypes.c_void_p(-1), ctypes.byref(process), ctypes.byref(native))
-    assert process.value == 0 and native.value == 0xAA64
+    assert process.value == 0 and native.value == 0x8664
     assert sys.version_info[:3] == (3, 12, 10)
     zig, = (ROOT / '.tools/zig').rglob('zig.exe')
     src = STUDY / 'native_callgraph.c'
@@ -44,7 +44,7 @@ def prepare():
     dll = ROOT / '.tools/native/native_callgraph.dll'
     dll.parent.mkdir(parents=True, exist_ok=True)
     subprocess.run([str(zig), 'cc', '-O3', '-shared', '-std=c11', '-target',
-                    'aarch64-windows-gnu', str(src), '-o', str(dll)], check=True)
+                    'x86_64-windows-gnu', str(src), '-o', str(dll)], check=True)
     meta = dict(source_sha256=sha(src.read_bytes()).hexdigest(), dll_sha256=sha(dll.read_bytes()).hexdigest())
     dump(dll.with_suffix('.json'), meta)
     machines = {}
