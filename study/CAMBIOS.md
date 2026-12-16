@@ -1,3 +1,14 @@
+# Revisión 2.0 · 16 de diciembre de 2026
+
+Entrega unificada y visual (`Estudio-CCBHash-2.0.pdf`, 7 páginas con 5 figuras generadas desde datos verificados, y `CCBHash-Sintesis.pdf`, 2 páginas) que resuelve los flancos abiertos tras la `v1.6`.
+
+- **Evaluación completa de `compare_files` y umbral `0,58` en malware PE real:** extracción verificada de los 13 componentes exactos de `3.432.123` funciones en `3.106` PE completos (`0` fallos; cotejado en 100 parejas contra `ccbhash.py` hasta `4,89 × 10⁻¹³`). Cálculo exacto de `2.394.909` parejas control–malware y `1.143.828` parejas malware–malware (curvas ROC/AUC, vecino más cercano top-1 `88,24–89,29 %`, falsas alertas a `0,58` del `69,61 %` en `ab` y `92,22 %` en `ba`, mejora demostrada al simetrizar con `min(ab, ba)` hasta `38,17 %` de falsas alertas y `89,29 %` top-1, e invariancia frente a quitar el nombre o funciones atribuidas).
+- **Extensión a PE de 64 bits (`pe64_rtti.json`):** contraste estructural C++ `PE32+` (`sig=1`, `pSelf`, 16 mutaciones sintéticas rechazadas) sobre los `130` archivos residuales de 64 bits (`103` con RTTI) frente a las 9 bibliotecas VC++ x64 firmadas (`221` parejas adicionales: `3` clase y `218` método → `115.903` pendientes).
+- **Auditoría estructural real con Capstone (`divergencia_pe.json`):** clasificación exacta de las `93.665` parejas residuales con código distinto (`82.634` solo registros/direcciones, `6.711` distinta operación, `2.184` distinta constante inmediata pura, `2.136` distinto número de instrucciones; `194` controles ampliados con divergencia explícita).
+- **Estadística avanzada (`estadistica_avanzada.py`):** bootstrap por clúster (`50.000` remuestreos sobre `921` clústeres Jaccard y `922` de código), cotas exactas de Manski sobre los `1.248` admitidos, sensibilidad *leave-one-family-out* (identificando `msys-2.0.dll`/GNU `coreutils` en el `grupo 8` como origen del `100 %` de las 18 alertas MSYS2) e invariancia al excluir las 5 familias `< 25`.
+- **Verificación completa en Windows Server 2025 x64 (`49862088566` y `49883648683`):** ejecución nativa de los 6 verificadores controlados y reconstrucción completa de los `36` bloques (`433` segmentos, `5.489` perfiles, `7.224.074` filas, `576.704` diagnósticos) con **`0` diferencias bit a bit** respecto a Windows 11 ARM64 (`Publico/Windows-x64.json`).
+- **Verificación integral sin conexión:** `comprobar.py` audita `178` archivos (incluyendo `Windows-x64.json`, `estadistica_avanzada.py` y `comparacion_archivos.py`), `57` pruebas sintéticas RTTI (`22` + `19` + `16`), `8` pruebas antifalsificación con recálculo de `SHA256.txt` y `0` huellas privadas.
+
 # Revisión 1.6 · 16 de diciembre de 2026
 
 Integra la revisión local 1.5 (`2ffbb1a`) con las ampliaciones verificadas del 14 al 16 de diciembre y empaqueta la entrega autónoma `CCBHash-Revision-integrada.zip` junto con `CCBHash-Sintesis.pdf` (2 páginas).

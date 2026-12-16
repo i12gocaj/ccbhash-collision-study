@@ -6,7 +6,7 @@ authors:
   - family-names: "González Casares"
     given-names: "Javier"
 repository-code: "https://github.com/i12gocaj/ccbhash-collision-study"
-version: "1.6"
+version: "2.0"
 date-released: "2026-12-16"
 license: MIT
 keywords:
