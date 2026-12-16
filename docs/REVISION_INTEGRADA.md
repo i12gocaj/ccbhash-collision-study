@@ -1,8 +1,8 @@
-# CCBHash · Tablas y verificación de la versión 2.0 (16 de diciembre de 2026)
+# CCBHash · Tablas y verificación del estudio (16 de diciembre de 2026)
 
-[Informe principal (7 págs., PDF)](../output/pdf/Estudio-CCBHash-2.0.pdf) · [Síntesis en 2 páginas (PDF)](../output/pdf/CCBHash-Sintesis.pdf) · [Nota técnica para los autores](HALLAZGOS_PARA_AUTORES.md)
+[Informe principal (7 págs., PDF)](../output/pdf/Estudio-CCBHash.pdf) · [Síntesis en 2 páginas (PDF)](../output/pdf/CCBHash-Sintesis.pdf) · [Nota técnica para los autores](HALLAZGOS_PARA_AUTORES.md)
 
-Este documento reúne las cifras principales y la forma de comprobarlas en la versión 2.0: prueba aritmética controlada, reproducción bit a bit en Windows Server 2025 x64 y Windows 11 ARM64, análisis de programas públicos de Linux (Cisco Talos), prueba con malware real de Windows (tanto exigiendo una función idéntica como usando el comparador de archivos completos `compare_files` y el corte `0,58`), descuento de librerías y tablas de C++ en 32 y 64 bits y comparación en ensamblador de las parejas con código distinto.
+Este documento reúne las cifras principales del estudio y la forma de comprobarlas: prueba aritmética controlada, reproducción bit a bit en Windows Server 2025 x64 y Windows 11 ARM64, análisis de programas públicos de Linux (Cisco Talos), prueba con malware real de Windows (tanto exigiendo una función idéntica como usando el comparador de archivos completos `compare_files` y el corte `0,58`), descuento de librerías y tablas de C++ en 32 y 64 bits y comparación en ensamblador de las parejas con código distinto.
 
 ## 1. Prueba controlada y programas públicos de Linux (más paridad en Windows x64 y ARM64)
 
@@ -10,7 +10,7 @@ Este documento reúne las cifras principales y la forma de comprobarlas en la ve
 - **Reproducción en Windows x64 y Windows 11 ARM64:** todas las pruebas controladas y los **7.224.074 registros** de **5.489 perfiles** (`36` bloques, `433` segmentos, `576.704` diagnósticos) desde los [metadatos originales de Bucci y colaboradores](https://zenodo.org/records/20439493) dieron idéntico resultado bit a bit (`0` diferencias) en **Windows Server 2025 x64** ([ejecuciones `49862088566`](https://github.com/i12gocaj/ccbhash-collision-study/actions/runs/49862088566) y [`49883648683`](https://github.com/i12gocaj/ccbhash-collision-study/actions/runs/49883648683)) y en **Windows 11 Enterprise ARM64** ([piloto](https://github.com/i12gocaj/ccbhash-collision-study/actions/runs/49530158289) y [completa](https://github.com/i12gocaj/ccbhash-collision-study/actions/runs/49530968025)).
 - **Lectura directa de programas de Linux ([Cisco Talos](https://github.com/Cisco-Talos/binary_function_similarity/tree/main/Binaries)):** `19.422.541` funciones elegibles (`5.244` sin firma en dos lecturas), **`97.842.214` parejas** con distinto código e igual firma (`96.439.228` ya coincidían antes de recortar; **`1.402.986`** chocan al agrupar cifras o resumir texto), **`1.524.869`** de `7.213.444` funciones cambian de firma al releer, y `0/449.741` negativas frente a `4.730/426.576` positivas en parejas sueltas de Nmap y Z3.
 
-![Dónde nace la coincidencia en Linux y cambio entre lecturas](../output/figures/v20/fig1_etapas_elf.png)
+![Dónde nace la coincidencia en Linux y cambio entre lecturas](../output/figures/estudio/fig1_etapas_elf.png)
 
 ## 2. Malware real de Windows: `compare_files` y corte de `0,58`
 
@@ -30,7 +30,7 @@ Se extrajeron los 13 datos exactos de las **3.432.123 funciones** de los **3.106
 - **Identificación de familia dentro del malware (`1.513` muestras, 44 familias):** el archivo más parecido de la base pertenece a la misma familia en el **`88,24 %`** (`ab`), **`89,16 %`** (media) y **`89,29 %`** (mínimo; **`89,70 %`** en familias con al menos 25 muestras). Con el mínimo de ambos sentidos, los cruces con otra familia que superan `0,58` caen del `55,92 %` al `36,02 %` y las muestras con algún pariente de su misma familia por encima de `0,58` pasan del `91,21 %` al `88,24 %`. El área bajo la curva ROC entre misma y otra familia vale **`0,7657`** (media), y frente a sanos ampliados vale **`0,7583`** en `ab` y **`0,6817`** en `ba` (`ba > ab` en `712/964` programas sanos, salto medio `0,105`).
 - **Sin el nombre o sin librerías:** quitar el nombre (`12` datos) deja casi idéntica el área ROC (`0,7579`) y las falsas alarmas (`71,4 %` en `ab` y `92,4 %` en `ba`). Borrar las funciones atribuidas a librerías, instaladores, UPX y C++ deja `945` programas sanos con funciones restantes (19 pequeños quedan vacíos), donde las alarmas a `0,58` siguen en `68,89 %` (`651/945`, `ab`), `91,96 %` (`869/945`, `ba`) y `36,40 %` (`344/945`, mínimo).
 
-![Efecto de exigir ambos sentidos y de quitar nombre o librerías](../output/figures/v20/fig3_asimetria_y_recuperacion.png)
+![Efecto de exigir ambos sentidos y de quitar nombre o librerías](../output/figures/estudio/fig3_asimetria_y_recuperacion.png)
 
 ## 3. Descuento de librerías y C++ (32 y 64 bits), controles de muestra y diferencias de código
 
@@ -47,7 +47,7 @@ Se extrajeron los 13 datos exactos de las **3.432.123 funciones** de los **3.106
 - **Agrupación de software parecido, lecturas parciales y familias:** agrupando programas sanos parecidos entre sí en `921` bloques (`50.000` remuestreos), el margen del 95 % en el lote ampliado va de **`48,58 % a 55,37 %`** sin filtrar, **`38,58 % a 45,26 %`** tras C++ y **`28,51 % a 34,83 %`** descartando cualquier tabla dudosa (`305/964`). Contando los `284` programas de lectura incompleta sobre los `1.248` admitidos (extremos donde ninguno o todos dieran alarma), la tasa inicial está entre **`47,84 % y 62,90 %`** (y entre **`24,44 % y 47,20 %`** sin tablas dudosas). Al retirar una por una cada familia de malware, el `grupo 8` (8 muestras que importan `msys-2.0.dll`, 7 con GNU `coreutils`) explica las 18 alarmas de MSYS2 (`0/440` sin él), pero en el lote ampliado quitar cualquier familia deja al menos **`485/964`** sin filtrar y **`349/964`** tras los descuentos. Quitar las 5 familias con menos de 25 muestras no cambia ni una alarma.
 - **Qué cambia en ensamblador (`116.124` parejas tras 32 bits: `22.459` de iguales bytes y `93.665` con distinto código):** de las `93.665` parejas con distinto código máquina, `82.634` (`88,2 %`) solo cambian registros o direcciones, mientras que `11.031` (`11,8 %`) cambian el código en sí: **`6.711` (`7,2 %`) sustituyen una instrucción por otra** en la misma posición (`mov↔push`, `cmp↔mov`, `mov↔xor`, `lea↔sub`, `jge↔jns`, `jl↔js`), **`2.184` (`2,3 %`) cambian constantes fijas de cálculo** (`8.895` parejas de igual longitud entre ambas) y **`2.136` (`2,3 %`) tienen distinta cantidad de instrucciones** (`194` programas sanos ampliados y `4` iniciales).
 
-![Qué cambia en las 93.665 parejas con distinto código](../output/figures/v20/fig5_divergencia_pe.png)
+![Qué cambia en las 93.665 parejas con distinto código](../output/figures/estudio/fig5_divergencia_pe.png)
 
 ## 4. Comprobación local (Python 3.12 estándar, sin internet)
 

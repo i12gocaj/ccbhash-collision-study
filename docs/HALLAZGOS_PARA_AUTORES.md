@@ -2,7 +2,7 @@
 
 Este documento resume, para quienes mantienen CCBHash, qué observa el estudio en la implementación pública y qué cambios podrían abordar cada efecto. Las referencias de línea corresponden a `ccbhash-src/ccbhash.py` en el commit `fd40d49973f5129c171dc5849ec6a8bb5fdd88a0`, que el estudio conserva sin modificar.
 
-Se distinguen la igualdad exacta de firma, la divergencia del retorno y el coste de una decisión. Un resultado distinto puede ser compatible con una recuperación útil de código similar. Las propuestas se presentan como hipótesis por evaluar, salvo la simetrización de `compare_files` (hallazgos 10 y 12), cuyo efecto ya queda medido empíricamente en la versión 2.0 sobre malware real de Windows. Esta versión 2.0 conserva intactos los hallazgos 1 a 11 y amplía el hallazgo 12 con la evaluación de `compare_files`, umbral `0,58`, atribución en 32/64 bits y divergencia estructural en PE.
+Se distinguen la igualdad exacta de firma, la divergencia del retorno y el coste de una decisión. Un resultado distinto puede ser compatible con una recuperación útil de código similar. Las propuestas se presentan como hipótesis por evaluar, salvo la simetrización de `compare_files` (hallazgos 10 y 12), cuyo efecto ya queda medido empíricamente sobre malware real de Windows. Este documento conserva los hallazgos 1 a 11 e incorpora en el hallazgo 12 la evaluación de `compare_files`, corte `0,58`, atribución en 32/64 bits y diferencias en ensamblador en ejecutables de Windows.
 
 Cada hallazgo indica su evidencia en `study/results` y la sección del manuscrito (`output/ESTUDIO_CCBHASH.md`) donde se explica.
 
@@ -21,7 +21,7 @@ Cada hallazgo indica su evidencia en `study/results` y la sección del manuscrit
 | 9 | Bucle de reintento sin límite | Robustez | `contracts.json` |
 | 10 | La comparación de ficheros es direccional | Semántica del comparador | `contracts.json`, sección 8 |
 | 11 | Suma de pesos en coma flotante | Detalle numérico | `contracts.json`, sección 8 |
-| 12 | Falsas alertas en PE real (`1` función exacta y `compare_files` a `0,58`) y divergencia estructural | Uso operacional y atribución | `Estudio-CCBHash-2.0.pdf`, `REVISION_INTEGRADA.md`, `CCBHash-Revision-integrada.zip` |
+| 12 | Falsas alarmas en ejecutables de Windows (`1` función exacta y `compare_files` a `0,58`) y diferencias de código | Uso operacional y atribución | `Estudio-CCBHash.pdf`, `REVISION_INTEGRADA.md`, `CCBHash-Revision-integrada.zip` |
 
 ## 1. La componente de operaciones omite el valor de los inmediatos
 
@@ -116,7 +116,7 @@ Los pesos suman 1 en decimal, pero la suma en coma flotante puede dar `1.0000000
 
 ## 12. Evaluación en malware PE real: `1` función exacta, `compare_files`, atribución y divergencia real
 
-En la versión 2.0 se evaluaron de forma estática `1.513` referencias completas de 44 familias de malware PE y `170` infectores (6 grupos; `311` de `1.994` quedaron incompletas) frente a dos series de controles legítimos (`459` iniciales y `964` completos de `1.248` admitidos en la ampliada), midiendo tanto la regla de **1 función exacta** como el comparador oficial de archivos **`compare_files`** (`3.432.123` funciones en `3.106` PE completos, cotejado contra `ccbhash.py` hasta `4,89 × 10⁻¹³`).
+Se evaluaron de forma estática `1.513` referencias completas de 44 familias de malware de Windows y `170` infectores (6 grupos; `311` de `1.994` quedaron incompletas) frente a dos lotes de programas sanos (`459` iniciales y `964` completos de `1.248` admitidos en el ampliado), midiendo tanto la regla de **1 función exacta** como el comparador oficial de archivos **`compare_files`** (`3.432.123` funciones en `3.106` ejecutables completos, cotejado contra `ccbhash.py` hasta `4,89 × 10⁻¹³`).
 
 **Efecto medido.**
 - **Igualdad exacta de 1 función:** `30/459 (6,54 %)` y `501/964 (51,97 %)`, con solo `1/30` y `12/501` dependientes en exclusiva del recorte final. De las `210.245` parejas en la unión con infectores, los catálogos por bytes e instaladores explican `8.173` (`6.453` librerías CRT/UCRT y MFC, `1.603` NSIS e Inno Setup incluidas las `224` que parecían un huésped común y `117` UPX), y las tablas de clases C++ añaden `85.948` en 32 bits y `221` en 64 bits (`103` archivos PE64), dejando `115.903` sin origen identificado (al menos `73` grupos independientes de funciones; `305/964` incluso descartando toda tabla dudosa). De las `116.124` parejas tras el paso de 32 bits (`22.459` de iguales bytes y `93.665` con distinto código máquina), `6.711` cambian una instrucción en la misma posición, `2.184` cambian constantes fijas (`8.895` de igual longitud) y `2.136` difieren en número de instrucciones (`194` programas sanos ampliados).
@@ -130,4 +130,4 @@ En la versión 2.0 se evaluaron de forma estática `1.513` referencias completas
 - Las tasas de falsas alertas medidas en las dos series PE describen únicamente esas selecciones y las reglas evaluadas (`1` función exacta y `compare_files` por umbral); no equivalen a un muestreo aleatorio de todo el software de Windows.
 - Una coincidencia de firma, biblioteca, instalador, empaquetador o tabla virtual C++ no prueba equivalencia de comportamiento, compilador, versión, malicia ni parentesco entre familias.
 - Las muestras PE no se ejecutaron: la divergencia de retorno exacta se demuestra en las familias aritméticas controladas, y en PE real se acredita divergencia estructural explícita de instrucción y constante pura en `8.895` parejas (`11.031` incluyendo distinta longitud).
-- Salvo la simetrización de `compare_files` (evaluada empíricamente en la v2.0), las demás propuestas de rediseño son puntos de partida para que los autores midan su equilibrio precisión/sensibilidad.
+- Salvo la simetrización de `compare_files` (evaluada empíricamente sobre los 3.106 ejecutables de Windows), las demás propuestas de rediseño son puntos de partida para que los autores midan su equilibrio precisión/sensibilidad.
