@@ -5,7 +5,7 @@ type: dataset
 authors:
   - family-names: "González Casares"
     given-names: "Javier"
-doi: 10.5281/zenodo.25307927
+doi: 10.5281/zenodo.25325554
 repository-code: "https://github.com/i12gocaj/ccbhash-collision-study"
 date-released: "2026-12-16"
 license: MIT
